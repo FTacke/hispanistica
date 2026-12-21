@@ -4,9 +4,11 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://hispanistica.com',
   base: '/',
-  // Routing: every URL of the previous site still exists (see docs/content-guide.md, "URLs"). Aliases only:
+  // Routing: every URL of the previous site still exists (see docs/architecture.md). Aliases only:
   redirects: {
-    '/projects/corapan-pilot': '/projects/corapan/'
+    '/projects/corapan-pilot': '/projects/corapan/',
+    // short address printed in the Games.Hispanistica web app
+    '/games': '/projects/games/'
   },
   // Pages that carry noindex stay out of the sitemap (the privacy page is a draft awaiting legal review).
   integrations: [sitemap({ filter: (page) => !page.endsWith('/datenschutz/') })],

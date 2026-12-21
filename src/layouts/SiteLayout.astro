@@ -23,11 +23,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {noindex ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:site_name" content="Hispanistica" />
+    <meta property="og:image" content={new URL('/img/felix-tacke-round.jpg', Astro.site)} />
+    <meta property="og:image:alt" content="Portrait of Felix Tacke" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta name="twitter:card" content="summary" />
@@ -49,7 +51,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         if (host === 'hispanistica.com' || host === 'www.hispanistica.com') {
           var script = document.createElement('script');
           script.async = true;
-          script.src = '//gc.zgo.at/count.js';
+          script.src = 'https://gc.zgo.at/count.js';
           script.setAttribute('data-goatcounter', 'https://hispanistica.goatcounter.com/count');
           document.head.appendChild(script);
         }
