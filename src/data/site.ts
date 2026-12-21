@@ -77,7 +77,7 @@ export const areas: Area[] = [
   {
     id: 'digital-corpus', group: 'current',
     title: 'Digital and Corpus Linguistics',
-    text: 'Corpora, annotation procedures and search interfaces are treated as part of the research design itself. They are developed as open and documented research infrastructures, so that data and tools can be reused in research and in teaching. A particular interest lies in how automated procedures can be used in corpus construction without giving up scientific control.',
+    text: 'Corpora, annotation procedures and search interfaces are treated as part of the research design itself. They are developed as documented research infrastructures, as open as copyright and data protection allow, so that data and tools can be reused in research and in teaching. A particular interest lies in how automated procedures can be used in corpus construction without giving up scientific control.',
     topics: ['digital-corpus'],
     projects: ['corapan-research', 'copre-pan', 'promat']
   },
@@ -144,13 +144,13 @@ export const dfg = {
 export const projects: Project[] = [
   { slug: 'dfg-pluricentricity', name: 'Profiling Spanish Pluricentricity', card: `DFG project on national standard varieties of Spanish as configurations of standard usage, ${dfg.years}.`, tile: 'dfg', group: 'research', href: p('dfg-pluricentricity') },
   { slug: 'mares', name: 'MARES', card: 'Networks, multilingualism and everyday language experience of Latin American migrants in Marburg.', tile: 'mares', group: 'research', href: p('mares') },
-  { slug: 'corapan-research', name: 'CO.RA.PAN', card: 'A large corpus of professional radio speech from the Spanish-speaking world, built with AI-assisted and validated procedures.', tile: 'corapan', group: 'corpora', href: p('corapan-research') },
-  { slug: 'copre-pan', name: 'CO.PRE.PAN', card: 'A newly developed corpus of Spanish-language online press, methodologically aligned with CO.RA.PAN.', tile: 'coprepan', group: 'corpora', href: p('copre-pan') },
+  { slug: 'corapan-research', name: 'CO.RA.PAN', card: 'A large corpus of professional radio speech from the Spanish-speaking world, built with AI-assisted, quality-controlled procedures.', tile: 'corapan', group: 'corpora', href: p('corapan-research') },
+  { slug: 'copre-pan', name: 'CO.PRE.PAN', card: 'A continuously growing corpus of Spanish-language online press, methodologically aligned with CO.RA.PAN.', tile: 'coprepan', group: 'corpora', href: p('copre-pan') },
   { slug: 'promat', name: 'Pronunciation Matters', card: 'Authentic learner speech in English, French, Spanish and German for research, university teaching and schools.', img: '/img/projects/promat.jpg', group: 'teaching', href: p('promat'),
     links: [
       { label: 'pronunciation-matters.de', href: 'https://pronunciation-matters.de/' },
       { label: 'Video (German)', href: 'https://youtu.be/ucvpPAONGoY' },
-      { label: 'GitHub', href: profileUrls.github }
+      { label: 'GitHub', href: 'https://github.com/FTacke/promat-webapp' }
     ] },
   { slug: 'linguistik', name: 'Linguistik im Spanischunterricht', card: 'Open digital textbook for (prospective) teachers of Spanish, with embedded audio and interactive maps.', img: '/img/projects/linguistik.jpg', group: 'teaching', href: p('linguistik'),
     links: [
@@ -164,13 +164,13 @@ export const projects: Project[] = [
       { label: 'Web application', href: 'https://games.hispanistica.com' },
       { label: 'GitHub', href: 'https://github.com/FTacke/hispanistica_games' }
     ] },
-  { slug: 'corapan', name: 'CO.RA.PAN – Public Pilot Corpus', card: 'The openly accessible pilot corpus of about 1.5 million words, with web application and data releases.', img: '/img/projects/corapan.jpg', group: 'earlier', href: p('corapan'),
+  { slug: 'corapan', name: 'CO.RA.PAN – Public Pilot Corpus', card: 'The publicly searchable pilot corpus of about 1.5 million words, with web application and data releases.', img: '/img/projects/corapan.jpg', group: 'earlier', href: p('corapan'),
     links: [
       { label: 'Web application', href: 'https://corapan.hispanistica.com' },
       { label: 'GitHub', href: 'https://github.com/FTacke/corapan-webapp' },
       { label: 'DOI (web application)', href: doi('10.5281/zenodo.17834023') }
     ] },
-  { slug: 'marele', name: 'MAR.ELE', card: 'Corpus of Spanish pronunciation by learners in Marburg, with web application and open data.', img: '/img/projects/marele.jpg', group: 'earlier', href: p('marele'),
+  { slug: 'marele', name: 'MAR.ELE', card: 'Corpus of Spanish pronunciation by learners in Marburg, with web application and data access on request.', img: '/img/projects/marele.jpg', group: 'earlier', href: p('marele'),
     links: [
       { label: 'Web application', href: 'https://marele.hispanistica.com' },
       { label: 'GitHub', href: 'https://github.com/FTacke/marele-webapp' },

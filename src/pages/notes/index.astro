@@ -9,6 +9,7 @@ const notes = await getNotes();
     <div class="page-head" style="padding-bottom:1.5rem">
       <h1>Research Notes</h1>
     </div>
+    <h2 class="sr-only">All entries</h2>
     {notes.length === 0 ? (
       <p class="empty">No research notes or project updates have been published yet.</p>
     ) : (

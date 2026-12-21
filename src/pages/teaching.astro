@@ -3,6 +3,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import ProjectRow from '../components/ProjectRow.astro';
 import { projectBySlug } from '../data/site';
 
+// order chosen for this page (the projects overview follows the registry)
 const rows = ['linguistik', 'promat', 'games'].map((s) => projectBySlug(s)!);
 const news = 'https://www.uni-marburg.de/de/aktuelles/news/2026/kompetent-durch-die-digitale-medienwelt-marburger-lehrprojekt-ausgezeichnet';
 ---
@@ -27,6 +28,7 @@ const news = 'https://www.uni-marburg.de/de/aktuelles/news/2026/kompetent-durch-
       </p>
     </div>
 
+    <h2 class="sr-only">Teaching projects</h2>
     <div class="prows">
       {rows.map((p) => <ProjectRow project={p} />)}
     </div>
