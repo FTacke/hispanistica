@@ -1,82 +1,35 @@
-﻿# Hispanistica @ Marburg
+﻿# Hispanistica
 
-An overview of Digital Humanities projects in Hispanic linguistics at Philipps-Universität Marburg, under the direction of Prof. Dr. Felix Tacke.
+Personal research website of Prof. Dr. Felix Tacke (Hispanic linguistics, Marburg University): research, teaching,
+projects, publications and research notes. Published at <https://hispanistica.com>.
 
-## Site
+Static site built with [Astro](https://astro.build), deployed to GitHub Pages. Publication data come from the public
+ORCID record and are refreshed weekly.
 
-Personal research platform of Felix Tacke (research, teaching, projects, publications, research notes). Astro, no
-client framework. Publication data come from the ORCID Public API (snapshot in `data/`), enriched by an editorial
-layer and open-access information; see [docs/orcid-sync.md](docs/orcid-sync.md) and [docs/content-guide.md](docs/content-guide.md).
+## Run
 
-Project pages (URLs unchanged): `/projects/corapan/` (now the Public Pilot Corpus), `/projects/marele/`, `/projects/promat/`, `/projects/linguistik/`, `/projects/games/`;
-new: `/projects/dfg-pluricentricity/`, `/projects/corapan-research/`, `/projects/copre-pan/`, `/projects/mares/`, `/projects/panhispanic-media-corpora/` (umbrella name).
-
----
-
-## Technical Setup
-
-This site is built with [Astro](https://astro.build) and deployed via GitHub Pages to [hispanistica.com](https://hispanistica.com).
-
-## Python Reproducibility
-
-- Final Python version: `3.12` (Local Dev Pin)
-- Authoritative source: `.python-version` (repo root)
-- Clarification: There is currently no Python runtime pin in Docker/CI/deployment config (`.github/workflows/deploy.yml` is Node-only), so this pin is for local reproducibility on Windows development machines.
-
-## Setup (Windows, copy-paste)
+Node 24 (see `.nvmrc`).
 
 ```
-git clone <repo-url>
-cd <repo-name>
-powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-.\scripts\bootstrap.ps1
-python -m <entrypoint>
+npm ci
+npm run dev             # http://localhost:4321
+npm run release:check   # data check, typecheck, tests, build, link and release checks
+npm run preview         # serve the built site
+npm run data:sync       # refresh ORCID and open-access data (see docs/orcid-sync.md)
 ```
 
-Optional:
+Environment variables are optional and listed in `.env.example`; the site builds without any.
 
-- Install development dependencies as well: `.\scripts\bootstrap.ps1 -Dev`
-- Create local env file when needed: `Copy-Item .env.example .env`
+## Documentation
 
-## Environment Variables
-
-- `CORAPAN_MD3_DIR`: Optional override path for the MD3 token source directory used by `scripts/vendor-md3.mjs`.
-
-Store real secret values outside git (for example in a secret manager) and only place local values in `.env`.
-
-## Development (Node/Astro)
-
-Install dependencies once:
-
-```bash
-npm install
-```
-
-Start the local development server:
-
-```bash
-npm run dev
-```
-
-Build and preview the production output:
-
-```bash
-npm run build
-npm run preview
-```
-
-Note: `npm run preview` serves the built `dist/` output and is usually run after stopping `npm run dev`. If port `4321` is already in use, Astro will automatically pick the next free port.
-
-## Deployment
-
-The site is automatically deployed to GitHub Pages via GitHub Actions on every push to main.
-
-**Custom domain:** [hispanistica.com](https://hispanistica.com)
-
-The workflow builds the Astro site and pushes the `dist/` folder to the `gh-pages` branch, which is configured in GitHub Pages settings.
-
----
+| Document | Content |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | binding rules for working on this repository |
+| [docs/architecture.md](docs/architecture.md) | how the site is put together, addresses, checks |
+| [docs/content-guide.md](docs/content-guide.md) | routine tasks: publications, projects, notes, figures |
+| [docs/release.md](docs/release.md) | testing, publishing, workflows, rollback |
+| [docs/orcid-sync.md](docs/orcid-sync.md) | publication data pipeline |
 
 ## License
 
-Content is provided for informational purposes. Source code is available under MIT License.
+Content is provided for informational purposes. Source code is available under the MIT License.

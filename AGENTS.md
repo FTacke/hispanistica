@@ -1,0 +1,84 @@
+# AGENTS.md
+
+Rules for everyone who changes this repository, people and coding agents alike. This is the only rule file;
+[CLAUDE.md](CLAUDE.md) only points here.
+
+## Purpose
+
+Personal research website of Felix Tacke (research, teaching, projects, publications, research notes), published at
+<https://hispanistica.com>. Static Astro site, no client framework, no CMS, no database. The repository is **public**.
+
+Start with [docs/architecture.md](docs/architecture.md). It is enough to find your way; history is not required.
+
+## Which file is authoritative
+
+| Question | Authority |
+| --- | --- |
+| Bibliographic data | the public ORCID record, mirrored in `data/orcid/works.json` (written only by `orcid:sync`) |
+| Topics, project assignments, extra links | `data/editorial/curation.json`, `themes.json` |
+| Open access | `data/oa/unpaywall.json` (automatic), `data/editorial/oa-manual.json` (by hand) |
+| Profile, profile links, biography, "Recent", research lines, project registry and project links | `src/data/site.ts` |
+| Page prose | `src/pages/` |
+| Research notes and project updates | `src/content/notes/` |
+| Design | `src/styles/academic.css` and the components in `src/components/`, `src/layouts/` |
+| Behaviour, checks, deployment | the code, `package.json` and `.github/workflows/` |
+
+Documentation describes these; if the two disagree, the file in this table wins and the documentation gets fixed.
+
+## Content
+
+* Never invent results, figures, project data, institutional decisions or biographical facts. If something cannot be
+  verified, leave it out and say so.
+* **Unpublished research stays unpublished.** Manuscripts and internal documents may be read as background, never copied
+  into this repository. No exact size figures for the new CO.RA.PAN and CO.PRE.PAN corpora until the owner releases them.
+* `CO.RA.PAN` (current research corpus, `/projects/corapan-research/`) and `CO.RA.PAN – Public Pilot Corpus`
+  (`/projects/corapan/`) are different corpora. Do not mix their descriptions.
+* No personal interview data (MARES). No application not yet funded is presented as funded. A shortlisting is not an award.
+* Illustrative or made-up material carries `draft: true` and `illustrative: true` and never reaches a release build.
+* The bibliography is not maintained by hand. Wrong title, year or type: correct it in ORCID, then synchronise.
+
+## Design
+
+* Keep the established appearance. Reuse `ProjectLayout`, `ProjectRow`, `ProjectLinks`, `Banner`, `TypoBanner`,
+  `PubEntry` and the existing classes before writing new ones.
+* Colours and typefaces only through the CSS variables in `academic.css`, so that light and dark mode both work.
+* Small logos, one column of text, no three-column layouts. Fonts are self-hosted; add no third-party font, script or embed.
+
+## Links, metadata, accessibility
+
+* Published URLs are not broken: a moved or renamed page gets an entry in `redirects` (`astro.config.mjs`) and in
+  `scripts/check-dist.mjs`.
+* Every page has its own title and description, exactly one `h1`, and no skipped heading levels.
+* Images have `alt` text; charts and maps have a text equivalent and do not rely on colour alone.
+* Keyboard focus stays visible; text contrast meets WCAG AA in both themes; German text carries `lang="de"`.
+* A new claim about a linked resource ("open data", "public web application") has to be checked against the resource.
+
+## Privacy and security
+
+* No secrets, tokens, local machine paths, private data or unpublished material in tracked files **or in the history**.
+  Check what a push would publish, including all its commits.
+* The only e-mail addresses allowed in the built site are listed in `scripts/check-dist.mjs`.
+* Secrets come from the environment (locally) or from GitHub repository secrets; `.env.example` lists names only.
+
+## Git
+
+* One canonical checkout; parallel work uses a linked worktree outside it, never a second clone.
+* Treat changes you did not make as someone else's work. Commit with explicit paths, never `git add -A`.
+* Short imperative subject; separate commits for separate concerns, dependency upgrades on their own.
+* No force push. Branches named `archive/*` are local and are never pushed.
+* Agents commit and push only when asked.
+
+## Develop, test, release
+
+Node 24 (`.nvmrc`).
+
+```
+npm ci
+npm run dev             # local preview, drafts visible
+npm run release:check   # must pass before any commit that is meant to be released
+```
+
+* **Local is local.** Pushing a working branch runs the checks only. Merging to `main` publishes the website, so it needs
+  the owner's approval, as do running the deploy or sync workflows and changing GitHub settings.
+* The weekly data sync commits `data/` to `main` on its own. Fetch before you start and before you merge.
+* Release and rollback: [docs/release.md](docs/release.md).
