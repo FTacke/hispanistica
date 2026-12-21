@@ -55,7 +55,7 @@ const updates = await getNotes({ project: slug });
                 <span class="when">{fmtDate(n.data.date)}</span>
                 <div>
                   <span class="kind">{kindLabel[n.data.kind]}</span>
-                  <a href={`/notes/${n.slug}/`}>{n.data.title}</a>
+                  <a href={`/notes/${n.id}/`}>{n.data.title}</a>
                   <span class="meta">{n.data.summary}</span>
                 </div>
               </li>

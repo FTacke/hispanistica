@@ -3,6 +3,7 @@
  * Research note / project update. One central text column (title, standfirst, text, figures, footnotes and sources share
  * the same axis); the table of contents sits outside the column on wide screens and collapses above the article on narrow ones.
  */
+import { render } from 'astro:content';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { getNotes, kindLabel, fmtDate, isDemo } from '../../lib/notes';
 import { projectName, projectHref as href } from '../../data/site';
@@ -10,10 +11,10 @@ import { themeLabel } from '../../data/publications';
 
 export async function getStaticPaths() {
   const notes = await getNotes();
-  return notes.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+  return notes.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 const { entry } = Astro.props;
-const { Content, headings } = await entry.render();
+const { Content, headings } = await render(entry);
 const toc = headings.filter((h) => h.depth === 2 && h.slug !== 'footnote-label');
 const d = entry.data;
 ---

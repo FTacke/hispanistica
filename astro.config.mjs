@@ -1,4 +1,5 @@
-﻿import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
+import { defineConfig } from 'astro/config';
 
 export default defineConfig({
   site: 'https://hispanistica.com',
@@ -7,9 +8,13 @@ export default defineConfig({
   redirects: {
     '/projects/corapan-pilot': '/projects/corapan/'
   },
+  // Pages that carry noindex stay out of the sitemap (the privacy page is a draft awaiting legal review).
+  integrations: [sitemap({ filter: (page) => !page.endsWith('/datenschutz/') })],
   build: {
     assets: 'assets'
   },
+  // Whitespace handling of Astro 4-6. The newer default ('jsx') drops spaces between inline elements.
+  compressHTML: true,
   markdown: {
     shikiConfig: {
       theme: 'github-light'

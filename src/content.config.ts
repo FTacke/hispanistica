@@ -1,4 +1,6 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 /**
  * Research notes and short project updates share one collection, so nothing is maintained twice:
@@ -6,7 +8,7 @@ import { defineCollection, z } from 'astro:content';
  * `draft` and `illustrative` entries are only built in development and never in a release build.
  */
 const notes = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.md', base: './src/content/notes' }),
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),

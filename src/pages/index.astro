@@ -12,7 +12,7 @@ const works = pubsById(recentWorks).map<Recent>((x) => ({
 }));
 const notes = (await getNotes({ publishedOnly: true })).filter((n) => n.data.featured).map<Recent>((n) => ({
   when: fmtDate(n.data.date), sort: n.data.date.getUTCFullYear() * 12 + n.data.date.getUTCMonth() + 1,
-  title: n.data.title, href: `/notes/${n.slug}/`
+  title: n.data.title, href: `/notes/${n.id}/`
 }));
 const recent = [...notes, ...works].sort((a, b) => b.sort - a.sort);
 ---
