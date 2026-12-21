@@ -27,3 +27,6 @@ Thumbs.db
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# ORCID/OA sync: operational status only (the snapshots themselves are committed)
+data/orcid/sync-status.json

@@ -7,7 +7,12 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "vendor:md3": "node scripts/vendor-md3.mjs"
+    "vendor:md3": "node scripts/vendor-md3.mjs",
+    "orcid:sync": "node scripts/orcid/sync.mjs",
+    "oa:sync": "node scripts/oa/unpaywall.mjs",
+    "data:check": "node scripts/check-data.mjs",
+    "data:classification": "node scripts/export-classification.mjs",
+    "data:sync": "npm run orcid:sync && npm run oa:sync && npm run data:check"
   },
   "keywords": [
     "digital-humanities",

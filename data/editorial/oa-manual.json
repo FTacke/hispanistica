@@ -1,0 +1,137 @@
+{
+ "_readme": "Manual open-access additions and corrections. Key = work id (see curation.json). Fields: status ('open'|'closed'|'unknown'), version ('publishedVersion'|'acceptedVersion'|'submittedVersion'), license (e.g. 'cc-by'), landingPage, pdf, host (repository/publisher name), basis (why this entry exists), verified (ISO date once a human checked the links), override (true = replaces Unpaywall result; default false = used only where Unpaywall has no open location). Only LINKS are stored; foreign-hosted PDFs are never copied or mirrored.",
+ "items": {
+  "nd-2026-einleitung-6ffb3d": {
+   "_label": "2026 · Einleitung",
+   "status": "open",
+   "version": null,
+   "license": null,
+   "landingPage": "https://doi.org/10.17192/openumr/598",
+   "pdf": null,
+   "host": null,
+   "basis": "Author's note 'Open Access' in the ORCID record; landing page = DOI/URL of the record. Licence, version and PDF not yet checked.",
+   "verified": null
+  },
+  "10.17192/openumr/598": {
+   "_label": "2026 · Linguistik im Spanischunterricht. Ein digitales Lehrbuch für",
+   "status": "open",
+   "version": null,
+   "license": null,
+   "landingPage": "https://doi.org/10.17192/openumr/598",
+   "pdf": null,
+   "host": null,
+   "basis": "Author's note 'Open Access' in the ORCID record; landing page = DOI/URL of the record. Licence, version and PDF not yet checked.",
+   "verified": null
+  },
+  "10.17118/11143/25719": {
+   "_label": "2026 · Rezension zu Große, Sybille (2026): Sprachnorm und Sprachnor",
+   "status": "open",
+   "version": null,
+   "license": null,
+   "landingPage": "https://doi.org/10.17118/11143/25719",
+   "pdf": null,
+   "host": null,
+   "basis": "Author's note 'Open Access' in the ORCID record; landing page = DOI/URL of the record. Licence, version and PDF not yet checked.",
+   "verified": null
+  },
+  "nd-2024-informal-standardization-and-the-regionalization-73dac2": {
+   "_label": "2024 · Informal Standardization and the Regionalization of Language",
+   "status": "open",
+   "version": null,
+   "license": null,
+   "landingPage": "https://energeia-online.org/issue/view/801",
+   "pdf": null,
+   "host": null,
+   "basis": "Author's note 'Open Access' in the ORCID record; landing page = DOI/URL of the record. Licence, version and PDF not yet checked.",
+   "verified": null
+  },
+  "10.55245/energeia.2024.001": {
+   "_label": "2024 · Rethinking Standard Languages: On the Dynamics of Informal S",
+   "status": "open",
+   "version": null,
+   "license": null,
+   "landingPage": "https://doi.org/10.55245/energeia.2024.001",
+   "pdf": null,
+   "host": null,
+   "basis": "Author's note 'Open Access' in the ORCID record; landing page = DOI/URL of the record. Licence, version and PDF not yet checked.",
+   "verified": null
+  },
+  "10.1515/9783111453897-013": {
+   "_label": "2024 · Voilà in the temporal discourse structure of narrative texts",
+   "status": "open",
+   "version": null,
+   "license": null,
+   "landingPage": "https://doi.org/10.1515/9783111453897-013",
+   "pdf": null,
+   "host": null,
+   "basis": "Author's note 'Open Access' in the ORCID record; landing page = DOI/URL of the record. Licence, version and PDF not yet checked.",
+   "verified": null
+  },
+  "10.4000/cognitextes.2233": {
+   "_label": "2022 · Reference, Deixis and Perspective. Aspectual Readings of Ita",
+   "status": "open",
+   "version": null,
+   "license": null,
+   "landingPage": "https://doi.org/10.4000/cognitextes.2233",
+   "pdf": null,
+   "host": null,
+   "basis": "Author's note 'Open Access' in the ORCID record; landing page = DOI/URL of the record. Licence, version and PDF not yet checked.",
+   "verified": null
+  },
+  "10.5771/9783465145790": {
+   "_label": "2022 · Sprachliche Aufmerksamkeitslenkung. Historische Syntax und P",
+   "status": "open",
+   "version": null,
+   "license": null,
+   "landingPage": "https://doi.org/10.5771/9783465145790",
+   "pdf": null,
+   "host": null,
+   "basis": "Author's note 'Open Access' in the ORCID record; landing page = DOI/URL of the record. Licence, version and PDF not yet checked.",
+   "verified": null
+  },
+  "10.24201/nrfh.v69i2.3746": {
+   "_label": "2021 · Ahé en castellano medieval y su funcionalización narrativa e",
+   "status": "open",
+   "version": null,
+   "license": null,
+   "landingPage": "https://doi.org/10.24201/nrfh.v69i2.3746",
+   "pdf": null,
+   "host": null,
+   "basis": "Author's note 'Open Access' in the ORCID record; landing page = DOI/URL of the record. Licence, version and PDF not yet checked.",
+   "verified": null
+  },
+  "nd-2020-alpenromanische-sommercamps-ein-temporarer-kommunikativer-61c648": {
+   "_label": "2020 · Alpenromanische Sommercamps. Ein temporärer ‚kommunikativer ",
+   "status": "open",
+   "version": null,
+   "license": null,
+   "landingPage": "http://www.kit.gwi.uni-muenchen.de/?p=74970&v=1",
+   "pdf": null,
+   "host": null,
+   "basis": "Author's note 'Open Access' in the ORCID record; landing page = DOI/URL of the record. Licence, version and PDF not yet checked.",
+   "verified": null
+  },
+  "10.17118/11143/11927": {
+   "_label": "2017 · El discurso sobre las lenguas en El País: un análisis de las",
+   "status": "open",
+   "version": null,
+   "license": null,
+   "landingPage": "https://doi.org/10.17118/11143/11927",
+   "pdf": null,
+   "host": null,
+   "basis": "Author's note 'Open Access' in the ORCID record; landing page = DOI/URL of the record. Licence, version and PDF not yet checked.",
+   "verified": null
+  },
+  "10.57086/cpe.809": {
+   "_label": "2016 · La dimension éthologique de la «territorialité linguistique»",
+   "status": "open",
+   "version": null,
+   "license": null,
+   "landingPage": "https://doi.org/10.57086/cpe.809",
+   "pdf": null,
+   "host": null,
+   "basis": "Author's note 'Open Access' in the ORCID record; landing page = DOI/URL of the record. Licence, version and PDF not yet checked.",
+   "verified": null
+  }
+ }
+}
