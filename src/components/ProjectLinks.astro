@@ -1,0 +1,11 @@
+---
+/** External links of a project page, taken from the project registry. */
+import { projectBySlug } from '../data/site';
+interface Props { slug: string }
+const links = projectBySlug(Astro.props.slug)?.links ?? [];
+---
+{links.length > 0 && (
+  <p class="links">
+    {links.map((l, i) => <a href={l.href} target="_blank" rel="noopener noreferrer">{i === 0 ? `${l.label} →` : l.label}</a>)}
+  </p>
+)}

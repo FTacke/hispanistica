@@ -4,7 +4,7 @@
  * page, light/dark mode, minimal footer. Replaces the former Base layout; keeps its theme storage key and analytics hook.
  */
 import '../styles/academic.css';
-import { nav, type NavId } from '../data/site';
+import { nav, profile, profileUrls, type NavId } from '../data/site';
 
 interface Props {
   title: string;
@@ -73,11 +73,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </main>
     <footer class="site-footer site-footer--d">
       <div class="wrap">
-        <span>© Felix Tacke</span>
+        <span>© {profile.name}</span>
         <span class="f-links">
-          <a href="mailto:felix.tacke@uni-marburg.de">E-mail</a>
-          <a href="https://orcid.org/0000-0002-6716-7839">ORCID</a>
-          <a href="https://github.com/FTacke">GitHub</a>
+          <a href={`mailto:${profile.email}`}>E-mail</a>
+          <a href={profileUrls.orcid}>ORCID</a>
+          <a href={profileUrls.github}>GitHub</a>
           <a href="/approach/">Approach</a>
           <a href="/impressum/">Imprint</a>
           <a href="/datenschutz/">Privacy</a>

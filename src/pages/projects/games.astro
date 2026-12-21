@@ -1,6 +1,6 @@
 ---
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
-import { projectLinks } from '../../config/links';
+import ProjectLinks from '../../components/ProjectLinks.astro';
 ---
 <ProjectLayout slug="games" title="Games.Hispanistica" description="Gamified learning modules for Hispanic linguistics. Open-source, modular and collaboratively developed.">
   <p class="lede">
@@ -8,10 +8,7 @@ import { projectLinks } from '../../config/links';
     formats for structured analysis, comparison and feedback-driven exploration.
   </p>
 
-  <p class="links">
-    <a href={projectLinks.games.webapp} target="_blank" rel="noopener noreferrer">Web application →</a>
-    <a href={projectLinks.games.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-  </p>
+  <ProjectLinks slug="games" />
 
   <p>
     The modules operationalize linguistic concepts and categories as decision, classification and feedback tasks. They are

@@ -1,6 +1,6 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { areas, projectName, projectBySlug } from '../data/site';
+import { areas, projectName, projectHref } from '../data/site';
 import { pubsUrl } from '../data/publications';
 
 const groups = [
@@ -27,7 +27,7 @@ const groups = [
               <div class="rel">
                 {a.projects.length > 0 && (
                   <ul>
-                    {a.projects.map((s) => <li><a href={projectBySlug(s)?.href ?? `/projects/${s}/`}>{projectName(s)}</a></li>)}
+                    {a.projects.map((s) => <li><a href={projectHref(s)}>{projectName(s)}</a></li>)}
                   </ul>
                 )}
                 <p class="rel-more"><a href={pubsUrl({ topic: a.topics })}>Related publications →</a></p>

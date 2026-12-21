@@ -5,7 +5,7 @@
  */
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { getNotes, kindLabel, fmtDate, isDemo } from '../../lib/notes';
-import { projectName, projectBySlug, umbrella } from '../../data/site';
+import { projectName, projectHref as href } from '../../data/site';
 import { themeLabel } from '../../data/publications';
 
 export async function getStaticPaths() {
@@ -16,7 +16,6 @@ const { entry } = Astro.props;
 const { Content, headings } = await entry.render();
 const toc = headings.filter((h) => h.depth === 2 && h.slug !== 'footnote-label');
 const d = entry.data;
-const href = (s: string) => projectBySlug(s)?.href ?? (s === umbrella.slug ? umbrella.href : `/projects/${s}/`);
 ---
 <SiteLayout title={`${d.title} – Research Notes – Hispanistica`} description={d.summary} current="notes" noindex={isDemo(entry)}>
   <article class="note-d">

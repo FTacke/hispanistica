@@ -1,9 +1,8 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { getNotes, kindLabel, fmtDate, isDemo } from '../../lib/notes';
-import { projectName, projectBySlug, umbrella } from '../../data/site';
+import { projectName, projectHref as href } from '../../data/site';
 const notes = await getNotes();
-const href = (s: string) => projectBySlug(s)?.href ?? (s === umbrella.slug ? umbrella.href : `/projects/${s}/`);
 ---
 <SiteLayout title="Research Notes – Hispanistica" description="Research notes and project updates by Felix Tacke." current="notes">
   <div class="wrap">

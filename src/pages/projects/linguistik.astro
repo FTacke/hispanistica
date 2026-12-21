@@ -1,6 +1,6 @@
 ---
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
-import { projectLinks } from '../../config/links';
+import ProjectLinks from '../../components/ProjectLinks.astro';
 ---
 <ProjectLayout slug="linguistik" title="Linguistik im Spanischunterricht" description="Open digital textbook for Spanish language teaching that connects linguistic expertise, multimedia materials and modular didactic design.">
   <p class="lede">
@@ -8,12 +8,7 @@ import { projectLinks } from '../../config/links';
     how linguistic expertise can systematically inform and enrich foreign language teaching.
   </p>
 
-  <p class="links">
-    <a href={projectLinks.linguistik.webapp} target="_blank" rel="noopener noreferrer">Digital book →</a>
-    <a href={projectLinks.linguistik.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-    <a href={projectLinks.linguistik.doi.textbook} target="_blank" rel="noopener noreferrer">DOI (textbook)</a>
-    <a href={projectLinks.linguistik.doi.code} target="_blank" rel="noopener noreferrer">DOI (code)</a>
-  </p>
+  <ProjectLinks slug="linguistik" />
 
   <p>
     Seven thematic chapters address error linguistics, pronunciation, orthography, lexical creativity, language variation

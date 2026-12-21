@@ -4,7 +4,13 @@
  * published works, data records and links in circulation point here. The current research corpus: /projects/corapan-research/.
  */
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
-import { projectLinks } from '../../config/links';
+import ProjectLinks from '../../components/ProjectLinks.astro';
+
+const releases = {
+  full: '10.5281/zenodo.15360942',
+  sample: '10.5281/zenodo.15378479',
+  metadata: '10.5281/zenodo.17843469'
+};
 ---
 <ProjectLayout slug="corapan" title="CO.RA.PAN – Public Pilot Corpus" description="CO.RA.PAN – Public Pilot Corpus: the original, openly accessible corpus of Spanish-language radio speech with web application and data releases.">
   <p class="lede">
@@ -13,11 +19,7 @@ import { projectLinks } from '../../config/links';
     the data and listening to the synchronised audio.
   </p>
 
-  <p class="links">
-    <a href={projectLinks.corapan.webapp} target="_blank" rel="noopener noreferrer">Web application →</a>
-    <a href={projectLinks.corapan.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-    <a href={projectLinks.corapan.doi.webapp} target="_blank" rel="noopener noreferrer">DOI (web application)</a>
-  </p>
+  <ProjectLinks slug="corapan" />
 
   <p>
     The corpus was built on automatic speech recognition and extensive manual processing. Audio, revised transcripts,
@@ -35,15 +37,15 @@ import { projectLinks } from '../../config/links';
   <ul>
     <li>
       <strong>Full corpus</strong> (restricted access: the broadcasts are copyrighted; metadata are open, access requests are
-      assessed individually): <a href={projectLinks.corapan.doi.fullCorpus} target="_blank" rel="noopener noreferrer">doi:10.5281/zenodo.15360942</a>
+      assessed individually): <a href={`https://doi.org/${releases.full}`} target="_blank" rel="noopener noreferrer">doi:{releases.full}</a>
     </li>
     <li>
       <strong>Sample corpus</strong> (open, one fully annotated transcript in the format of the full corpus):
-      <a href={projectLinks.corapan.doi.sampleCorpus} target="_blank" rel="noopener noreferrer">doi:10.5281/zenodo.15378479</a>
+      <a href={`https://doi.org/${releases.sample}`} target="_blank" rel="noopener noreferrer">doi:{releases.sample}</a>
     </li>
     <li>
       <strong>Metadata and documentation</strong> (open; variable definitions, TEI/XML headers):
-      <a href={projectLinks.corapan.doi.metadata} target="_blank" rel="noopener noreferrer">doi:10.5281/zenodo.17843469</a>
+      <a href={`https://doi.org/${releases.metadata}`} target="_blank" rel="noopener noreferrer">doi:{releases.metadata}</a>
     </li>
   </ul>
 </ProjectLayout>

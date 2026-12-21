@@ -1,9 +1,8 @@
 /**
- * Editorial content of the site (profile, research areas, project registry). Bibliographic data live in
- * ./publications.ts and are never duplicated here: areas and projects only reference work ids and themes.
- * Wording is a first editorial draft and needs the author's review.
+ * Single source of the site's editorial content: profile and external profile links, short biography, curated
+ * "Recent" works, research lines and the project registry (with each project's external links). Bibliographic data
+ * live in ./publications.ts and are never duplicated here: entries only reference work ids, topic ids and slugs.
  */
-import { projectLinks } from '../config/links';
 
 export const nav = [
   { id: 'research', label: 'Research', href: '/research/' },
@@ -13,6 +12,14 @@ export const nav = [
   { id: 'notes', label: 'Research Notes', href: '/notes/' }
 ] as const;
 export type NavId = (typeof nav)[number]['id'] | '';
+
+/** Every external profile address, once. Footer, home page and pages use these. */
+export const profileUrls = {
+  university: 'https://uni-marburg.de/YW1KYG',
+  orcid: 'https://orcid.org/0000-0002-6716-7839',
+  github: 'https://github.com/FTacke',
+  researchgate: 'https://www.researchgate.net/profile/Felix-Tacke'
+};
 
 export const profile = {
   name: 'Felix Tacke',
@@ -24,12 +31,12 @@ export const profile = {
     { label: 'Institute of Romance Philology', href: 'https://www.uni-marburg.de/de/fb10/romanistik' },
     { label: 'Research Center Deutscher Sprachatlas (DSA)', href: 'https://www.uni-marburg.de/en/fb09/dsa' }
   ],
-  /** one line on the home page; the ResearchGate address is the profile found via its public search listing (checked 2026-12-21) */
+  /** one line on the home page */
   links: [
-    { label: 'University profile', href: 'https://uni-marburg.de/YW1KYG' },
-    { label: 'ORCID', href: 'https://orcid.org/0000-0002-6716-7839' },
-    { label: 'GitHub', href: 'https://github.com/FTacke' },
-    { label: 'ResearchGate', href: 'https://www.researchgate.net/profile/Felix-Tacke' }
+    { label: 'University profile', href: profileUrls.university },
+    { label: 'ORCID', href: profileUrls.orcid },
+    { label: 'GitHub', href: profileUrls.github },
+    { label: 'ResearchGate', href: profileUrls.researchgate }
   ],
   email: 'felix.tacke@uni-marburg.de'
 };
@@ -107,6 +114,7 @@ export const areas: Area[] = [
 /* ------------------------------------------------------------------ projects ---------- */
 export type TileVariant = 'dfg' | 'corapan' | 'coprepan' | 'mares';
 export type ProjectGroup = 'research' | 'corpora' | 'teaching' | 'earlier';
+export interface ProjectLink { label: string; href: string }
 export interface Project {
   slug: string;
   name: string;
@@ -116,23 +124,59 @@ export interface Project {
   tile?: TileVariant;
   group: ProjectGroup;
   href: string;
+  /** external resources shown under the introduction of the project page; the first one is the main entry point */
+  links?: ProjectLink[];
 }
 const p = (slug: string) => `/projects/${slug}/`;
+const doi = (id: string) => `https://doi.org/${id}`;
+
+export const dfg = {
+  title: 'Profiling Spanish Pluricentricity: National Standard Varieties as Configurations of Standard Usage',
+  number: '589066669',
+  years: '2027–2030',
+  funder: 'Deutsche Forschungsgemeinschaft (DFG)'
+};
 
 /**
  * Project registry. `corapan` keeps its old URL and now denotes the Public Pilot Corpus (published works, Zenodo
  * records and links in circulation describe that corpus); the current research corpus lives at `corapan-research`.
  */
 export const projects: Project[] = [
-  { slug: 'dfg-pluricentricity', name: 'Profiling Spanish Pluricentricity', card: 'DFG project on national standard varieties of Spanish as configurations of standard usage, 2027–2030.', tile: 'dfg', group: 'research', href: p('dfg-pluricentricity') },
+  { slug: 'dfg-pluricentricity', name: 'Profiling Spanish Pluricentricity', card: `DFG project on national standard varieties of Spanish as configurations of standard usage, ${dfg.years}.`, tile: 'dfg', group: 'research', href: p('dfg-pluricentricity') },
   { slug: 'mares', name: 'MARES', card: 'Networks, multilingualism and everyday language experience of Latin American migrants in Marburg.', tile: 'mares', group: 'research', href: p('mares') },
   { slug: 'corapan-research', name: 'CO.RA.PAN', card: 'A large corpus of professional radio speech from the Spanish-speaking world, built with AI-assisted and validated procedures.', tile: 'corapan', group: 'corpora', href: p('corapan-research') },
   { slug: 'copre-pan', name: 'CO.PRE.PAN', card: 'A newly developed corpus of Spanish-language online press, methodologically aligned with CO.RA.PAN.', tile: 'coprepan', group: 'corpora', href: p('copre-pan') },
-  { slug: 'promat', name: 'Pronunciation Matters', card: 'Authentic learner speech in English, French, Spanish and German for research, university teaching and schools.', img: '/img/projects/promat.jpg', group: 'teaching', href: p('promat') },
-  { slug: 'linguistik', name: 'Linguistik im Spanischunterricht', card: 'Open digital textbook for (prospective) teachers of Spanish, with embedded audio and interactive maps.', img: '/img/projects/linguistik.jpg', group: 'teaching', href: p('linguistik') },
-  { slug: 'games', name: 'Games.Hispanistica', card: 'Quizzes and games that turn linguistic categories into exercises.', img: '/img/projects/games.jpg', group: 'teaching', href: p('games') },
-  { slug: 'corapan', name: 'CO.RA.PAN – Public Pilot Corpus', card: 'The openly accessible pilot corpus of about 1.5 million words, with web application and data releases.', img: '/img/projects/corapan.jpg', group: 'earlier', href: p('corapan') },
-  { slug: 'marele', name: 'MAR.ELE', card: 'Corpus of Spanish pronunciation by learners in Marburg, with web application and open data.', img: '/img/projects/marele.jpg', group: 'earlier', href: p('marele') }
+  { slug: 'promat', name: 'Pronunciation Matters', card: 'Authentic learner speech in English, French, Spanish and German for research, university teaching and schools.', img: '/img/projects/promat.jpg', group: 'teaching', href: p('promat'),
+    links: [
+      { label: 'pronunciation-matters.de', href: 'https://pronunciation-matters.de/' },
+      { label: 'Video (German)', href: 'https://youtu.be/ucvpPAONGoY' },
+      { label: 'GitHub', href: profileUrls.github }
+    ] },
+  { slug: 'linguistik', name: 'Linguistik im Spanischunterricht', card: 'Open digital textbook for (prospective) teachers of Spanish, with embedded audio and interactive maps.', img: '/img/projects/linguistik.jpg', group: 'teaching', href: p('linguistik'),
+    links: [
+      { label: 'Digital book', href: 'https://linguistik.hispanistica.com' },
+      { label: 'GitHub', href: 'https://github.com/FTacke/linguistik' },
+      { label: 'DOI (textbook)', href: doi('10.17192/openumr/598') },
+      { label: 'DOI (code)', href: doi('10.5281/zenodo.19255666') }
+    ] },
+  { slug: 'games', name: 'Games.Hispanistica', card: 'Quizzes and games that turn linguistic categories into exercises.', img: '/img/projects/games.jpg', group: 'teaching', href: p('games'),
+    links: [
+      { label: 'Web application', href: 'https://games.hispanistica.com' },
+      { label: 'GitHub', href: 'https://github.com/FTacke/hispanistica_games' }
+    ] },
+  { slug: 'corapan', name: 'CO.RA.PAN – Public Pilot Corpus', card: 'The openly accessible pilot corpus of about 1.5 million words, with web application and data releases.', img: '/img/projects/corapan.jpg', group: 'earlier', href: p('corapan'),
+    links: [
+      { label: 'Web application', href: 'https://corapan.hispanistica.com' },
+      { label: 'GitHub', href: 'https://github.com/FTacke/corapan-webapp' },
+      { label: 'DOI (web application)', href: doi('10.5281/zenodo.17834023') }
+    ] },
+  { slug: 'marele', name: 'MAR.ELE', card: 'Corpus of Spanish pronunciation by learners in Marburg, with web application and open data.', img: '/img/projects/marele.jpg', group: 'earlier', href: p('marele'),
+    links: [
+      { label: 'Web application', href: 'https://marele.hispanistica.com' },
+      { label: 'GitHub', href: 'https://github.com/FTacke/marele-webapp' },
+      { label: 'DOI (web application)', href: doi('10.5281/zenodo.15373525') },
+      { label: 'DOI (corpus)', href: doi('10.5281/zenodo.15373537') }
+    ] }
 ];
 export const projectBySlug = (slug: string) => projects.find((x) => x.slug === slug);
 
@@ -148,12 +192,4 @@ export const umbrella = { slug: 'panhispanic-media-corpora', name: 'Panhispanic 
 /** Slugs that may carry publications and updates (projects plus the umbrella name). */
 export const projectSlugs = [...projects.map((x) => x.slug), umbrella.slug];
 export const projectName = (slug: string) => projectBySlug(slug)?.name ?? (slug === umbrella.slug ? umbrella.name : slug);
-
-export const dfg = {
-  title: 'Profiling Spanish Pluricentricity: National Standard Varieties as Configurations of Standard Usage',
-  number: '589066669',
-  years: '2027–2030',
-  funder: 'Deutsche Forschungsgemeinschaft (DFG)'
-};
-
-export const external = projectLinks;
+export const projectHref = (slug: string) => projectBySlug(slug)?.href ?? (slug === umbrella.slug ? umbrella.href : p(slug));

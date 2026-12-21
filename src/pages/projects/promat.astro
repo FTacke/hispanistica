@@ -1,7 +1,14 @@
 ---
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
-import { projectLinks } from '../../config/links';
-const team = projectLinks.pronunciation_matters.team;
+import ProjectLinks from '../../components/ProjectLinks.astro';
+import { profileUrls } from '../../data/site';
+
+const staff = 'https://www.uni-marburg.de/de/fb';
+const team = {
+  english: { name: 'Rolf Kreyer', url: `${staff}10/iaa/institut/personen/kreyer` },
+  french: { name: 'Janina Reinhardt', url: `${staff}10/romanistik/institut/ordner_lehrende/lehrende/staff-info-redirect?dn=6zh9to4uac` },
+  german: { name: 'Kathrin Siebold', url: `${staff}09/igs/arbeitsgruppen/dafz/mitarbeiter-innen/siebold` }
+};
 ---
 <ProjectLayout slug="promat" title="Pronunciation Matters" description="Pronunciation Matters – Fremdsprachen digital erforschen und lehren. Multilingual learner-pronunciation platform for research, university teaching and schools.">
   <p class="lede">
@@ -10,11 +17,7 @@ const team = projectLinks.pronunciation_matters.team;
     teaching and school transfer.
   </p>
 
-  <p class="links">
-    <a href="https://pronunciation-matters.de/" target="_blank" rel="noopener noreferrer">pronunciation-matters.de →</a>
-    <a href={projectLinks.pronunciation_matters.youtube} target="_blank" rel="noopener noreferrer">Video (German)</a>
-    <a href={projectLinks.general.githubProfile} target="_blank" rel="noopener noreferrer">GitHub</a>
-  </p>
+  <ProjectLinks slug="promat" />
 
   <p>
     The project builds on the workflows of <a href="/projects/marele/">MAR.ELE</a> (data collection, AI-supported
@@ -26,11 +29,11 @@ const team = projectLinks.pronunciation_matters.team;
 
   <p>
     Pronunciation Matters is a collaborative project at Marburg University, coordinated by
-    <a href={projectLinks.general.felixTacke} target="_blank" rel="noopener noreferrer">Felix Tacke</a>, who is responsible for the
+    <a href={profileUrls.university} target="_blank" rel="noopener noreferrer">Felix Tacke</a>, who is responsible for the
     Spanish corpus and the digital infrastructure. The other language corpora are the responsibility of
-    <a href={team[1].url} target="_blank" rel="noopener noreferrer">{team[1].name}</a> (English),
-    <a href={team[0].url} target="_blank" rel="noopener noreferrer">{team[0].name}</a> (French) and
-    <a href={team[2].url} target="_blank" rel="noopener noreferrer">{team[2].name}</a> (German as a foreign / second language).
+    <a href={team.english.url} target="_blank" rel="noopener noreferrer">{team.english.name}</a> (English),
+    <a href={team.french.url} target="_blank" rel="noopener noreferrer">{team.french.name}</a> (French) and
+    <a href={team.german.url} target="_blank" rel="noopener noreferrer">{team.german.name}</a> (German as a foreign / second language).
   </p>
 
   <p>

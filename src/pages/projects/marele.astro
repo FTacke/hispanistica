@@ -1,6 +1,6 @@
 ---
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
-import { projectLinks } from '../../config/links';
+import ProjectLinks from '../../components/ProjectLinks.astro';
 ---
 <ProjectLayout slug="marele" title="MAR.ELE" description="MAR.ELE – Marburg learner corpus of Spanish pronunciation: audio, aligned transcriptions and metadata, with web application and open data.">
   <p class="lede">
@@ -9,12 +9,7 @@ import { projectLinks } from '../../config/links';
     environment.
   </p>
 
-  <p class="links">
-    <a href={projectLinks.marele.webapp} target="_blank" rel="noopener noreferrer">Web application →</a>
-    <a href={projectLinks.marele.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-    <a href="https://doi.org/10.5281/zenodo.15373525" target="_blank" rel="noopener noreferrer">DOI (web application)</a>
-    <a href="https://doi.org/10.5281/zenodo.15373537" target="_blank" rel="noopener noreferrer">DOI (corpus)</a>
-  </p>
+  <ProjectLinks slug="marele" />
 
   <p>
     The corpus documents the spoken production of learners of Spanish with different linguistic backgrounds and proficiency
