@@ -2,10 +2,14 @@
 
 An overview of Digital Humanities projects in Hispanic linguistics at Philipps-Universität Marburg, under the direction of Prof. Dr. Felix Tacke.
 
-## Projects
+## Site
 
-- **CO.RA.PAN**: Corpus Radiofónico Panhispánico – Audio and transcription corpus for the study of pluricentric Spanish. [Live](https://corapan.hispanistica.com) | [GitHub](https://github.com/FTacke/corapan-webapp)
-- **MAR.ELE**: Learner pronunciation corpus for Spanish as a foreign language. [Live](https://marele.hispanistica.com) | [GitHub](https://github.com/FTacke/marele-webapp)
+Personal research platform of Felix Tacke (research, teaching, projects, publications, research notes). Astro, no
+client framework. Publication data come from the ORCID Public API (snapshot in `data/`), enriched by an editorial
+layer and open-access information; see [docs/orcid-sync.md](docs/orcid-sync.md) and [docs/content-guide.md](docs/content-guide.md).
+
+Project pages (URLs unchanged): `/projects/corapan/` (now the Public Pilot Corpus), `/projects/marele/`, `/projects/promat/`, `/projects/linguistik/`, `/projects/games/`;
+new: `/projects/dfg-pluricentricity/`, `/projects/corapan-research/`, `/projects/copre-pan/`, `/projects/mares/`, `/projects/panhispanic-media-corpora/` (umbrella name).
 
 ---
 

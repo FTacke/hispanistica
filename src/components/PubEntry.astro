@@ -1,0 +1,60 @@
+---
+import { typeLabels, pubHref, type Publication } from '../data/publications';
+import { oaDetail } from '../data/oa';
+
+interface Props {
+  pub: Publication;
+  /** show the BibTeX disclosure */
+  bibtex?: boolean;
+  /** show the year inside the citation (lists that are not grouped by year) */
+  tag?: 'li' | 'div';
+}
+const { pub: p, bibtex = false, tag = 'li' } = Astro.props;
+
+const join = (a: string[]) => a.join(' / ');
+const eds = (a: string[]) => `${join(a)} (${a.length > 1 ? 'eds.' : 'ed.'})`;
+const author = p.authors.length ? join(p.authors) : p.editors.length ? eds(p.editors) : '';
+const edNote = p.authors.length && p.editors.length ? eds(p.editors) : '';
+const series = p.series ? ` (${p.series}${p.number && p.type !== 'article' && p.type !== 'review' ? ' ' + p.number : ''})` : '';
+const placePub = [p.place, p.publisher].filter(Boolean).join(': ');
+const url = pubHref(p);
+const italicTitle = p.type === 'monograph' || p.type === 'dataset' || (p.type === 'edited' && !p.container);
+const oa = p.oa;
+/**
+ * Full-text links only where a link is established: a PDF address, or a landing page that is not just the DOI
+ * (already shown) and comes from Unpaywall or has been verified by hand. Unverified manual entries show the
+ * open-access mark only.
+ */
+const doiUrl = p.doi ? `https://doi.org/${p.doi}` : null;
+const trusted = oa.source === 'unpaywall' || !oa.unverified;
+const pdf = oa.state === 'open' && trusted ? oa.pdf : null;
+const landing = oa.state === 'open' && trusted && oa.landingPage && oa.landingPage !== doiUrl && oa.landingPage !== p.url ? oa.landingPage : null;
+const stop = /[.!?…]$/.test(p.title) ? '' : '.';
+const vol = [p.volume, p.number && p.volume ? `(${p.number})` : p.number].filter(Boolean).join('');
+const Tag = tag;
+---
+<Tag id={p.anchor} class="pub" data-type={p.type} data-themes={p.themes.join(' ')} data-projects={p.projects.join(' ')}>
+  <p class="cite">
+    {author} ({p.year}):
+    {italicTitle ? <i class="t">{p.title}</i> : <span class="t">{p.title}</span>}{p.type === 'dataset' ? ' [Research data].' : stop}
+    {(p.type === 'article' || p.type === 'review') && p.container && (<Fragment>In: <i>{p.container}</i>{vol ? ` ${vol}` : ''}{p.pages ? `, ${p.pages}` : ''}.</Fragment>)}
+    {p.type === 'chapter' && (<Fragment>In: {edNote ? `${edNote}: ` : ''}<i>{p.container}</i>.{placePub ? ` ${placePub}` : ''}{series}{p.pages ? `, ${p.pages}` : ''}.</Fragment>)}
+    {p.type === 'edited' && p.container && (<Fragment>Special issue of <i>{p.container}</i>{p.volume ? ` ${p.volume}` : ''}{p.pages ? `, ${p.pages}` : ''}.</Fragment>)}
+    {(p.type === 'monograph' || (p.type === 'edited' && !p.container)) && placePub && <Fragment>{placePub}{series}.</Fragment>}
+    {p.type === 'dataset' && placePub && <Fragment>{placePub}.</Fragment>}
+  </p>
+  <div class="meta">
+    <span class="type">{typeLabels[p.type]}</span>
+    {url && <a href={url}>{p.doi ? `doi:${p.doi}` : url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a>}
+    {p.links.map((l) => <a href={l.href}>{l.label}</a>)}
+    {oa.state === 'open' && <span class="oa-pill" title={oaDetail(oa)}>Open access</span>}
+    {pdf && <a href={pdf} rel="noopener">PDF</a>}
+    {landing && !pdf && <a href={landing} rel="noopener">Full text</a>}
+    {bibtex && p.bibtex && (
+      <details>
+        <summary>BibTeX</summary>
+        <pre class="bibtex">{p.bibtex.replace(/,(\w+=)/g, ',\n  $1').replace(/\}\s*$/, '\n}')}</pre>
+      </details>
+    )}
+  </div>
+</Tag>

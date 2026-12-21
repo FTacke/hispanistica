@@ -1,0 +1,31 @@
+import { defineCollection, z } from 'astro:content';
+
+/**
+ * Research notes and short project updates share one collection, so nothing is maintained twice:
+ * a project page lists its updates/notes from the same files that feed the Research Notes index.
+ * `draft` and `illustrative` entries are only built in development and never in a release build.
+ */
+const notes = defineCollection({
+  type: 'content',
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    kind: z.enum(['note', 'update']).default('note'),
+    /** one or two sentences for lists and the project pages */
+    summary: z.string(),
+    /** italic standfirst under the title (notes only) */
+    dek: z.string().optional(),
+    /** project slugs, see src/data/site.ts */
+    projects: z.array(z.string()).default([]),
+    /** theme ids, see data/editorial/themes.json */
+    themes: z.array(z.string()).default([]),
+    /** show in the curated "Recent" block of the home page (published entries only) */
+    featured: z.boolean().default(false),
+    draft: z.boolean().default(false),
+    /** made-up example data: layout demonstration only, never published */
+    illustrative: z.boolean().default(false)
+  })
+});
+
+export const collections = { notes };

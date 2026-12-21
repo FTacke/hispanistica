@@ -1,0 +1,36 @@
+---
+/** DFG project page. The project (research undertaking) is kept apart from the corpora (infrastructure) but linked to them. */
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import { dfg, profile } from '../../data/site';
+---
+<ProjectLayout slug="dfg-pluricentricity" title="Profiling Spanish Pluricentricity" description={`${dfg.title} – DFG project ${dfg.number}, ${dfg.years}.`} pubHeading="Preparatory and related publications">
+  <p class="lede">
+    <em>Profiling Spanish Pluricentricity: National Standard Varieties as Configurations of Standard Usage.</em>
+    DFG project {dfg.number}, funded {dfg.years}.
+  </p>
+
+  <p>
+    Spanish has several national centres, each with its own norms of usage. Codification is organised largely across
+    borders, so dictionaries and grammars say little about what standard usage actually looks like in a given country.
+    The project describes national standard varieties of Spanish empirically: as configurations of standard usage across
+    many linguistic features instead of as deviations from a single reference norm.
+  </p>
+  <ul>
+    <li>to describe national standard varieties as configurations of features of standard usage;</li>
+    <li>to compare these configurations across the Spanish-speaking world on the basis of methodologically aligned corpora of spoken and written media usage;</li>
+    <li>to make corpora, data and methods available as open, documented research infrastructure.</li>
+  </ul>
+  <p>
+    The empirical basis is formed by the radio corpus <a href="/projects/corapan-research/">CO.RA.PAN</a> and the press
+    corpus <a href="/projects/copre-pan/">CO.PRE.PAN</a>. Both are developed as research infrastructures of their own and
+    continue in parallel to the project; the development work on which the project builds began before the funding period.
+  </p>
+
+  <h2>Team</h2>
+  <ul class="team">
+    <li><strong>Principal investigator:</strong> {profile.name}</li>
+    <li><strong>Doctoral researcher:</strong> one position</li>
+    <li><strong>Student research assistants:</strong> two positions</li>
+  </ul>
+  <p class="note-line">Names and start dates will be added once the positions are filled.</p>
+</ProjectLayout>

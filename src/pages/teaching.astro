@@ -1,0 +1,53 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ProjectRow from '../components/ProjectRow.astro';
+import { projectBySlug } from '../data/site';
+
+const rows = ['linguistik', 'promat', 'games'].map((s) => projectBySlug(s)!);
+const news = 'https://www.uni-marburg.de/de/aktuelles/news/2026/kompetent-durch-die-digitale-medienwelt-marburger-lehrprojekt-ausgezeichnet';
+---
+<SiteLayout title="Teaching – Hispanistica" description="Teaching profile of Felix Tacke: Spanish linguistics from structural, historical and variational perspectives, research-based learning and open educational resources for teacher education." current="teaching">
+  <div class="wrap">
+    <div class="page-head" style="padding-bottom:1.25rem">
+      <h1>Teaching</h1>
+    </div>
+
+    <div class="detail detail--wide">
+      <p class="lede">
+        My teaching approaches the Spanish language from structural, historical and variational perspectives, combining
+        foundational linguistic education with research-based learning. Students engage with authentic linguistic data
+        and contribute to the development of empirical research projects. Language history is taught starting from the
+        contemporary language, and my own research feeds directly into the courses; <a href="/projects/mares/">MARES</a>
+        is one example.
+      </p>
+      <p class="lede">
+        A particular emphasis lies on connecting linguistic research with teacher education. Together with students, I
+        develop open educational resources that draw on digital humanities methods to explore new forms of linguistic
+        learning beyond traditional textbooks.
+      </p>
+    </div>
+
+    <div class="prows">
+      {rows.map((p) => <ProjectRow project={p} />)}
+    </div>
+
+    <div class="detail detail--wide">
+      <h2>Recognition</h2>
+      <ul class="recognition">
+        <li>
+          <span class="when">2025</span>
+          <div>Teaching award <em>Lehre@Philipp</em> (Marburg University) for <a href="/projects/promat/">Pronunciation Matters</a>.</div>
+        </li>
+        <li>
+          <span class="when">2026</span>
+          <div>
+            The teaching project <em>Studierende als Produzierende: Mehrstufige Lernprozesse zwischen Lehrbucharbeit und Gamification</em>
+            was selected for closer review by the jury of the Hessischer Hochschulpreis für Exzellenz in der Lehre (site visit);
+            it was not among the prize winners.
+            <a href={news}>University news (German) →</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</SiteLayout>

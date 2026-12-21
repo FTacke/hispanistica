@@ -1,0 +1,159 @@
+/**
+ * Editorial content of the site (profile, research areas, project registry). Bibliographic data live in
+ * ./publications.ts and are never duplicated here: areas and projects only reference work ids and themes.
+ * Wording is a first editorial draft and needs the author's review.
+ */
+import { projectLinks } from '../config/links';
+
+export const nav = [
+  { id: 'research', label: 'Research', href: '/research/' },
+  { id: 'teaching', label: 'Teaching', href: '/teaching/' },
+  { id: 'projects', label: 'Projects', href: '/projects/' },
+  { id: 'publications', label: 'Publications', href: '/publications/' },
+  { id: 'notes', label: 'Research Notes', href: '/notes/' }
+] as const;
+export type NavId = (typeof nav)[number]['id'] | '';
+
+export const profile = {
+  name: 'Felix Tacke',
+  title: 'Professor of Hispanic Linguistics',
+  photo: '/img/felix-tacke-round.jpg',
+  photoAlt: 'Portrait of Felix Tacke',
+  university: 'Marburg University',
+  affiliations: [
+    { label: 'Institute of Romance Philology', href: 'https://www.uni-marburg.de/de/fb10/romanistik' },
+    { label: 'Research Center Deutscher Sprachatlas (DSA)', href: 'https://www.uni-marburg.de/en/fb09/dsa' }
+  ],
+  /** one line on the home page; the ResearchGate address is the profile found via its public search listing (checked 2026-12-21) */
+  links: [
+    { label: 'University profile', href: 'https://uni-marburg.de/YW1KYG' },
+    { label: 'ORCID', href: 'https://orcid.org/0000-0002-6716-7839' },
+    { label: 'GitHub', href: 'https://github.com/FTacke' },
+    { label: 'ResearchGate', href: 'https://www.researchgate.net/profile/Felix-Tacke' }
+  ],
+  email: 'felix.tacke@uni-marburg.de'
+};
+
+/** Third-person short biography, written to be reused for talk announcements, conference programmes and publisher information. */
+export const bio =
+  'Felix Tacke is Professor of Hispanic Linguistics at Marburg University. Trained as a Romance philologist, he works comparatively across the Romance languages. ' +
+  'His current research focuses on linguistic variation and language dynamics, particularly on standardization and pluricentricity in Spanish, combining linguistic research with digital and corpus-based methods. ' +
+  'He also investigates multilingual practices and sociolinguistic networks in contexts of migration. ' +
+  'His digital humanities projects connect linguistic research with university teaching, teacher education and the development of open educational resources.';
+
+/**
+ * Curated "Recent" block of the home page: work ids (DOI or stable id from data/orcid/works.json), newest first.
+ * Only ids are kept here; the bibliographic data come from the ORCID snapshot. Published research notes join the
+ * block when they carry `featured: true` in their front matter (see docs/content-guide.md).
+ */
+export const recentWorks = ['10.17192/openumr/598', '10.4324/9781003629078-9'];
+
+/* ------------------------------------------------------------------ research ---------- */
+export interface Area {
+  id: string;
+  group: 'current' | 'broader';
+  title: string;
+  text: string;
+  /** topic ids (data/editorial/themes.json); the "Related publications" link filters by all of them */
+  topics: string[];
+  projects: string[];
+}
+
+export const areas: Area[] = [
+  {
+    id: 'standardization-variation', group: 'current',
+    title: 'Standardization, Variation and Language Dynamics',
+    text: 'How do standard varieties emerge, how do they differ from one another, and how do they change? Standard languages are understood not only as products of codification but also as the outcome of informal standardization in public communication and of regionalization. For Spanish, the focus lies on pluricentricity: national standard varieties are described empirically, as configurations of standard usage across many linguistic features rather than as deviations from a single reference norm. The Romance languages provide the comparative frame.',
+    topics: ['variation-standardization'],
+    projects: ['dfg-pluricentricity']
+  },
+  {
+    id: 'digital-corpus', group: 'current',
+    title: 'Digital and Corpus Linguistics',
+    text: 'Corpora, annotation procedures and search interfaces are treated as part of the research design itself. They are developed as open and documented research infrastructures, so that data and tools can be reused in research and in teaching. A particular interest lies in how automated procedures can be used in corpus construction without giving up scientific control.',
+    topics: ['digital-corpus'],
+    projects: ['corapan-research', 'copre-pan', 'promat']
+  },
+  {
+    id: 'multilingualism-networks', group: 'current',
+    title: 'Multilingualism, Migration and Sociolinguistic Networks',
+    text: 'How do speakers live with several languages in everyday life, and how are their linguistic practices tied to social networks? This research line addresses multilingual repertoires and language experience in contexts of migration, in particular among Latin American migrants in Marburg. It is carried out together with students, who take part in the empirical work.',
+    topics: ['multilingualism-migration'],
+    projects: ['mares']
+  },
+  {
+    id: 'diversity-policy', group: 'broader',
+    title: 'Language Policy, Linguistic Diversity and Minority Languages',
+    text: 'Language policy is examined as the framework in which linguistic diversity is protected, regulated or restricted. The research combines the analysis of legal and institutional frameworks, above all the European Charter for Regional or Minority Languages, with questions of language and space, such as territoriality, and with language ideologies in public discourse. Case studies range from Catalan in the press to the relation between minority languages and democracy in Germany and Spain.',
+    topics: ['language-policy-minority', 'language-space'],
+    projects: []
+  },
+  {
+    id: 'historical-comparative', group: 'broader',
+    title: 'Historical and Comparative Romance Linguistics',
+    text: 'The historical syntax and pragmatics of Romance languages are studied comparatively across Spanish, French, Italian and Portuguese and across medieval and modern stages. Particular attention is paid to deictic and presentative constructions and to the ways in which speakers direct attention. The work is complemented by studies on Anglo-Norman, and the historical perspective also informs how language history is taught.',
+    topics: ['historical-linguistics'],
+    projects: []
+  },
+  {
+    id: 'construction-grammar', group: 'broader',
+    title: 'Construction Grammar, Cognition and Discourse',
+    text: 'Construction grammar, discourse traditions and genres are brought together in a usage-based view of how form, context and text type interact. The question is how conventionalized pairings of form and meaning are shaped by the communicative conditions in which they are used. This line of research led to an edited volume on constructions, contexts and genres (2024).',
+    topics: ['grammar-cognition-discourse'],
+    projects: []
+  }
+];
+
+/* ------------------------------------------------------------------ projects ---------- */
+export type TileVariant = 'dfg' | 'corapan' | 'coprepan' | 'mares';
+export type ProjectGroup = 'research' | 'corpora' | 'teaching' | 'earlier';
+export interface Project {
+  slug: string;
+  name: string;
+  /** one short sentence for the overview (the logo already carries the name) */
+  card: string;
+  img?: string;
+  tile?: TileVariant;
+  group: ProjectGroup;
+  href: string;
+}
+const p = (slug: string) => `/projects/${slug}/`;
+
+/**
+ * Project registry. `corapan` keeps its old URL and now denotes the Public Pilot Corpus (published works, Zenodo
+ * records and links in circulation describe that corpus); the current research corpus lives at `corapan-research`.
+ */
+export const projects: Project[] = [
+  { slug: 'dfg-pluricentricity', name: 'Profiling Spanish Pluricentricity', card: 'DFG project on national standard varieties of Spanish as configurations of standard usage, 2027–2030.', tile: 'dfg', group: 'research', href: p('dfg-pluricentricity') },
+  { slug: 'mares', name: 'MARES', card: 'Networks, multilingualism and everyday language experience of Latin American migrants in Marburg.', tile: 'mares', group: 'research', href: p('mares') },
+  { slug: 'corapan-research', name: 'CO.RA.PAN', card: 'A large corpus of professional radio speech from the Spanish-speaking world, built with AI-assisted and validated procedures.', tile: 'corapan', group: 'corpora', href: p('corapan-research') },
+  { slug: 'copre-pan', name: 'CO.PRE.PAN', card: 'A newly developed corpus of Spanish-language online press, methodologically aligned with CO.RA.PAN.', tile: 'coprepan', group: 'corpora', href: p('copre-pan') },
+  { slug: 'promat', name: 'Pronunciation Matters', card: 'Authentic learner speech in English, French, Spanish and German for research, university teaching and schools.', img: '/img/projects/promat.jpg', group: 'teaching', href: p('promat') },
+  { slug: 'linguistik', name: 'Linguistik im Spanischunterricht', card: 'Open digital textbook for (prospective) teachers of Spanish, with embedded audio and interactive maps.', img: '/img/projects/linguistik.jpg', group: 'teaching', href: p('linguistik') },
+  { slug: 'games', name: 'Games.Hispanistica', card: 'Quizzes and games that turn linguistic categories into exercises.', img: '/img/projects/games.jpg', group: 'teaching', href: p('games') },
+  { slug: 'corapan', name: 'CO.RA.PAN – Public Pilot Corpus', card: 'The openly accessible pilot corpus of about 1.5 million words, with web application and data releases.', img: '/img/projects/corapan.jpg', group: 'earlier', href: p('corapan') },
+  { slug: 'marele', name: 'MAR.ELE', card: 'Corpus of Spanish pronunciation by learners in Marburg, with web application and open data.', img: '/img/projects/marele.jpg', group: 'earlier', href: p('marele') }
+];
+export const projectBySlug = (slug: string) => projects.find((x) => x.slug === slug);
+
+export const projectGroups: { id: ProjectGroup; title: string; href?: string }[] = [
+  { id: 'research', title: 'Research projects' },
+  { id: 'corpora', title: 'Panhispanic Media Corpora', href: '/projects/panhispanic-media-corpora/' },
+  { id: 'teaching', title: 'Teaching & digital resources' },
+  { id: 'earlier', title: 'Earlier projects' }
+];
+
+/** Umbrella name of the two corpora: an explanatory page, not a project of its own (never listed as one). */
+export const umbrella = { slug: 'panhispanic-media-corpora', name: 'Panhispanic Media Corpora', href: p('panhispanic-media-corpora') };
+/** Slugs that may carry publications and updates (projects plus the umbrella name). */
+export const projectSlugs = [...projects.map((x) => x.slug), umbrella.slug];
+export const projectName = (slug: string) => projectBySlug(slug)?.name ?? (slug === umbrella.slug ? umbrella.name : slug);
+
+export const dfg = {
+  title: 'Profiling Spanish Pluricentricity: National Standard Varieties as Configurations of Standard Usage',
+  number: '589066669',
+  years: '2027–2030',
+  funder: 'Deutsche Forschungsgemeinschaft (DFG)'
+};
+
+export const external = projectLinks;

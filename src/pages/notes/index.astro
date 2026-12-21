@@ -1,0 +1,31 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { getNotes, kindLabel, fmtDate, isDemo } from '../../lib/notes';
+import { projectName, projectBySlug, umbrella } from '../../data/site';
+const notes = await getNotes();
+const href = (s: string) => projectBySlug(s)?.href ?? (s === umbrella.slug ? umbrella.href : `/projects/${s}/`);
+---
+<SiteLayout title="Research Notes – Hispanistica" description="Research notes and project updates by Felix Tacke." current="notes">
+  <div class="wrap">
+    <div class="page-head" style="padding-bottom:1.5rem">
+      <h1>Research Notes</h1>
+    </div>
+    {notes.length === 0 ? (
+      <p class="empty">No research notes or project updates have been published yet.</p>
+    ) : (
+      <ul class="notes notes--idx" style="margin-bottom:4rem">
+        {notes.map((n) => (
+          <li>
+            <span class="when">{fmtDate(n.data.date)}</span>
+            <div>
+              <span class="kind">{kindLabel[n.data.kind]}{isDemo(n) ? ' · preview only, not published' : ''}</span>
+              <h3><a href={`/notes/${n.slug}/`}>{n.data.title}</a></h3>
+              <p>{n.data.summary}</p>
+              {n.data.projects.length > 0 && <p class="tagline">{n.data.projects.map((s, i) => <Fragment>{i > 0 ? ' · ' : ''}<a href={href(s)}>{projectName(s)}</a></Fragment>)}</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</SiteLayout>

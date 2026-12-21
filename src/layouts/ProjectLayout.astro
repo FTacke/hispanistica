@@ -1,0 +1,68 @@
+---
+/**
+ * Frame of every project page: breadcrumb, small logo, the page's own content (slot), then the project's
+ * publications and updates, both taken from shared data (curation.json, content collection), never typed twice.
+ * The visible name is the logo; the page title is kept as a visually hidden h1.
+ */
+import SiteLayout from './SiteLayout.astro';
+import Banner from '../components/Banner.astro';
+import PubEntry from '../components/PubEntry.astro';
+import { projectBySlug } from '../data/site';
+import { byProject, newestFirst, pubsUrl } from '../data/publications';
+import { getNotes, kindLabel, fmtDate } from '../lib/notes';
+
+interface Props {
+  slug: string;
+  title: string;
+  description?: string;
+  /** slugs of further logos shown next to each other instead of the page's own logo (umbrella page) */
+  logos?: string[];
+  pubHeading?: string;
+}
+const { slug, title, description, logos, pubHeading = 'Publications' } = Astro.props;
+const shown = (logos ?? [slug]).map((s) => projectBySlug(s)).filter((x): x is NonNullable<typeof x> => Boolean(x));
+const pubs = byProject(slug).sort(newestFirst);
+const updates = await getNotes({ project: slug });
+---
+<SiteLayout title={`${title} – Projects – Hispanistica`} description={description} current="projects">
+  <div class="wrap">
+    <div class="detail">
+      <p class="crumbs"><a href="/projects/">← Projects</a></p>
+      {shown.length > 0 && (
+        <div class="detail-logos">
+          {shown.map((x) => <a class="detail-logo" href={x.href} tabindex="-1" aria-hidden="true"><Banner project={x} eager /></a>)}
+        </div>
+      )}
+      <h1 class="sr-only">{title}</h1>
+      <slot />
+
+      {pubs.length > 0 && (
+        <section class="detail-section" aria-labelledby="proj-pubs">
+          <h2 id="proj-pubs">{pubHeading}</h2>
+          <ol class="pubs pubs--list">
+            {pubs.map((p) => <PubEntry pub={p} />)}
+          </ol>
+          <p class="more-line"><a href={pubsUrl({ project: slug })}>Show in the publication list →</a></p>
+        </section>
+      )}
+
+      {updates.length > 0 && (
+        <section class="detail-section" aria-labelledby="proj-updates">
+          <h2 id="proj-updates">Updates and notes</h2>
+          <ul class="updates">
+            {updates.map((n) => (
+              <li>
+                <span class="when">{fmtDate(n.data.date)}</span>
+                <div>
+                  <span class="kind">{kindLabel[n.data.kind]}</span>
+                  <a href={`/notes/${n.slug}/`}>{n.data.title}</a>
+                  <span class="meta">{n.data.summary}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  </div>
+</SiteLayout>

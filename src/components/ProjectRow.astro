@@ -1,0 +1,15 @@
+---
+/** One project entry: small logo left, one sentence and the link right. The name is carried by the logo. */
+import Banner from './Banner.astro';
+import type { Project } from '../data/site';
+interface Props { project: Project }
+const { project: c } = Astro.props;
+---
+<article class="prow">
+  <a class="prow-logo" href={c.href} tabindex="-1" aria-hidden="true"><Banner project={c} /></a>
+  <div class="prow-text">
+    <h3 class="sr-only">{c.name}</h3>
+    <p>{c.card}</p>
+    <a class="prow-link" href={c.href}>Details<span class="sr-only"> on {c.name}</span> →</a>
+  </div>
+</article>
