@@ -1,83 +1,136 @@
 # ORCID, open access and editorial data
 
 ORCID is the leading bibliographic source. Everything else is layered on top and kept in separate files, so a
-synchronisation can never overwrite editorial work.
+synchronisation can never overwrite editorial work. The site always builds from the files in `data/`, without network.
 
 | Layer | File | Written by | Content |
 | --- | --- | --- | --- |
 | ORCID snapshot | `data/orcid/works.json` | `npm run orcid:sync` | normalised works (preferred version of each ORCID work group) |
-| raw ORCID responses | `data/orcid/raw/*.json` | `npm run orcid:sync` | last valid API answers, allow `--from-raw` re-normalisation without network |
-| sync status | `data/orcid/sync-status.json` (not committed) | `npm run orcid:sync` | last attempt, last success, error, diff |
-| themes, projects, extra links | `data/editorial/curation.json`, `themes.json` | by hand | keyed by stable work id |
+| raw ORCID responses | `data/orcid/raw/*.json` | `npm run orcid:sync` | the API answers behind the snapshot, allow `--from-raw` without network |
+| sync status | `data/orcid/sync-status.json` (not committed) | `npm run orcid:sync` | last attempt, last success, error, differences |
+| topics, projects, extra links | `data/editorial/curation.json`, `themes.json` | by hand | keyed by work id |
 | open access (automatic) | `data/oa/unpaywall.json` | `npm run oa:sync` | Unpaywall result per DOI |
 | open access (manual) | `data/editorial/oa-manual.json` | by hand | additions and corrections, also for works without DOI |
+
+## Routine
+
+The workflow [`data-sync.yml`](../.github/workflows/data-sync.yml) runs every Monday: ORCID sync, open-access lookup,
+all release checks, then a commit of `data/` to `main` and a deployment, both only if files changed. Its job summary
+lists added, removed and changed works, **works that still need a topic**, held-back works and warnings. A failed run
+changes nothing on the site; GitHub notifies the repository owner.
+
+The only recurring manual work is editorial and optional: give new works a topic in `curation.json`.
+
+```
+npm run data:sync            # orcid:sync + oa:sync + data:check, locally
+npm run release:check        # data check, typecheck, tests, build, link check, release check
+node scripts/check-links.mjs --external    # also request every external link
+```
 
 ## ORCID synchronisation
 
 ```
-npm run orcid:sync                      # anonymous access to the ORCID Public API v3.0 (works without any credential)
+npm run orcid:sync                      # anonymous access to the ORCID Public API v3.0 (no credential needed)
 ORCID_API_TOKEN=… npm run orcid:sync    # optional public-API token (Bearer); read-only either way
-npm run orcid:sync -- --from-raw        # re-normalise stored responses, no network
 npm run orcid:sync -- --dry-run         # fetch and report, write nothing
+npm run orcid:sync -- --from-raw        # re-normalise the stored responses; the sync date stays
+npm run orcid:sync -- --force           # accept a result in which works have disappeared
 ```
 
-* All public works are fetched (`/works`, then `/works/{put-codes}` in bundles of 100, which includes the BibTeX `citation`).
+* All public works are fetched (`/works`, then `/works/{put-codes}` in bundles of 100, which includes the BibTeX
+  `citation`). Only GET requests; the ORCID account is never modified.
 * **Work groups:** ORCID groups several versions of one work (e.g. the own entry and a Crossref entry). The preferred
   version is the one with the highest `display-index`; the other versions stay attached as `orcid.otherVersions` and
-  never overwrite it. This matters: for four works the Crossref version exists, and for one review it says
-  `journal-article` while the preferred entry says `book-review`.
+  never overwrite it.
 * **Types:** the native ORCID work type is authoritative (`book-review` → Review, `journal-article` → Journal article,
   `book-chapter` → Chapter, `data-set` → Research data, `journal-issue` → Edited volume). The BibTeX type is not used
   (reviews are exported as `@article`). Only for ORCID `book` the contributor roles decide between monograph and edited
   volume; this is recorded as `typeSource`.
-* **Identity:** the work id is the DOI (own DOI, relationship `self`). Works without DOI get `nd-<year>-<title words>-<hash>`,
-  derived from title, year, type, container and pages. Unmatched near-duplicates are reported, never merged silently.
-* **Failure behaviour:** the snapshot is replaced only by a complete, validated result. Network errors, HTTP errors,
-  malformed answers and a result with less than 70 % of the previous works (override: `--force`) leave the last valid
-  snapshot in place, write `sync-status.json` and exit with code 1. Retries: 4 attempts with back-off, `Retry-After` honoured.
-* Read-only: only GET requests; the ORCID account is never modified.
+* **The BibTeX record is published** (disclosure on the publications page), including its `note` field, i.e. the free
+  text of the ORCID entry. Do not keep anything there that must not be public on the website.
+
+### Work ids
+
+A new work gets its DOI as id (own DOI, relationship `self`); without DOI `nd-<year>-<title words>-<hash>`.
+**Afterwards the id never changes.** A work of the previous snapshot is recognised by its ORCID put code, work group,
+DOI or title and year, so adding a DOI, correcting a title or preferring another version keeps topics, projects and
+open-access entries attached. The DOI shown on the site is the separate `doi` field; an id is only a key. The summary
+reports such cases ("Id kept …"). Consequence: ids come from the history of the snapshot; do not delete
+`works.json` to "start fresh".
+
+### When the snapshot is rewritten
+
+Only if works changed, or if the stored sync date is about four weeks old. Record timestamps, display indexes and the
+order of identifiers do not count as changes. The date on the publications page is therefore the date of the last write:
+at most about five weeks behind the last successful run. The monthly write also keeps GitHub from disabling the
+schedule after 60 days without activity.
+
+### When something is wrong
+
+The snapshot is replaced only by a complete, validated result. In all cases marked "stops" the last valid snapshot
+stays, `sync-status.json` records the error and the exit code is 1.
+
+| Situation | Behaviour |
+| --- | --- |
+| API unreachable, timeout, HTTP 429/5xx, invalid JSON | up to 4 attempts with back-off (`Retry-After` honoured), then stops |
+| other HTTP errors (e.g. 404, expired token) | stops at once |
+| unexpected structure, no works, preferred version missing in the bulk answer (also as per-item error), record without type | stops |
+| a listed work lost its title or year | stops |
+| a **new** work without title or year | held back and reported; everything else is updated |
+| a work used in `curation.json`, `oa-manual.json` or `src/data/site.ts` disappeared | stops; remove the reference if the deletion is intended (or `--force`, then `data:check` still demands it) |
+| more than 5 % (at least 4) of the listed works disappeared | stops unless `--force` |
+| fewer works disappeared, none of them referenced | accepted and reported |
+| two ORCID groups with the same id | the first (or already listed) one is shown, the other reported |
+| error for a non-preferred version | warning |
+
+Editorial files are never written by any script.
 
 ## Open access (Unpaywall)
 
 ```
-UNPAYWALL_EMAIL=name@example.org npm run oa:sync        # looks up every work with its own DOI (reuses results younger than 30 days)
-npm run oa:sync -- --refresh                              # re-query everything
+UNPAYWALL_EMAIL=name@example.org npm run oa:sync     # every work with a DOI; results younger than 30 days are reused
+npm run oa:sync -- --refresh                          # re-query everything
 ```
 
-* Unpaywall requires a contact e-mail address; it is read from the environment and is never stored.
-* Stored per DOI: status, `is_oa`, `oa_status`, best location and all locations (landing page, PDF link, licence, version
-  such as published version / accepted manuscript / preprint, host). **Only links are stored; no PDF is downloaded or mirrored.**
-* A previous good result is never replaced by an error.
-* **Unknown is not closed.** The site distinguishes `open`, `no open copy found` (Unpaywall knows the DOI but found none) and
-  `unknown` (no DOI, DOI not covered, e.g. DataCite/Zenodo, or not yet checked). Only `open` is marked (a small green
-  "Open access" pill); there is no access filter and no mark for unknown or closed. PDF / full-text links are shown only
-  where Unpaywall reports an address or a manual entry has a `verified` date.
+* Unpaywall requires a contact e-mail address. It is read from the environment (in GitHub: repository secret
+  `UNPAYWALL_EMAIL`) and never stored. Without it the script does nothing and exits 0.
+* Stored per DOI: status, `is_oa`, `oa_status`, best location and all locations (landing page, PDF link, licence,
+  version such as published version / accepted manuscript / preprint, host). **Only links are stored; no PDF is
+  downloaded or mirrored.**
+* **An outage cannot do damage:** errors, malformed answers and a sudden "not found" keep the earlier result for that
+  DOI; after three failures in a row the remaining lookups are skipped; the exit code stays 0, with a notice. A result
+  is dropped only when the work is gone or has another DOI.
+* The file is rewritten only if results changed, or if it is about four weeks old.
+* **Unknown is not closed.** The site distinguishes `open`, `no open copy found` (Unpaywall knows the DOI but found
+  none) and `unknown` (no DOI, DOI not covered, e.g. DataCite/Zenodo, or not yet checked). Only `open` is marked (a
+  small "Open access" pill); there is no access filter and no mark for unknown or closed. PDF / full-text links are
+  shown only where Unpaywall reports an address or a manual entry has a `verified` date.
 * **Manual layer** (`oa-manual.json`): for works without DOI, repository versions, DataCite DOIs. Used where Unpaywall
   has no open location; `"override": true` replaces the Unpaywall result. Entries without `verified` date are shown
-  as open (pill only, no link) and flagged as author information in the tooltip; the 12 initial entries come from the author's note
-  "Open Access" in the ORCID record and still need link, licence and version.
+  as open (pill only, no link) and flagged as author information in the tooltip; the 12 initial entries come from the
+  author's note "Open Access" in the ORCID record and still need link, licence and version.
 
 ## Editorial layer
 
 * `curation.json`: `themes` (ids from `themes.json`), `projects` (slugs from `src/data/site.ts`), optional `links`.
-  A work **without** an entry is still listed (no theme). `npm run data:check` reports uncurated works, orphaned keys
-  (e.g. after a title change of a work without DOI), unknown themes and OA conflicts.
+  A work **without** an entry is still listed (no topic).
+* `npm run data:check` fails on anything that would silently vanish from the site: unknown work ids (curation,
+  `oa-manual.json`, `recentWorks`), unknown topic ids and project slugs (curation, research areas, note front matter),
+  and on an invalid snapshot. Works without topic are a warning.
 * Current status of the classification: first draft; the complete table for scientific control is
   [publication-classification.md](publication-classification.md) (`npm run data:classification`).
-* Filters (type, topic) have shareable URLs: `/publications/?topic=language-space&type=chapter&project=corapan`. A research
-  line may name several topics: `?topic=language-policy-minority,language-space` (any of them matches). The former
-  parameter `theme` is still read as an alias of `topic`; `oa` is ignored. Internally the ids stay `themes` in the data files;
-  "Topic" is only the public name.
-* The public page carries one source line ("Bibliographic data: public ORCID record …, synchronised <date of the last
-  successful sync>"). Data sources, enrichment and editorial classification are documented here, not on the page.
+* Filters (type, topic) have shareable URLs: `/publications/?topic=language-space&type=chapter&project=corapan`. A
+  research line may name several topics: `?topic=language-policy-minority,language-space` (any of them matches). The
+  former parameter `theme` is still read as an alias of `topic`; `oa` is ignored. Internally the ids stay `themes` in the
+  data files; "Topic" is only the public name.
+* The public page carries one source line ("Bibliographic data: public ORCID record …, synchronised <date>"). Data
+  sources, enrichment and editorial classification are documented here, not on the page.
 
-## Routine
+## Release checks
 
-```
-npm run data:sync            # orcid:sync + oa:sync + data:check
-npm run build                # release build
-node scripts/check-links.mjs [--external]
-```
-
-A prepared (inactive) automation is in [automation/orcid-sync.workflow.yml.example](automation/orcid-sync.workflow.yml.example).
-It is deliberately outside `.github/workflows`; activating it means copying it there.
+`node scripts/check-links.mjs` checks internal links, assets and anchors of `dist/`. `node scripts/check-dist.mjs` fails
+if a page of the previous site, a redirect or the CNAME is missing, if a draft or illustrative note was built, if the
+output contains local paths, uncleared e-mail addresses, manuscript markers (`_v2` …), secrets or source files, on an
+unintended `noindex`, on inconsistent canonical / robots / sitemap entries, and on publication filter links that name
+unknown topics or projects. The allowed addresses and required pages are listed at the top of the script.
+Tests: `npm test` (mock APIs and temporary directories; no network).

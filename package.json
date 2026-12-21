@@ -12,7 +12,11 @@
     "oa:sync": "node scripts/oa/unpaywall.mjs",
     "data:check": "node scripts/check-data.mjs",
     "data:classification": "node scripts/export-classification.mjs",
-    "data:sync": "npm run orcid:sync && npm run oa:sync && npm run data:check"
+    "data:sync": "npm run orcid:sync && npm run oa:sync && npm run data:check",
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "check:links": "node scripts/check-links.mjs",
+    "check:dist": "node scripts/check-dist.mjs",
+    "release:check": "npm run data:check && npm test && npm run build && npm run check:links && npm run check:dist"
   },
   "keywords": [
     "digital-humanities",

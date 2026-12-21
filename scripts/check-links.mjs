@@ -1,49 +1,75 @@
 #!/usr/bin/env node
 /**
  * Link check on the release build (run `npm run build` first):
- *   node scripts/check-links.mjs             internal links and #anchors only
- *   node scripts/check-links.mjs --external  also requests every external URL (GET, 8 in parallel, 20 s timeout)
+ *   node scripts/check-links.mjs [distDir]             internal links, assets and #anchors
+ *   node scripts/check-links.mjs [distDir] --external  also requests every external page link (GET, 8 in parallel, 20 s timeout)
+ * Absolute links to the site's own domain count as internal.
  * External status classes: ok (2xx/3xx), blocked (401/403/405/429/999: server refuses automated requests, needs a manual look), broken (4xx/5xx/network).
  */
-import { readFile, readdir } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { existsSync, statSync } from 'node:fs';
-import { dirname, resolve, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { resolve, relative } from 'node:path';
+import { ROOT, walk, tags } from './orcid/io.mjs';
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const dist = `${root}/dist`;
-if (!existsSync(dist)) { console.error('dist/ not found: run npm run build first'); process.exit(2); }
+const OWN = /^(https?:)?\/\/(www\.)?hispanistica\.com(?=[/?#]|$)/i;
+const dist = resolve(process.argv.slice(2).find((a) => !a.startsWith('--')) || `${ROOT}/dist`);
 const external = process.argv.includes('--external');
 
-async function walk(d) { const out = []; for (const e of await readdir(d, { withFileTypes: true })) { const p = join(d, e.name); if (e.isDirectory()) out.push(...await walk(p)); else if (e.name.endsWith('.html')) out.push(p); } return out; }
-const files = await walk(dist);
-const ids = new Map(); const links = [];
-for (const f of files) {
+if (!existsSync(dist)) {
+  console.error(`${dist} not found: run npm run build first`);
+  process.exit(2);
+}
+
+const all = await walk(dist);
+const route = (f) => '/' + relative(dist, f).replace(/\\/g, '/').replace(/(^|\/)index\.html$/, '$1');
+const ids = new Map(), links = [];
+for (const f of all) {
+  if (f.endsWith('.css')) {
+    for (const m of (await readFile(f, 'utf8')).matchAll(/url\(\s*(['"]?)([^'")]+)\1\s*\)/g)) links.push({ from: route(f), href: m[2] });
+  }
+  if (!f.endsWith('.html')) continue;
   const html = await readFile(f, 'utf8');
-  const route = '/' + f.slice(dist.length + 1).replace(/\\/g, '/').replace(/index\.html$/, '');
-  ids.set(route, new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])));
-  for (const m of html.matchAll(/<a\s[^>]*?href="([^"]*)"/g)) links.push({ from: route, href: m[1].replace(/&amp;/g, '&') });
+  const from = route(f);
+  ids.set(from, new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])));
+  for (const a of tags(html, 'a')) if (a.href !== undefined) links.push({ from, href: a.href, page: true });
+  for (const [name, attr] of [['link', 'href'], ['img', 'src'], ['script', 'src'], ['source', 'src'], ['iframe', 'src']])
+    for (const t of tags(html, name)) if (t[attr]) links.push({ from, href: t[attr] });
 }
-const problems = []; const ext = new Map();
-for (const { from, href } of links) {
-  if (!href || href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('javascript:')) continue;
-  if (/^https?:|^\/\//.test(href)) { ext.set(href, [...(ext.get(href) ?? []), from]); continue; }
-  const u = new URL(href, `http://x${from}`);
-  let path = u.pathname;
-  const fileOk = existsSync(`${dist}${path}`) && statSync(`${dist}${path}`).isFile() ? true : existsSync(`${dist}${path.replace(/\/?$/, '/')}index.html`);
-  if (!fileOk) { problems.push(`${from} -> ${href}: target page does not exist`); continue; }
-  if (u.hash) { const target = path.endsWith('/') ? path : path + '/'; const set = ids.get(target) ?? ids.get(path); if (set && !set.has(decodeURIComponent(u.hash.slice(1)))) problems.push(`${from} -> ${href}: anchor not found`); }
+
+const problems = [], ext = new Map();
+const isFile = (p) => existsSync(p) && statSync(p).isFile();
+for (const { from, href, page } of links) {
+  if (!href || /^(mailto|tel|javascript|data):/i.test(href)) continue;
+  const own = OWN.test(href);
+  if (!own && /^(https?:|\/\/)/i.test(href)) {
+    if (page) ext.set(href, [...(ext.get(href) ?? []), from]);
+    continue;
+  }
+  let path, hash;
+  try {
+    const u = new URL(own ? href.replace(OWN, '') || '/' : href, `http://x${from}`);
+    path = decodeURIComponent(u.pathname);
+    hash = decodeURIComponent(u.hash.slice(1));
+  } catch { problems.push(`${from} -> ${href}: not a valid address`); continue; }
+  const dir = path.replace(/\/?$/, '/');
+  if (!isFile(`${dist}${path}`) && !isFile(`${dist}${dir}index.html`)) { problems.push(`${from} -> ${href}: target does not exist`); continue; }
+  if (hash) {
+    const set = ids.get(dir) ?? ids.get(path);
+    if (set && !set.has(hash)) problems.push(`${from} -> ${href}: anchor not found`);
+  }
 }
-console.log(`pages ${files.length}; links ${links.length}; internal problems ${problems.length}; distinct external URLs ${ext.size}`);
+console.log(`pages ${ids.size}; links ${links.length}; internal problems ${problems.length}; distinct external URLs ${ext.size}`);
 problems.forEach((p) => console.log('BROKEN internal:', p));
 
 if (external) {
-  const urls = [...ext.keys()]; const res = { ok: 0, blocked: [], broken: [] }; let i = 0;
+  const urls = [...ext.keys()];
+  const res = { ok: 0, blocked: [], broken: [] };
+  let i = 0;
   async function worker() {
     while (i < urls.length) {
       const u = urls[i++];
       try {
-        const r = await fetch(u, { redirect: 'follow', signal: AbortSignal.timeout(20000), headers: { 'User-Agent': 'Mozilla/5.0 (compatible; hispanistica-link-check/1.0)', Accept: 'text/html,*/*' } });
+        const r = await fetch(u.startsWith('//') ? `https:${u}` : u, { redirect: 'follow', signal: AbortSignal.timeout(20000), headers: { 'User-Agent': 'Mozilla/5.0 (compatible; hispanistica-link-check/1.0)', Accept: 'text/html,*/*' } });
         if (r.status < 400) res.ok++;
         else if ([401, 403, 405, 429, 999].includes(r.status)) res.blocked.push(`${r.status} ${u}`);
         else res.broken.push(`${r.status} ${u}  (on ${ext.get(u)[0]})`);

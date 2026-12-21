@@ -1,63 +1,119 @@
-#!/usr/bin/env node
 /**
- * Consistency check of the editorial layers against the ORCID snapshot. Run after every sync:  npm run data:check
- * Errors (exit 1): curation/OA entries pointing to works that no longer exist, unknown theme ids.
- * Warnings (exit 0): works without curation (still listed on the site), OA conflicts to review.
+ * Consistency check of the snapshot, the editorial layers and every reference to them:  npm run data:check
+ * Offline; run after every sync and before every release.
+ * Errors (exit 1): invalid snapshot, references that would silently vanish on the site (unknown work ids, topic ids or
+ * project slugs in curation, oa-manual, src/data/site.ts and research note front matter).
+ * Warnings (exit 0): works without topic (still listed on the site), open-access points to review.
  */
-import { readFile } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { ROOT, readJson, jobSummary } from './orcid/io.mjs';
+import { readSite, readNotes, asList } from './orcid/site-refs.mjs';
+import { TYPE_LABELS, normalizeDoi } from './orcid/model.mjs';
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const read = async (p) => JSON.parse(await readFile(`${root}/${p}`, 'utf8'));
-const snap = await read('data/orcid/works.json');
-const cur = await read('data/editorial/curation.json');
-const themes = new Set((await read('data/editorial/themes.json')).themes.map((t) => t.id));
-const man = await read('data/editorial/oa-manual.json');
-const up = existsSync(`${root}/data/oa/unpaywall.json`) ? await read('data/oa/unpaywall.json') : { items: {} };
-const siteTs = await readFile(`${root}/src/data/site.ts`, 'utf8');
-
-const ids = new Set(snap.works.map((w) => w.id));
-const slugs = new Set([...siteTs.matchAll(/slug: '([a-z0-9-]+)'/g)].map((m) => m[1]));
 const errors = [], warnings = [];
+const load = async (path, required = true) => {
+  try {
+    const doc = await readJson(`${ROOT}/${path}`);
+    if (!doc && required) errors.push(`${path}: missing or empty`);
+    return doc;
+  } catch (e) { errors.push(e.message); return null; }
+};
 
-for (const [id, c] of Object.entries(cur.items)) {
-  if (!ids.has(id)) {
-    const hit = snap.works.find((w) => c._label && c._label.slice(7, 40) === `${w.title}`.slice(0, 33));
-    errors.push(`curation: "${id}" is not in the ORCID snapshot (${c._label})${hit ? `; looks like ${hit.id}: rename the key` : ''}`);
-  }
-  for (const t of c.themes ?? []) if (!themes.has(t)) errors.push(`curation: unknown theme "${t}" on ${id}`);
-  for (const s of c.projects ?? []) if (!slugs.has(s)) errors.push(`curation: unknown project "${s}" on ${id}`);
+const snap = (await load('data/orcid/works.json')) ?? { meta: {}, works: [] };
+const cur = (await load('data/editorial/curation.json')) ?? { items: {} };
+const themeList = (await load('data/editorial/themes.json'))?.themes ?? [];
+const man = (await load('data/editorial/oa-manual.json')) ?? { items: {} };
+const up = (await load('data/oa/unpaywall.json', false)) ?? { items: {} };
+const site = await readSite(ROOT);
+const notes = await readNotes(ROOT);
+errors.push(...site.problems);
+
+/* snapshot schema */
+const works = Array.isArray(snap.works) ? snap.works : [];
+if (!works.length) errors.push('snapshot: no works');
+if (Number.isNaN(Date.parse(snap.meta?.fetchedAt ?? ''))) errors.push('snapshot: meta.fetchedAt is not a date');
+if (snap.meta?.works !== works.length) errors.push('snapshot: meta.works does not match the number of works');
+const ids = new Set(), anchors = new Map();
+for (const w of works) {
+  const at = `snapshot: work ${w.id ?? '(no id)'}`;
+  if (typeof w.id !== 'string' || !w.id) { errors.push(`${at}: no id`); continue; }
+  if (ids.has(w.id)) errors.push(`${at}: duplicate id`);
+  ids.add(w.id);
+  const anchor = w.id.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); // as in src/data/publications.ts
+  if (anchors.has(anchor) && anchors.get(anchor) !== w.id) errors.push(`${at}: same page anchor as ${anchors.get(anchor)}`);
+  anchors.set(anchor, w.id);
+  if (typeof w.title !== 'string' || !w.title) errors.push(`${at}: no title`);
+  if (!Number.isInteger(w.year)) errors.push(`${at}: no publication year`);
+  if (!(w.type in TYPE_LABELS)) errors.push(`${at}: unknown type "${w.type}"`);
+  if (!Array.isArray(w.authors) || !Array.isArray(w.editors)) errors.push(`${at}: authors/editors are not lists`);
+  if (w.doi !== null && normalizeDoi(w.doi) !== w.doi) errors.push(`${at}: invalid DOI "${w.doi}"`);
+  if (w.url && !/^https?:\/\//i.test(w.url)) warnings.push(`snapshot: url of ${w.id} is not an http(s) address: ${w.url}`);
 }
-for (const id of Object.keys(man.items)) if (!ids.has(id)) errors.push(`oa-manual: "${id}" is not in the ORCID snapshot`);
+
+/* topics */
+const themes = new Set(themeList.map((t) => t.id));
+if (themes.size !== themeList.length) errors.push('themes.json: duplicate topic ids');
+for (const t of themeList) {
+  if (!t.id || !t.label) errors.push('themes.json: every topic needs id and label');
+  if (t.area && !site.areaIds.has(t.area) && !site.navIds.has(t.area)) warnings.push(`themes.json: topic "${t.id}" names the unknown area "${t.area}"`);
+}
+const topic = (t, where) => { if (!themes.has(t)) errors.push(`${where}: unknown topic "${t}"`); };
+const project = (s, where) => { if (!site.slugs.has(s)) errors.push(`${where}: unknown project "${s}"`); };
+
+/* editorial layers */
+const known = (id, where, label) => {
+  if (ids.has(id)) return;
+  const title = String(label ?? '').replace(/^\d{4} · /, '').slice(0, 30);
+  const hit = title && works.find((w) => String(w.title).startsWith(title));
+  errors.push(`${where}: "${id}" is not in the ORCID snapshot${label ? ` (${label})` : ''}${hit ? `; looks like ${hit.id}: rename the key` : ''}`);
+};
+for (const [id, c] of Object.entries(cur.items ?? {})) {
+  known(id, 'curation', c._label);
+  for (const f of ['themes', 'projects', 'links']) if (c[f] !== undefined && !Array.isArray(c[f])) errors.push(`curation: "${f}" of ${id} is not a list`);
+  asList(c.themes).forEach((t) => topic(t, `curation ${id}`));
+  asList(c.projects).forEach((s) => project(s, `curation ${id}`));
+  if (Array.isArray(c.links) && c.links.some((l) => !l?.label || !l?.href)) errors.push(`curation: every link of ${id} needs label and href`);
+}
+const OA_STATUS = ['open', 'closed', 'unknown'], VERSIONS = [null, 'publishedVersion', 'acceptedVersion', 'submittedVersion'];
+for (const [id, m] of Object.entries(man.items ?? {})) {
+  known(id, 'oa-manual', m._label);
+  if (!OA_STATUS.includes(m.status)) errors.push(`oa-manual: status of ${id} must be one of ${OA_STATUS.join(', ')}`);
+  if (!VERSIONS.includes(m.version ?? null)) errors.push(`oa-manual: unknown version "${m.version}" on ${id}`);
+  if (m.verified && !/^\d{4}-\d{2}-\d{2}$/.test(m.verified)) errors.push(`oa-manual: "verified" of ${id} must be null or a date (YYYY-MM-DD)`);
+  for (const f of ['landingPage', 'pdf']) if (m[f] && !/^https?:\/\//i.test(m[f])) errors.push(`oa-manual: ${f} of ${id} is not an http(s) address`);
+}
+
+/* site content */
+for (const id of site.workIds) if (!ids.has(id)) errors.push(`src/data/site.ts: ${site.recentWorks.includes(id) ? '"recentWorks"' : 'content'} refers to unknown work "${id}"`);
+site.areaTopics.forEach((t) => topic(t, 'src/data/site.ts research area'));
+site.areaProjects.forEach((s) => project(s, 'src/data/site.ts research area'));
+for (const n of notes) {
+  const where = `note ${n.file}`;
+  if (!n.data) { errors.push(`${where}: no front matter`); continue; }
+  asList(n.data.themes).forEach((t) => topic(t, where));
+  asList(n.data.projects).forEach((s) => project(s, where));
+}
+
+/* review hints */
 for (const id of Object.keys(up.items ?? {})) if (!ids.has(id)) warnings.push(`unpaywall: stale entry ${id} (removed by the next oa:sync)`);
-
-// work ids referenced from the site content (research areas, teaching page)
-const referenced = [...siteTs.matchAll(/'((?:10\.\d{4,9}\/[^']+)|(?:nd-[^']+))'/g)].map((m) => m[1]);
-for (const id of referenced) if (!ids.has(id)) errors.push(`site.ts: references unknown work "${id}"`);
-
-// topics named by the research lines (topics: [...] in src/data/site.ts)
-for (const m of siteTs.matchAll(/topics: \[([^\]]*)\]/g)) for (const t of m[1].split(',').map((x) => x.trim().replace(/'/g, '')).filter(Boolean)) if (!themes.has(t)) errors.push(`site.ts: research line uses unknown topic "${t}"`);
-for (const m of siteTs.matchAll(/projects: \[([^\]]*)\]/g)) for (const s of m[1].split(',').map((x) => x.trim().replace(/'/g, '')).filter(Boolean)) if (!slugs.has(s)) errors.push(`site.ts: research line links unknown project "${s}"`);
-
-const uncurated = snap.works.filter((w) => !cur.items[w.id]);
-if (uncurated.length) warnings.push(`${uncurated.length} work(s) without editorial classification (listed on the site without theme): ${uncurated.map((w) => `${w.year} ${w.title.slice(0, 50)} [${w.id}]`).join('; ')}`);
-const noTheme = Object.entries(cur.items).filter(([, c]) => !(c.themes ?? []).length).map(([id]) => id);
-if (noTheme.length) warnings.push(`${noTheme.length} curated work(s) without theme: ${noTheme.join(', ')}`);
-
-for (const w of snap.works) {
-  const u = up.items?.[w.id], m = man.items[w.id];
-  if (w.doi && !u) warnings.push(`OA: ${w.id} has a DOI but was never looked up (run npm run oa:sync)`);
+const noTheme = works.filter((w) => !cur.items?.[w.id]?.themes?.length);
+if (noTheme.length) warnings.push(`${noTheme.length} work(s) without topic (listed on the site without one): ${noTheme.map((w) => `${w.year} ${String(w.title).slice(0, 50)} [${w.id}]`).join('; ')}`);
+for (const w of works) {
+  const u = up.items?.[w.id], m = man.items?.[w.id];
+  if (w.doi && !u) warnings.push(`OA: ${w.id} has a DOI but no lookup result yet (npm run oa:sync)`);
+  if (u && u.doi !== w.doi) warnings.push(`OA: the stored result for ${w.id} belongs to another DOI (npm run oa:sync)`);
   if (m?.status === 'open' && u?.status === 'ok' && !u.is_oa) warnings.push(`OA conflict: ${w.id} is open according to the manual file but Unpaywall found no open copy (manual entry is used${m.verified ? '' : ', unverified'})`);
-  if (u?.status === 'ok' && u.is_oa && /open access/i.test(w.note || '') === false && m) warnings.push(`OA: ${w.id} has both an Unpaywall result and a manual entry`);
 }
-const unverified = Object.entries(man.items).filter(([, m]) => !m.verified).length;
+const unverified = Object.values(man.items ?? {}).filter((m) => !m.verified).length;
 if (unverified) warnings.push(`${unverified} manual open-access entr${unverified > 1 ? 'ies are' : 'y is'} not verified yet (verified = null)`);
-const status = existsSync(`${root}/data/orcid/sync-status.json`) ? await read('data/orcid/sync-status.json') : null;
+const status = await readJson(`${ROOT}/data/orcid/sync-status.json`).catch(() => null);
 if (status && !status.ok) warnings.push(`last ORCID sync failed (${status.error}); the snapshot from ${snap.meta.fetchedAt} is in use`);
 
-console.log(`works ${snap.works.length}; curated ${Object.keys(cur.items).length}; manual OA ${Object.keys(man.items).length}; Unpaywall entries ${Object.keys(up.items ?? {}).length}`);
+console.log(`works ${works.length}; curated ${Object.keys(cur.items ?? {}).length}; manual OA ${Object.keys(man.items ?? {}).length}; Unpaywall entries ${Object.keys(up.items ?? {}).length}; notes ${notes.length}`);
 warnings.forEach((w) => console.log('warning:', w));
 errors.forEach((e) => console.error('ERROR:', e));
+await jobSummary([
+  '## Data check',
+  errors.length ? `**Failed with ${errors.length} error(s):**` : `OK (${works.length} works, ${noTheme.length} without topic).`,
+  ...errors.map((e) => `- ${e}`)
+].join('\n'));
 process.exitCode = errors.length ? 1 : 0;
