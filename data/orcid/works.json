@@ -3,8 +3,8 @@
   "orcid": "0000-0002-6716-7839",
   "api": "ORCID Public API v3.0 (anonymous)",
   "source": "live",
-  "fetchedAt": "2026-12-22T08:34:59.104Z",
-  "orcidLastModified": 1797925244024,
+  "fetchedAt": "2026-12-22T09:06:47.989Z",
+  "orcidLastModified": 1797928821699,
   "groups": 66,
   "works": 66,
   "counts": {
@@ -61,6 +61,49 @@
    "issues": []
   },
   {
+   "id": "10.17192/openumr/598",
+   "doi": "10.17192/openumr/598",
+   "doiSource": "orcid",
+   "type": "edited",
+   "typeSource": "orcid-contributor-roles",
+   "orcidType": "book",
+   "title": "Linguistik im Spanischunterricht. Ein digitales Lehrbuch für (angehende) Lehrkräfte",
+   "authors": [],
+   "editors": [
+    "Tacke, Felix"
+   ],
+   "year": 2026,
+   "month": 4,
+   "day": 28,
+   "container": null,
+   "volume": null,
+   "number": null,
+   "pages": null,
+   "series": null,
+   "publisher": "Philipps-Universität Marburg",
+   "place": "Marburg",
+   "edition": null,
+   "isbn": [],
+   "issn": [],
+   "url": "https://linguistik.hispanistica.com/",
+   "language": null,
+   "note": "Herausgeberschaft; Open Access",
+   "bibtex": "@book{tacke2026-linguistik-spanischunterricht,title={{Linguistik im Spanischunterricht. Ein digitales Lehrbuch für (angehende) Lehrkräfte}},editor={Tacke, Felix},year={2026},publisher={Philipps-Universität Marburg},address={Marburg},doi={10.17192/openumr/598},url={https://linguistik.hispanistica.com/},note={Herausgeberschaft; Open Access}}",
+   "bibtexKey": "tacke2026-linguistik-spanischunterricht",
+   "bibtexType": "book",
+   "orcid": {
+    "putCode": 237449762,
+    "source": "Felix Tacke",
+    "displayIndex": 0,
+    "lastModified": 1797928821699,
+    "externalIds": [
+     "doi:10.17192/openumr/598"
+    ],
+    "otherVersions": []
+   },
+   "issues": []
+  },
+  {
    "id": "10.5281/zenodo.15360942",
    "doi": "10.5281/zenodo.15360942",
    "doiSource": "orcid",
@@ -96,47 +139,6 @@
     "lastModified": 1797849794396,
     "externalIds": [
      "doi:10.5281/zenodo.15360942"
-    ],
-    "otherVersions": []
-   },
-   "issues": []
-  },
-  {
-   "id": "10.17192/openumr/598",
-   "doi": "10.17192/openumr/598",
-   "doiSource": "orcid",
-   "type": "edited",
-   "typeSource": "orcid-contributor-roles",
-   "orcidType": "book",
-   "title": "Linguistik im Spanischunterricht. Ein digitales Lehrbuch für (angehende) Lehrkräfte",
-   "authors": [],
-   "editors": [
-    "Tacke, Felix"
-   ],
-   "year": 2026,
-   "container": null,
-   "volume": null,
-   "number": null,
-   "pages": null,
-   "series": null,
-   "publisher": "Philipps-Universität Marburg",
-   "place": "Marburg",
-   "edition": null,
-   "isbn": [],
-   "issn": [],
-   "url": "https://linguistik.hispanistica.com/",
-   "language": null,
-   "note": "Herausgeberschaft; Open Access",
-   "bibtex": "@book{tacke2026-linguistik-spanischunterricht,title={{Linguistik im Spanischunterricht. Ein digitales Lehrbuch für (angehende) Lehrkräfte}},editor={Tacke, Felix},year={2026},publisher={Philipps-Universität Marburg},address={Marburg},doi={10.17192/openumr/598},url={https://linguistik.hispanistica.com/},note={Herausgeberschaft; Open Access}}",
-   "bibtexKey": "tacke2026-linguistik-spanischunterricht",
-   "bibtexType": "book",
-   "orcid": {
-    "putCode": 237449762,
-    "source": "Felix Tacke",
-    "displayIndex": 0,
-    "lastModified": 1797848377453,
-    "externalIds": [
-     "doi:10.17192/openumr/598"
     ],
     "otherVersions": []
    },
