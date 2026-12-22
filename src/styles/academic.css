@@ -21,7 +21,7 @@
   --sans: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --measure: 40.5rem;
   --wide: 68rem;
-  /* width of structured lists (logo rows, recognition, notes): narrower than the frame, wider than running text */
+  /* width of structured lists (project overview, notes): narrower than the frame, wider than running text */
   --list: 51rem;
   /* space between the last content of a page and the footer */
   --page-end: clamp(3.5rem, 8vw, 5rem);
@@ -364,11 +364,11 @@ figure.fig svg { display: block; width: 100%; height: auto; overflow: visible; }
 .updates .when, .recognition .when { font-family: var(--sans); font-size: .88rem; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: .15rem; }
 .updates .kind, .notes--idx .kind { display: block; font-family: var(--sans); font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .updates .meta { display: block; font-family: var(--sans); font-size: .9rem; color: var(--muted); }
-.detail ul.recognition { list-style: none; padding: 0; margin: 0; max-width: var(--list); }
+.ed ul.recognition { list-style: none; padding: 0; margin: 0; }
 .recognition li { display: grid; gap: .1rem 1.5rem; padding-block: .85rem; margin: 0; }
 .recognition li ~ li { border-top: 1px solid var(--rule); }
 @media (min-width: 40rem) { .recognition li { grid-template-columns: 4rem minmax(0, 1fr); } }
-.recognition div { color: var(--text-2); max-width: var(--measure); }
+.recognition div { color: var(--text-2); }
 .notes--idx li { padding-block: 1.1rem; }
 
 /* markdown notes: footnotes and sources share the text axis */
@@ -385,9 +385,6 @@ figure.fig svg { display: block; width: 100%; height: auto; overflow: visible; }
 
 
 
-.detail--wide { margin-inline: 0; max-width: none; }
-.detail--wide > * { max-width: var(--measure); }
-.detail--wide > .lede { max-width: 42rem; }
 
 /* typographic banners; class names are composed in TypoBanner.astro (tb--<variant>) */
 .tb--dfg { background: #1d4f5a; color: #f2f7f7; }
@@ -426,9 +423,12 @@ figure.fig svg { display: block; width: 100%; height: auto; overflow: visible; }
 @media (min-width: 40rem) { .prow { grid-template-columns: 15rem minmax(0, 1fr); } }
 .prow-logo { display: block; width: min(100%, 15rem); }
 .prow-text p { margin: 0 0 .35rem; color: var(--text-2); max-width: 34rem; }
+/* teaching: introduction, project list and recognition share one column; their rules end with it */
+.column { max-width: 46rem; }
+.ed .column .lede, .ed .column .prow-text p { max-width: none; }
+.column .prows { max-width: none; margin-top: 2.25rem; }
+.ed .column h2:not(.sr-only) { font-size: 1.35rem; margin: 3rem 0 .6rem; }
 .prow-link { font-family: var(--sans); font-size: .93rem; font-weight: 500; }
-.detail--wide + .prows { margin-top: 2.25rem; }
-.prows + .detail--wide { margin-top: 3rem; }
 
 /* project detail: small logo, then text */
 .detail-logos { display: flex; flex-wrap: wrap; gap: 1rem 1.25rem; margin: 0 0 1.75rem; }

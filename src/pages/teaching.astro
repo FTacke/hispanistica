@@ -13,7 +13,7 @@ const news = 'https://www.uni-marburg.de/de/aktuelles/news/2026/kompetent-durch-
       <h1>Teaching</h1>
     </div>
 
-    <div class="detail detail--wide">
+    <div class="column">
       <p class="lede">
         My teaching combines foundational courses in Hispanic linguistics with research-based learning. I approach
         contemporary Spanish in terms of its structure, variation and historical development. In research seminars,
@@ -26,14 +26,12 @@ const news = 'https://www.uni-marburg.de/de/aktuelles/news/2026/kompetent-durch-
         learning beyond traditional textbooks. The digital textbook and its gamified companion illustrate how students
         themselves become creators of educational resources.
       </p>
-    </div>
 
-    <h2 class="sr-only">Teaching projects</h2>
-    <div class="prows">
-      {rows.map((p) => <ProjectRow project={p} />)}
-    </div>
+      <h2 class="sr-only">Teaching projects</h2>
+      <div class="prows">
+        {rows.map((p) => <ProjectRow project={p} />)}
+      </div>
 
-    <div class="detail detail--wide">
       <h2>Recognition</h2>
       <ul class="recognition">
         <li>
