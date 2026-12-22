@@ -1,6 +1,7 @@
 ---
 import { typeLabels, pubHref, type Publication } from '../data/publications';
 import { oaDetail } from '../data/oa';
+import { isCurrent } from '../lib/recency';
 
 interface Props {
   pub: Publication;
@@ -31,6 +32,9 @@ const pdf = oa.state === 'open' && trusted ? oa.pdf : null;
 const landing = oa.state === 'open' && trusted && oa.landingPage && oa.landingPage !== doiUrl && oa.landingPage !== p.url ? oa.landingPage : null;
 const stop = /[.!?…]$/.test(p.title) ? '' : '.';
 const vol = [p.volume, p.number && p.volume ? `(${p.number})` : p.number].filter(Boolean).join('');
+const today = new Date().toISOString().slice(0, 10);
+// rendered for every work that is or will be current; the browser decides by today's date
+const mark = p.window && today < p.window.until ? p.window : null;
 const Tag = tag;
 ---
 <Tag id={p.anchor} class="pub" data-type={p.type} data-themes={p.themes.join(' ')} data-projects={p.projects.join(' ')}>
@@ -47,6 +51,7 @@ const Tag = tag;
     <span class="type">{typeLabels[p.type]}</span>
     {url && <a href={url}>{p.doi ? `doi:${p.doi}` : url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a>}
     {p.links.map((l) => <a href={l.href}>{l.label}</a>)}
+    {mark && <span class="new-pill" data-new data-from={mark.from} data-until={mark.until} hidden={!isCurrent(mark, today)}>New</span>}
     {oa.state === 'open' && <span class="oa-pill" title={oaDetail(oa)}>Open access</span>}
     {pdf && <a href={pdf} rel="noopener">PDF</a>}
     {landing && !pdf && <a href={landing} rel="noopener">Full text</a>}

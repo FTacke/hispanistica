@@ -9,6 +9,7 @@ import snapshot from '../../data/orcid/works.json';
 import curation from '../../data/editorial/curation.json';
 import themeDoc from '../../data/editorial/themes.json';
 import { oaFor, type OaInfo } from './oa';
+import { parseDate, recencyWindow, type Window } from '../lib/recency';
 
 export type PubType = 'monograph' | 'edited' | 'article' | 'chapter' | 'review' | 'dataset' | 'conference' | 'report' | 'preprint' | 'resource' | 'other';
 
@@ -22,6 +23,9 @@ export interface Publication {
   editors: string[];
   year: number;
   month?: number;
+  day?: number;
+  /** time span of the "New" mark and of "Recent"; null if only the year is known */
+  window: Window | null;
   container: string | null;
   volume: string | null;
   number: string | null;
@@ -53,7 +57,7 @@ export const typeOrder: PubType[] = ['monograph', 'edited', 'article', 'chapter'
 export const themes = (themeDoc as any).themes as { id: string; label: string; area: string }[];
 export const themeLabel = (id: string) => themes.find((t) => t.id === id)?.label ?? id;
 
-const items = (curation as any).items as Record<string, { themes?: string[]; projects?: string[]; links?: { label: string; href: string }[] }>;
+const items = (curation as any).items as Record<string, { themes?: string[]; projects?: string[]; links?: { label: string; href: string }[]; published?: string }>;
 const known = new Set(themes.map((t) => t.id));
 
 export const publications: Publication[] = (snapshot as any).works.map((w: any): Publication => {
@@ -61,7 +65,9 @@ export const publications: Publication[] = (snapshot as any).works.map((w: any):
   return {
     id: w.id,
     anchor: 'pub-' + String(w.id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
-    type: w.type, orcidType: w.orcidType, title: w.title, authors: w.authors, editors: w.editors, year: w.year, month: w.month,
+    type: w.type, orcidType: w.orcidType, title: w.title, authors: w.authors, editors: w.editors, year: w.year, month: w.month, day: w.day,
+    // the editorial date only dates the mark and "Recent"; the citation keeps the ORCID year
+    window: recencyWindow(parseDate(c?.published) ?? { year: w.year, month: w.month, day: w.day }),
     container: w.container, volume: w.volume, number: w.number, pages: w.pages, series: w.series, publisher: w.publisher, place: w.place,
     doi: w.doi, url: w.url, bibtex: w.bibtex,
     themes: (c?.themes ?? []).filter((t) => known.has(t)),
@@ -102,5 +108,5 @@ export function pubsUrl(f: { topic?: string | string[]; project?: string; type?:
   return `/publications/${s ? '?' + s : ''}`;
 }
 
-/** Newest first; month optional. */
-export const newestFirst = (a: Publication, b: Publication) => b.year - a.year || (b.month ?? 0) - (a.month ?? 0) || a.title.localeCompare(b.title, 'de');
+/** Newest first; month and day optional. */
+export const newestFirst = (a: Publication, b: Publication) => b.year - a.year || (b.month ?? 0) - (a.month ?? 0) || (b.day ?? 0) - (a.day ?? 0) || a.title.localeCompare(b.title, 'de');

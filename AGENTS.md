@@ -17,8 +17,9 @@ Start with [docs/architecture.md](docs/architecture.md). It is enough to find yo
 | Bibliographic data | the public ORCID record, mirrored in `data/orcid/works.json` (written only by `orcid:sync`) |
 | Topics, project assignments, extra links | `data/editorial/curation.json`, `themes.json` |
 | Open access | `data/oa/unpaywall.json` (automatic), `data/editorial/oa-manual.json` (by hand) |
-| Profile, profile links, biography, "Recent", research lines, project registry and project links | `src/data/site.ts` |
+| Profile, profile links, biography, steering of "Recent", research lines, project registry and project links | `src/data/site.ts` |
 | Page prose | `src/pages/` |
+| Date rule for "New" and "Recent" | `src/lib/recency.ts` |
 | Research notes and project updates | `src/content/notes/` |
 | Design | `src/styles/academic.css` and the components in `src/components/`, `src/layouts/` |
 | Behaviour, checks, deployment | the code, `package.json` and `.github/workflows/` |

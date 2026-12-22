@@ -49,6 +49,9 @@ npm run orcid:sync -- --force           # accept a result in which works have di
 * **The BibTeX record is published** (disclosure on the publications page), including its `note` field, i.e. the free
   text of the ORCID entry. Do not keep anything there that must not be public on the website.
 
+* **Publication date:** year, month and day are taken over as far as the record gives them (`year`, `month`, `day`).
+  The site cites the year; month and day date the "New" mark and "Recent" (see [content-guide.md](content-guide.md)).
+
 ### Work ids
 
 A new work gets its DOI as id (own DOI, relationship `self`); without DOI `nd-<year>-<title words>-<hash>`.
@@ -115,7 +118,7 @@ npm run oa:sync -- --refresh                          # re-query everything
 * `curation.json`: `themes` (ids from `themes.json`), `projects` (slugs from `src/data/site.ts`), optional `links`.
   A work **without** an entry is still listed (no topic).
 * `npm run data:check` fails on anything that would silently vanish from the site: unknown work ids (curation,
-  `oa-manual.json`, `recentWorks`), unknown topic ids and project slugs (curation, research areas, note front matter),
+  `oa-manual.json`, `recentPriority`, `recentExclude`), unknown topic ids and project slugs (curation, research areas, note front matter),
   and on an invalid snapshot. Works without topic are a warning.
 * Current status of the classification: first draft; the complete table for scientific control is
   [publication-classification.md](publication-classification.md) (`npm run data:classification`).

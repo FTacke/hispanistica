@@ -13,7 +13,7 @@ const notes = await getNotes();
     {notes.length === 0 ? (
       <p class="empty">No research notes or project updates have been published yet.</p>
     ) : (
-      <ul class="notes notes--idx" style="margin-bottom:4rem">
+      <ul class="notes notes--idx">
         {notes.map((n) => (
           <li>
             <span class="when">{fmtDate(n.data.date)}</span>

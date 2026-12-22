@@ -1,20 +1,31 @@
 ---
-/** Home: reduced personal profile (portrait, affiliations, links, short biography) and a small curated "Recent" block. */
+/** Home: reduced personal profile (portrait, affiliations, links, short biography) and a small "Recent" block. */
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { profile as p, bio, recentWorks } from '../data/site';
-import { pubsById, pubHref } from '../data/publications';
-import { getNotes, fmtDate } from '../lib/notes';
+import { profile as p, bio, recentPriority, recentExclude, recentMax } from '../data/site';
+import { publications, pubHref } from '../data/publications';
+import { isCurrent, isSecondary, parseDate, recencyWindow, recentCandidates, type Candidate } from '../lib/recency';
+import { getNotes } from '../lib/notes';
 
-type Recent = { when: string; sort: number; title: string; meta?: string; href: string };
-const works = pubsById(recentWorks).map<Recent>((x) => ({
-  when: String(x.year), sort: x.year * 12 + (x.month ?? 1), title: x.title,
-  meta: x.container ?? undefined, href: pubHref(x) ?? `/publications/#${x.anchor}`
+type Entry = Candidate & { when: string; meta?: string; href: string };
+const works = publications.map<Entry>((x) => ({
+  id: x.id, title: x.title, window: x.window, secondary: isSecondary(x.type, x.title),
+  when: String(x.year), meta: x.container ?? undefined, href: pubHref(x) ?? `/publications/#${x.anchor}`
 }));
-const notes = (await getNotes({ publishedOnly: true })).filter((n) => n.data.featured).map<Recent>((n) => ({
-  when: fmtDate(n.data.date), sort: n.data.date.getUTCFullYear() * 12 + n.data.date.getUTCMonth() + 1,
-  title: n.data.title, href: `/notes/${n.id}/`
+// research notes join automatically; short project updates only when they are marked as featured
+const notes = (await getNotes({ publishedOnly: true })).filter((n) => n.data.kind === 'note' || n.data.featured).map<Entry>((n) => ({
+  id: `notes/${n.id}`, title: n.data.title, featured: n.data.featured,
+  window: recencyWindow(parseDate(n.data.date.toISOString().slice(0, 10))!),
+  when: String(n.data.date.getUTCFullYear()), href: `/notes/${n.id}/`
 }));
-const recent = [...notes, ...works].sort((a, b) => b.sort - a.sort);
+
+const today = new Date().toISOString().slice(0, 10);
+let count = 0;
+const recent = recentCandidates([...works, ...notes], today, { priority: recentPriority, exclude: recentExclude })
+  .map((r) => {
+    const shown = count < recentMax && isCurrent(r.window, today);
+    if (shown) count++;
+    return { ...r, shown };
+  });
 ---
 <SiteLayout title="Felix Tacke – Hispanistica" description="Felix Tacke, Professor of Hispanic Linguistics at Marburg University: research, teaching, projects and publications.">
   <div class="wrap"><div class="col-d">
@@ -23,14 +34,14 @@ const recent = [...notes, ...works].sort((a, b) => b.sort - a.sort);
       <div class="who">
         <h1>{p.name}</h1>
         <p class="role">{p.title}</p>
-        <p class="uni">{p.university}</p>
       </div>
       <div class="rest">
+        <p class="uni">{p.university}</p>
         <ul class="aff">
           {p.affiliations.map((a) => <li><a href={a.href}>{a.label}</a></li>)}
         </ul>
         <p class="id-links">
-          {p.links.map((l) => <a href={l.href}>{l.label}</a>)}
+          {p.links.map((l, i) => <span>{i > 0 && <span class="sep" aria-hidden="true">·</span>}<a href={l.href}>{l.label}</a></span>)}
         </p>
         <p class="id-mail"><a href={`mailto:${p.email}`}>{p.email}</a></p>
       </div>
@@ -41,19 +52,21 @@ const recent = [...notes, ...works].sort((a, b) => b.sort - a.sort);
       <p class="bio">{bio}</p>
     </section>
 
-    <section class="block-d" aria-labelledby="recent-h">
-      <h2 id="recent-h" class="h-link">Recent <a href="/publications/">All publications →</a></h2>
-      <ul class="recent">
-        {recent.map((r) => (
-          <li>
-            <span class="when">{r.when}</span>
-            <div>
-              <a href={r.href}>{r.title}</a>
-              {r.meta && <em class="meta">{r.meta}</em>}
-            </div>
-          </li>
-        ))}
-      </ul>
-    </section>
+    {recent.length > 0 && (
+      <section class="block-d" aria-labelledby="recent-h" data-recent-block hidden={count === 0}>
+        <h2 id="recent-h" class="h-link">Recent <a href="/publications/">All publications →</a></h2>
+        <ul class="recent" data-recent={recentMax}>
+          {recent.map((r) => (
+            <li data-from={r.window.from} data-until={r.window.until} hidden={!r.shown}>
+              <span class="when">{r.when}</span>
+              <div>
+                <a href={r.href}>{r.title}</a>
+                {r.meta && <em class="meta">{r.meta}</em>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
   </div></div>
 </SiteLayout>

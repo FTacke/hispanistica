@@ -71,6 +71,7 @@ for (const [id, c] of Object.entries(cur.items ?? {})) {
   for (const f of ['themes', 'projects', 'links']) if (c[f] !== undefined && !Array.isArray(c[f])) errors.push(`curation: "${f}" of ${id} is not a list`);
   asList(c.themes).forEach((t) => topic(t, `curation ${id}`));
   asList(c.projects).forEach((s) => project(s, `curation ${id}`));
+  if (c.published !== undefined && !(/^\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?$/.test(c.published))) errors.push(`curation: "published" of ${id} must be YYYY-MM or YYYY-MM-DD`);
   if (Array.isArray(c.links) && c.links.some((l) => !l?.label || !l?.href)) errors.push(`curation: every link of ${id} needs label and href`);
 }
 const OA_STATUS = ['open', 'closed', 'unknown'], VERSIONS = [null, 'publishedVersion', 'acceptedVersion', 'submittedVersion'];
@@ -83,7 +84,7 @@ for (const [id, m] of Object.entries(man.items ?? {})) {
 }
 
 /* site content */
-for (const id of site.workIds) if (!ids.has(id)) errors.push(`src/data/site.ts: ${site.recentWorks.includes(id) ? '"recentWorks"' : 'content'} refers to unknown work "${id}"`);
+for (const id of site.workIds) if (!ids.has(id)) errors.push(`src/data/site.ts: ${site.recentWorks.includes(id) ? '"recentPriority"/"recentExclude"' : 'content'} refers to unknown work "${id}"`);
 site.areaTopics.forEach((t) => topic(t, 'src/data/site.ts research area'));
 site.areaProjects.forEach((s) => project(s, 'src/data/site.ts research area'));
 for (const n of notes) {

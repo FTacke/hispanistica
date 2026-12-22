@@ -22,7 +22,7 @@ const notes = defineCollection({
     projects: z.array(z.string()).default([]),
     /** theme ids, see data/editorial/themes.json */
     themes: z.array(z.string()).default([]),
-    /** show in the curated "Recent" block of the home page (published entries only) */
+    /** listed first in the "Recent" block of the home page (published entries only) */
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
     /** made-up example data: layout demonstration only, never published */

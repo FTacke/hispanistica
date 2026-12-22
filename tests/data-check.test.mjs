@@ -8,7 +8,7 @@ const check = (site) => run('scripts/check-data.mjs', { site });
 const tree = (t, files = {}) => tempSite(t, {
   'data/orcid/works.json': WORKS,
   'data/editorial/curation.json': { items: { '10.1000/a': { themes: ['topic-a'], projects: ['alpha', 'umbrella'] } } },
-  'src/data/site.ts': SITE_TS.replace('recentWorks: string[] = []', "recentWorks = ['10.1000/a']"),
+  'src/data/site.ts': SITE_TS.replace('recentPriority: string[] = []', "recentPriority = ['10.1000/a', 'notes/x']"),
   'src/content/notes/ok.md': '---\ntitle: "Fine"\nthemes: [topic-a]\nprojects:\n  - alpha\n---\nText\n',
   ...files
 });
@@ -25,7 +25,7 @@ test('a consistent tree passes; works without topic are only a warning', async (
 });
 
 const broken = {
-  'unknown id in recentWorks': [{ 'src/data/site.ts': SITE_TS.replace('recentWorks: string[] = []', "recentWorks = [\n  '10.1000/gone', // note\n]") }, /"recentWorks" refers to unknown work "10\.1000\/gone"/],
+  'unknown id in recentPriority': [{ 'src/data/site.ts': SITE_TS.replace('recentPriority: string[] = []', "recentPriority = [\n  '10.1000/gone', // note\n]") }, /"recentPriority"\/"recentExclude" refers to unknown work "10\.1000\/gone"/],
   'unknown topic in a research area': [{ 'src/data/site.ts': SITE_TS.replace("topics: ['topic-a']", "topics: [\n'topic-a', 'nope']") }, /research area: unknown topic "nope"/],
   'unknown project in a research area': [{ 'src/data/site.ts': SITE_TS.replace("projects: ['alpha']", "projects: ['ghost']") }, /research area: unknown project "ghost"/],
   'site.ts block renamed': [{ 'src/data/site.ts': SITE_TS.replace('const areas', 'const fields') }, /cannot find "export const areas"/],

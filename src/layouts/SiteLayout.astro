@@ -4,6 +4,7 @@
  * page, light/dark mode, minimal footer. Replaces the former Base layout; keeps its theme storage key and analytics hook.
  */
 import '../styles/academic.css';
+import RecencyScript from '../components/RecencyScript.astro';
 import { nav, profile, profileUrls, type NavId } from '../data/site';
 
 interface Props {
@@ -86,6 +87,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         </span>
       </div>
     </footer>
+    <RecencyScript />
     <script is:inline>
       (function () {
         var b = document.getElementById('theme-toggle');

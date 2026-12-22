@@ -195,14 +195,14 @@ test('a work with curation that disappears blocks the sync until --force', async
 });
 
 for (const [where, files] of Object.entries({
-  'recentWorks': { 'src/data/site.ts': "export const recentWorks = ['10.1000/three'];\nexport const areas = [];\nexport const projects = [{ slug: 'alpha' }];\n" },
+  'recentPriority': { 'src/data/site.ts': "export const recentPriority = ['10.1000/three'];\nexport const recentExclude = [];\nexport const areas = [];\nexport const projects = [{ slug: 'alpha' }];\n" },
   'oa-manual.json': { 'data/editorial/oa-manual.json': { items: { '10.1000/three': { status: 'open' } } } }
 })) {
   test(`a work referenced in ${where} cannot disappear silently`, async (t) => {
     const site = await synced(t, BASE, files);
     const r = await sync(t, site, without(3));
     assert.equal(r.code, 1, r.out);
-    assert.match(r.out, new RegExp(where === 'recentWorks' ? 'site\\.ts' : 'oa-manual\\.json'));
+    assert.match(r.out, new RegExp(where === 'recentPriority' ? 'site\\.ts' : 'oa-manual\\.json'));
   });
 }
 

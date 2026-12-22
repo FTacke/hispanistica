@@ -29,10 +29,24 @@ Topic ids come from `data/editorial/themes.json`, project slugs from `src/data/s
 that project's page and into the `?project=` filter. `npm run data:check` reports unknown ids.
 `npm run data:classification` rewrites the review table [publication-classification.md](publication-classification.md).
 
-## 3. Show a publication on the home page
+## 3. "New" and "Recent"
 
-Add its work id to `recentWorks` in `src/data/site.ts` (and remove an older one). Only ids are stored; title and venue
-come from the snapshot. Published notes with `featured: true` join the same block. Nothing is added automatically.
+Both follow one rule (`src/lib/recency.ts`): **ten calendar months from the publication date**. Nothing has to be done
+when an entry expires; the browser hides it, without a new deployment. Future dates are not shown before their day.
+
+**The date** is the publication date of the ORCID record. Give at least year and month there; with a bare year a work is
+neither "new" nor "recent". If ORCID cannot be made more precise, add the date to the work's entry in
+`curation.json`: `"published": "2027-03"` or `"2027-03-15"`. It only dates the mark and "Recent"; the citation keeps the
+ORCID year.
+
+**"Recent" on the home page** takes up to three current entries, newest first: publications and published research notes
+(notes with `featured: true` come first; short project updates only if featured). Reviews, research data and
+introductions are left out. Without a current entry the block disappears. To steer it, in `src/data/site.ts`:
+
+* `recentPriority`: work ids (or `notes/<name>`) shown first, in this order, including otherwise omitted types. An entry
+  still has to be current.
+* `recentExclude`: ids never shown.
+* `recentMax`: number of entries.
 
 ## 4. Update or add a project
 
@@ -45,7 +59,8 @@ come from the snapshot. Published notes with `featured: true` join the same bloc
 2. Page `src/pages/projects/<slug>.astro` using `<ProjectLayout slug="…">` and, for external links, `<ProjectLinks slug="…" />`.
 3. Logo: image of ratio about 2.7 : 1 in `public/img/projects/`, or a variant in `src/components/TypoBanner.astro`.
 4. Where it belongs, add the slug to a research line (`areas` in `site.ts`). The Projects page lists it by its group;
-   the Teaching page names its projects explicitly (`rows` in `teaching.astro`).
+   the Teaching page shows the `teaching` group
+   in the same order.
 
 Do not rename a published address without a redirect (see [architecture.md](architecture.md)).
 
@@ -62,7 +77,7 @@ summary: "One or two sentences for lists and project pages."
 dek: "Italic standfirst (notes only)"
 projects: [dfg-pluricentricity]     # slugs from src/data/site.ts
 themes: [variation-standardization] # ids from data/editorial/themes.json
-featured: false         # true: also in "Recent" on the home page
+featured: false         # true: listed first in "Recent" on the home page
 draft: false            # true: visible in npm run dev only
 ---
 ```

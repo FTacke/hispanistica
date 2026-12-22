@@ -15,7 +15,8 @@ export const daysAgo = (n) => new Date(Date.now() - n * 864e5).toISOString();
 
 export const SITE_TS = `// fixture
 export const nav = [{ id: 'research', label: 'Research', href: '/research/' }] as const;
-export const recentWorks: string[] = [];
+export const recentPriority: string[] = [];
+export const recentExclude: string[] = [];
 export const areas = [
   { id: 'area-one', title: 'One [bracketed]', text: 'don\\'t', topics: ['topic-a'], projects: ['alpha'] }
 ];

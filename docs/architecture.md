@@ -24,6 +24,7 @@ by hand ───────────────────────> s
 | `src/data/publications.ts`, `oa.ts` | joins snapshot, editorial layer and open-access data; no content of its own |
 | `src/content.config.ts` | schema of the notes collection |
 | `src/lib/notes.ts` | note queries; hides drafts and illustrative entries in release builds |
+| `src/lib/recency.ts`, `src/components/RecencyScript.astro` | ten-month rule of "New" and "Recent": windows computed at build time, compared with today in the browser |
 | `src/styles/academic.css` | the whole design system, light and dark |
 | `public/` | files served as they are: fonts, images, `CNAME`, `robots.txt`, favicons |
 | `data/` | synchronised snapshots and editorial layers, see [orcid-sync.md](orcid-sync.md) |

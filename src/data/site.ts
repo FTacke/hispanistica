@@ -33,7 +33,7 @@ export const profile = {
   ],
   /** one line on the home page */
   links: [
-    { label: 'University profile', href: profileUrls.university },
+    { label: 'Profile', href: profileUrls.university },
     { label: 'ORCID', href: profileUrls.orcid },
     { label: 'GitHub', href: profileUrls.github },
     { label: 'ResearchGate', href: profileUrls.researchgate }
@@ -49,11 +49,14 @@ export const bio =
   'His digital humanities projects connect linguistic research with university teaching, teacher education and the development of open educational resources.';
 
 /**
- * Curated "Recent" block of the home page: work ids (DOI or stable id from data/orcid/works.json), newest first.
- * Only ids are kept here; the bibliographic data come from the ORCID snapshot. Published research notes join the
- * block when they carry `featured: true` in their front matter (see docs/content-guide.md).
+ * "Recent" on the home page is selected automatically by publication date (rule: src/lib/recency.ts). The two lists
+ * steer it: work ids (DOI or stable id from data/orcid/works.json), or `notes/<name>` for a research note. Priority
+ * entries come first, in this order, and may be reviews, research data or introductions; they too are only shown
+ * while they are current. Details: docs/content-guide.md.
  */
-export const recentWorks = ['10.17192/openumr/598', '10.4324/9781003629078-9'];
+export const recentPriority: string[] = [];
+export const recentExclude: string[] = [];
+export const recentMax = 3;
 
 /* ------------------------------------------------------------------ research ---------- */
 export interface Area {
@@ -146,12 +149,6 @@ export const projects: Project[] = [
   { slug: 'mares', name: 'MARES', card: 'Networks, multilingualism and everyday language experience of Latin American migrants in Marburg.', tile: 'mares', group: 'research', href: p('mares') },
   { slug: 'corapan-research', name: 'CO.RA.PAN', card: 'A large corpus of professional radio speech from the Spanish-speaking world, built with AI-assisted, quality-controlled procedures.', tile: 'corapan', group: 'corpora', href: p('corapan-research') },
   { slug: 'copre-pan', name: 'CO.PRE.PAN', card: 'A continuously growing corpus of Spanish-language online press, methodologically aligned with CO.RA.PAN.', tile: 'coprepan', group: 'corpora', href: p('copre-pan') },
-  { slug: 'promat', name: 'Pronunciation Matters', card: 'Authentic learner speech in English, French, Spanish and German for research, university teaching and schools.', img: '/img/projects/promat.jpg', group: 'teaching', href: p('promat'),
-    links: [
-      { label: 'pronunciation-matters.de', href: 'https://pronunciation-matters.de/' },
-      { label: 'Video (German)', href: 'https://youtu.be/ucvpPAONGoY' },
-      { label: 'GitHub', href: 'https://github.com/FTacke/promat-webapp' }
-    ] },
   { slug: 'linguistik', name: 'Linguistik im Spanischunterricht', card: 'Open digital textbook for (prospective) teachers of Spanish, with embedded audio and interactive maps.', img: '/img/projects/linguistik.jpg', group: 'teaching', href: p('linguistik'),
     links: [
       { label: 'Digital book', href: 'https://linguistik.hispanistica.com' },
@@ -159,10 +156,16 @@ export const projects: Project[] = [
       { label: 'DOI (textbook)', href: doi('10.17192/openumr/598') },
       { label: 'DOI (code)', href: doi('10.5281/zenodo.19255666') }
     ] },
-  { slug: 'games', name: 'Games.Hispanistica', card: 'Quizzes and games that turn linguistic categories into exercises.', img: '/img/projects/games.jpg', group: 'teaching', href: p('games'),
+  { slug: 'games', name: 'Games.Hispanistica', card: 'A gamified extension of the digital textbook, translating linguistic concepts into interactive learning activities.', img: '/img/projects/games.jpg', group: 'teaching', href: p('games'),
     links: [
       { label: 'Web application', href: 'https://games.hispanistica.com' },
       { label: 'GitHub', href: 'https://github.com/FTacke/hispanistica_games' }
+    ] },
+  { slug: 'promat', name: 'Pronunciation Matters', card: 'Authentic learner speech in English, French, Spanish and German for research, university teaching and schools.', img: '/img/projects/promat.jpg', group: 'teaching', href: p('promat'),
+    links: [
+      { label: 'pronunciation-matters.de', href: 'https://pronunciation-matters.de/' },
+      { label: 'Video (German)', href: 'https://youtu.be/ucvpPAONGoY' },
+      { label: 'GitHub', href: 'https://github.com/FTacke/promat-webapp' }
     ] },
   { slug: 'corapan', name: 'CO.RA.PAN – Public Pilot Corpus', card: 'The publicly searchable pilot corpus of about 1.5 million words, with web application and data releases.', img: '/img/projects/corapan.jpg', group: 'earlier', href: p('corapan'),
     links: [

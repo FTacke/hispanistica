@@ -1,0 +1,27 @@
+---
+/**
+ * Applies the date windows of lib/recency.ts in the browser: "New" marks and "Recent" entries carry data-from and
+ * data-until and are shown only while today lies inside. A list marked data-recent shows at most that many entries;
+ * its section (data-recent-block) disappears if none is current. Without JavaScript the state of the build remains.
+ */
+---
+<script is:inline>
+  (function () {
+    var d = new Date();
+    var two = function (n) { return (n < 10 ? '0' : '') + n; };
+    var today = d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate());
+    var current = function (el) { return el.getAttribute('data-from') <= today && today < el.getAttribute('data-until'); };
+    document.querySelectorAll('[data-new]').forEach(function (el) { el.hidden = !current(el); });
+    document.querySelectorAll('[data-recent-block]').forEach(function (block) {
+      var list = block.querySelector('[data-recent]');
+      var max = Number(list.getAttribute('data-recent'));
+      var shown = 0;
+      list.querySelectorAll('li').forEach(function (li) {
+        var ok = shown < max && current(li);
+        li.hidden = !ok;
+        if (ok) shown++;
+      });
+      block.hidden = shown === 0;
+    });
+  })();
+</script>

@@ -1,10 +1,10 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import ProjectRow from '../components/ProjectRow.astro';
-import { projectBySlug } from '../data/site';
+import { projects } from '../data/site';
 
-// order chosen for this page (the projects overview follows the registry)
-const rows = ['linguistik', 'promat', 'games'].map((s) => projectBySlug(s)!);
+// same selection and order as the teaching group of the projects overview
+const rows = projects.filter((p) => p.group === 'teaching');
 const news = 'https://www.uni-marburg.de/de/aktuelles/news/2026/kompetent-durch-die-digitale-medienwelt-marburger-lehrprojekt-ausgezeichnet';
 ---
 <SiteLayout title="Teaching – Hispanistica" description="Teaching profile of Felix Tacke: Spanish linguistics from structural, historical and variational perspectives, research-based learning and open educational resources for teacher education." current="teaching">
@@ -15,16 +15,16 @@ const news = 'https://www.uni-marburg.de/de/aktuelles/news/2026/kompetent-durch-
 
     <div class="detail detail--wide">
       <p class="lede">
-        My teaching approaches the Spanish language from structural, historical and variational perspectives, combining
-        foundational linguistic education with research-based learning. Students engage with authentic linguistic data
-        and contribute to the development of empirical research projects. Language history is taught starting from the
-        contemporary language, and my own research feeds directly into the courses; <a href="/projects/mares/">MARES</a>
-        is one example.
+        My teaching combines foundational courses in Hispanic linguistics with research-based learning. I approach
+        contemporary Spanish in terms of its structure, variation and historical development. In research seminars,
+        students work with authentic linguistic data and contribute to the development of new projects, such as
+        <a href="/projects/mares/">MARES</a>, a sociolinguistic study of multilingualism and migration in Marburg.
       </p>
       <p class="lede">
-        A particular emphasis lies on connecting linguistic research with teacher education. Together with students, I
+        A particular focus is on connecting linguistic research with teacher education. Together with students, I
         develop open educational resources that draw on digital humanities methods to explore new forms of linguistic
-        learning beyond traditional textbooks.
+        learning beyond traditional textbooks. The digital textbook and its gamified companion illustrate how students
+        themselves become creators of educational resources.
       </p>
     </div>
 
@@ -44,8 +44,7 @@ const news = 'https://www.uni-marburg.de/de/aktuelles/news/2026/kompetent-durch-
           <span class="when">2026</span>
           <div>
             The teaching project <em>Studierende als Produzierende: Mehrstufige Lernprozesse zwischen Lehrbucharbeit und Gamification</em>
-            was selected for closer review by the jury of the Hessischer Hochschulpreis für Exzellenz in der Lehre (site visit);
-            it was not among the prize winners.
+            was shortlisted for the Hessischer Hochschulpreis für Exzellenz in der Lehre and evaluated on site by the jury.
             <a href={news}>University news (German) →</a>
           </div>
         </li>

@@ -1,7 +1,7 @@
 /**
  * References from site content to data: work ids, topic ids and project slugs named in src/data/site.ts and in the
  * front matter of research notes. Read as text (no TypeScript toolchain, no dependencies). Only the named blocks
- * (`projects`, `umbrella`, `areas`, `recentWorks`) are evaluated, so additional fields in them do not matter.
+ * (`projects`, `umbrella`, `areas`, `recentPriority`, `recentExclude`) are evaluated, so additional fields in them do not matter.
  * A block that cannot be found is reported in `problems`, never silently treated as empty.
  */
 import { readFile, readdir } from 'node:fs/promises';
@@ -48,7 +48,8 @@ export function parseSite(source) {
   const projects = block('projects');
   const umbrella = block('umbrella', false);
   const areas = block('areas');
-  const recentWorks = strings(block('recentWorks'));
+  // ids of research notes (notes/<name>) may be listed there too; only work ids refer to the snapshot
+  const recentWorks = [...strings(block('recentPriority')), ...strings(block('recentExclude'))].filter((s) => WORK_ID.test(s));
   const slugs = new Set([...keyValues(projects, 'slug'), ...keyValues(umbrella, 'slug')]);
   if (projects && !slugs.size) problems.push('no project slugs found in src/data/site.ts');
   return {
@@ -58,7 +59,7 @@ export function parseSite(source) {
     areaTopics: keyLists(areas, 'topics'),
     areaProjects: keyLists(areas, 'projects'),
     recentWorks,
-    /** recentWorks plus literal work ids elsewhere; not in the project registry, whose DOIs may name software etc. */
+    /** ids steering "Recent" plus literal work ids elsewhere; not in the project registry, whose DOIs may name software etc. */
     workIds: [...new Set([...recentWorks, ...strings(projects ? code.replace(projects, '[]') : code).filter((s) => WORK_ID.test(s))])],
     problems
   };
