@@ -2,6 +2,10 @@
 
 Technical notes behind the privacy statement (`src/pages/datenschutz.astro`). This is **not legal advice**.
 
+**Controller:** Felix Tacke, as independent operator of this personal academic website (owner's decision, 2026-12-22);
+Philipps-Universität Marburg is named as affiliation only. The statement was released by the owner on that day. It has
+not been reviewed by a lawyer or a data protection office.
+
 ## Current state: no visit statistics
 
 `statistics.mode` in `src/data/privacy.ts` is `off`: no page view is counted and nothing is sent to GoatCounter or any
@@ -53,8 +57,8 @@ The counts collected by the previous site remain in that account until deleted t
 
 ## Open legal points
 
-* Who is the controller: Felix Tacke personally or Philipps-Universität Marburg? This decides the wording, the data
-  protection officer to be named and, with it, part of the statement.
+* The Impressum gives the institutional address as the operator's address. A review should confirm that this is
+  appropriate for a site operated in a personal capacity, or name another address.
 * Retention period of GitHub's logs (not stated by GitHub).
 * Whether a statement under § 18(2) MStV is needed once research notes are published.
 * An English summary of the privacy statement, if wanted.

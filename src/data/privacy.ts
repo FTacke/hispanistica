@@ -21,5 +21,6 @@ export const statistics: {
  * Set to true only after the privacy statement (src/pages/datenschutz.astro) has been reviewed and released by the
  * owner. While false, the page carries a draft notice in development and the deployment is blocked
  * (scripts/check-release-approval.mjs).
+ * Released on 2026-12-22 by Felix Tacke as controller (statement without visit statistics).
  */
-export const privacyReviewed = false;
+export const privacyReviewed = true;

@@ -84,6 +84,7 @@ Documentation describes these; if the two disagree, the file in this table wins 
 * Visit statistics are **off** (`src/data/privacy.ts`) until it is established that they need no consent; see
   [docs/privacy.md](docs/privacy.md). No consent banner. Changing what is sent means changing the privacy statement and
   that document with it. `privacyReviewed` is set by the owner's decision only.
+  Felix Tacke is operator and controller; the university appears as affiliation, never as provider.
 * No secrets, tokens, local machine paths, private data or unpublished material in tracked files **or in the history**.
   Check what a push would publish, including all its commits.
 * The only e-mail addresses allowed in the built site are listed in `scripts/check-dist.mjs`.

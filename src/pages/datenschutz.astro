@@ -1,9 +1,8 @@
 ---
 /**
  * Privacy statement (German). Text structure and wording given by the owner; technical statements follow
- * src/components/Statistics.astro and the sources listed in docs/privacy.md. NOT legally reviewed: see
- * `privacyReviewed` in src/data/privacy.ts. The draft notice is shown in development only; a release is blocked
- * until the review is recorded there.
+ * src/components/Statistics.astro and the sources listed in docs/privacy.md. Released by the owner as controller on
+ * 2026-12-22; this is not a legal review. A change in substance needs a new release (`privacyReviewed`).
  */
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { statistics, privacyReviewed } from '../data/privacy';
@@ -25,6 +24,11 @@ import { profile } from '../data/site';
         Anschrift: siehe <a href="/impressum/">Impressum</a><br />
         E-Mail: <a href={`mailto:${profile.email}`}>{profile.email}</a>
       </p>
+      <p>
+        Diese persönliche wissenschaftliche Website wird von Prof. Dr. {profile.name} eigenständig betrieben. Die
+        Philipps-Universität Marburg ist als institutionelle Zugehörigkeit genannt und nicht Verantwortliche für diese
+        Website.
+      </p>
 
       <h2>Bereitstellung der Website</h2>
       <p>
@@ -34,8 +38,8 @@ import { profile } from '../data/site';
         Sicherheitszwecken protokolliert und gespeichert.
       </p>
       <p>
-        Die Verarbeitung dient der Bereitstellung, Sicherheit und Funktionsfähigkeit der Website. Rechtsgrundlage ist,
-        vorbehaltlich der Prüfung der Verantwortlichkeit, Art. 6 Abs. 1 lit. f DSGVO. Eine Übermittlung von Daten in die
+        Die Verarbeitung dient der Bereitstellung, Sicherheit und Funktionsfähigkeit der Website. Rechtsgrundlage ist
+        Art. 6 Abs. 1 lit. f DSGVO. Eine Übermittlung von Daten in die
         USA ist möglich. GitHub gibt an, am EU-US Data Privacy Framework teilzunehmen.
       </p>
       <p>
