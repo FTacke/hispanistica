@@ -1,0 +1,63 @@
+/**
+ * Pure rules of the talks list: order, date labels, venue line and the "Upcoming" window. The data live in
+ * data/editorial/talks.json (loaded by src/data/talks.ts); tested in tests/talks.test.mjs.
+ */
+import type { Window } from './recency.ts';
+
+export type TalkType = 'keynote' | 'plenary-talk' | 'invited-talk' | 'conference-talk' | 'workshop-talk' | 'lecture' | 'talk';
+export type TalkStatus = 'held' | 'scheduled' | 'cancelled';
+
+export interface Talk {
+  id: string;
+  title: string;
+  /** ISO day; with dateEnd the event ran over the range and the day of the talk is not recorded */
+  date: string;
+  dateEnd?: string;
+  type: TalkType;
+  status: TalkStatus;
+  event: string;
+  section?: string;
+  institution?: string;
+  location?: string;
+  mode?: 'online';
+  coSpeakers?: string[];
+  /** given repeatedly; only the first date and the last year are known */
+  recurrence?: { frequency: 'annual'; untilYear: number };
+  topics: string[];
+  /** web address or site path (also a future HTML presentation of the site) */
+  links?: { slides?: string; video?: string; website?: string };
+}
+
+/** Only these formats are named; ordinary conference and colloquium talks are not labelled. */
+export const formatLabels: Partial<Record<TalkType, string>> = { keynote: 'Keynote', 'plenary-talk': 'Plenary talk', 'invited-talk': 'Invited talk' };
+export const linkLabels = { slides: 'Slides', video: 'Video', website: 'Conference website' } as const;
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const dayOf = (iso: string) => Number(iso.slice(8, 10));
+const monthOf = (iso: string) => MONTHS[Number(iso.slice(5, 7)) - 1];
+
+/** "11 Nov", "10–12 Jul", "30 Sep – 2 Oct"; with the year for lists that are not grouped by year. */
+export function dateLabel(t: Pick<Talk, 'date' | 'dateEnd'>, withYear = false): string {
+  const end = t.dateEnd && t.dateEnd !== t.date ? t.dateEnd : null;
+  const label = !end ? `${dayOf(t.date)} ${monthOf(t.date)}`
+    : monthOf(end) === monthOf(t.date) ? `${dayOf(t.date)}–${dayOf(end)} ${monthOf(end)}`
+    : `${dayOf(t.date)} ${monthOf(t.date)} – ${dayOf(end)} ${monthOf(end)}`;
+  return withYear ? `${label} ${(end ?? t.date).slice(0, 4)}` : label;
+}
+
+/** Event, then institution and place. */
+export const venue = (t: Pick<Talk, 'event' | 'institution' | 'location' | 'mode'>) =>
+  [t.event, [t.institution, t.location].filter(Boolean).join(', '), t.mode === 'online' ? 'Online' : ''].filter(Boolean).join(' · ');
+
+/** Cancelled talks are not shown anywhere; newest first. */
+export const listed = <T extends Pick<Talk, 'status' | 'date' | 'title'>>(talks: T[]) =>
+  talks.filter((t) => t.status !== 'cancelled').sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title, 'de'));
+
+const nextDay = (iso: string) => new Date(Date.parse(`${iso}T00:00:00Z`) + 864e5).toISOString().slice(0, 10);
+
+/**
+ * "Upcoming": announced talks up to and including the (last) event day. Only the status "scheduled" counts; a passed
+ * announcement does not turn into a talk that was held, that has to be confirmed in the data.
+ */
+export const upcomingWindow = (t: Pick<Talk, 'date' | 'dateEnd' | 'status'>): Window | null =>
+  t.status === 'scheduled' ? { from: '0000-01-01', until: nextDay(t.dateEnd ?? t.date) } : null;

@@ -1,27 +1,29 @@
 ---
 /**
- * Applies the date windows of lib/recency.ts in the browser: "New" marks and "Recent" entries carry data-from and
- * data-until and are shown only while today lies inside. A list marked data-recent shows at most that many entries;
- * its section (data-recent-block) disappears if none is current. Without JavaScript the state of the build remains.
+ * Applies the date windows of lib/recency.ts and lib/talks.ts in the browser, so that marks and entries start and end
+ * without a new deployment. "Today" is the date in Europe/Berlin.
+ *   data-while    shown only between data-from and data-until ("New", "Upcoming")
+ *   data-after    shown only from data-until on
+ *   data-updates  the home page block: current entries, at most data-max-<group> per group; hidden if there are none
  */
 ---
 <script is:inline>
   (function () {
-    var d = new Date();
-    var two = function (n) { return (n < 10 ? '0' : '') + n; };
-    var today = d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate());
+    var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
     var current = function (el) { return el.getAttribute('data-from') <= today && today < el.getAttribute('data-until'); };
-    document.querySelectorAll('[data-new]').forEach(function (el) { el.hidden = !current(el); });
-    document.querySelectorAll('[data-recent-block]').forEach(function (block) {
-      var list = block.querySelector('[data-recent]');
-      var max = Number(list.getAttribute('data-recent'));
-      var shown = 0;
+    document.querySelectorAll('[data-while]').forEach(function (el) { el.hidden = !current(el); });
+    document.querySelectorAll('[data-after]').forEach(function (el) { el.hidden = today < el.getAttribute('data-until'); });
+    document.querySelectorAll('[data-updates]').forEach(function (block) {
+      var list = block.querySelector('ul');
+      var used = {};
+      var total = 0;
       list.querySelectorAll('li').forEach(function (li) {
-        var ok = shown < max && current(li);
+        var group = li.getAttribute('data-group');
+        var ok = (used[group] || 0) < Number(list.getAttribute('data-max-' + group)) && current(li);
         li.hidden = !ok;
-        if (ok) shown++;
+        if (ok) { used[group] = (used[group] || 0) + 1; total++; }
       });
-      block.hidden = shown === 0;
+      block.hidden = total === 0;
     });
   })();
 </script>

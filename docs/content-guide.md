@@ -29,24 +29,52 @@ Topic ids come from `data/editorial/themes.json`, project slugs from `src/data/s
 that project's page and into the `?project=` filter. `npm run data:check` reports unknown ids.
 `npm run data:classification` rewrites the review table [publication-classification.md](publication-classification.md).
 
-## 3. "New" and "Recent"
+## 3. "New", "Upcoming" and "Updates"
 
-Both follow one rule (`src/lib/recency.ts`): **ten calendar months from the publication date**. Nothing has to be done
-when an entry expires; the browser hides it, without a new deployment. Future dates are not shown before their day.
+Marks and entries start and end by date in the browser (Europe/Berlin), without a new deployment.
 
-**The date** is the publication date of the ORCID record. Give at least year and month there; with a bare year a work is
-neither "new" nor "recent". If ORCID cannot be made more precise, add the date to the work's entry in
-`curation.json`: `"published": "2027-03"` or `"2027-03-15"`. It only dates the mark and "Recent"; the citation keeps the
-ORCID year.
+**"New" (publications):** ten calendar months from the publication date (`src/lib/recency.ts`). The date is that of the
+ORCID record. Give at least year and month there; with a bare year a work is neither new nor listed in "Updates". If
+ORCID cannot be made more precise, add the date to the work's entry in `curation.json`: `"published": "2027-03"` or
+`"2027-03-15"`. It only dates the mark and "Updates"; the citation keeps the ORCID year.
 
-**"Recent" on the home page** takes up to three current entries, newest first: publications and published research notes
-(notes with `featured: true` come first; short project updates only if featured). Reviews, research data and
-introductions are left out. Without a current entry the block disappears. To steer it, in `src/data/site.ts`:
+**"Updates" on the home page** shows
 
-* `recentPriority`: work ids (or `notes/<name>`) shown first, in this order, including otherwise omitted types. An entry
-  still has to be current.
-* `recentExclude`: ids never shown.
-* `recentMax`: number of entries.
+* announced talks (`status: "scheduled"`) up to their (last) event day, the next one first, at most `upcomingMax`;
+* then up to `recentMax` current publications and featured research notes (front matter `featured: true`), newest first.
+  Reviews, research data and introductions are left out.
+
+Without a current entry the block disappears. To steer it, in `src/data/site.ts`: `recentPriority` (work ids or
+`notes/<name>`, shown first, also otherwise omitted types; an entry still has to be current) and `recentExclude` (work
+ids, `notes/<name>` or `talks/<id>`).
+
+## Talks
+
+All talks live in `data/editorial/talks.json`; the Talks page and "Updates" read this file, nothing is entered twice.
+
+```json
+{
+  "id": "2027-05-04-short-name",
+  "title": "Title in the original language, without outer quotation marks",
+  "date": "2027-05-04",
+  "type": "invited-talk",
+  "status": "scheduled",
+  "event": "Name of the event",
+  "institution": "Institution",
+  "location": "Place",
+  "topics": ["phonetics-phonology"]
+}
+```
+
+* `type`: `keynote`, `plenary-talk`, `invited-talk` (these three are named on the page), `conference-talk`,
+  `workshop-talk`, `lecture`, `talk`.
+* `status`: `scheduled` while announced. **After the date, set it to `held`** (until then the entry says "announced",
+  and `npm run data:check` warns). `cancelled` keeps the entry out of the site. Postponed: change `date`.
+* `dateEnd`: only for an event of several days of which the day of the talk is not recorded.
+* Optional: `coSpeakers` (list), `mode: "online"`, `recurrence: { "frequency": "annual", "untilYear": 2022 }`,
+  `links: { "slides": "…", "video": "…", "website": "…" }` (https address or a path of this site).
+* `topics`: ids from `data/editorial/themes.json`, shared with the publications. Only topics with a talk appear in the
+  filter. Deep link: `/talks/?topic=language-space` (several: comma-separated).
 
 ## 4. Update or add a project
 
@@ -80,13 +108,15 @@ summary: "One or two sentences for lists and project pages."
 dek: "Italic standfirst (notes only)"
 projects: [dfg-pluricentricity]     # slugs from src/data/site.ts
 themes: [variation-standardization] # ids from data/editorial/themes.json
-featured: false         # true: listed first in "Recent" on the home page
+featured: false         # true: may appear in "Updates" on the home page
 draft: false            # true: visible in npm run dev only
 ---
 ```
 
 The Research Notes index and every named project page list it; nothing is entered twice. Use `##` for sections (they
 form the table of contents), footnotes as `[^1]`, and a final `## Sources` section.
+
+The menu entry "Research Notes" appears as soon as one entry is published; drafts and illustrative entries do not count.
 
 ## 6. Maps, charts, tables and other visualisations in a note
 

@@ -26,7 +26,8 @@ interface Props {
 const { slug, title, description, logos, pubHeading = 'Publications', subtitle, hideData = false } = Astro.props;
 const shown = (logos ?? [slug]).map((s) => projectBySlug(s)).filter((x): x is NonNullable<typeof x> => Boolean(x));
 const pubs = byProject(slug).filter((p) => !hideData || p.type !== 'dataset').sort(newestFirst);
-const updates = await getNotes({ project: slug });
+// published entries only: demonstrations never appear on a project page
+const updates = await getNotes({ project: slug, publishedOnly: true });
 ---
 <SiteLayout title={`${title} – Projects – Hispanistica`} description={description} current="projects">
   <div class="wrap">

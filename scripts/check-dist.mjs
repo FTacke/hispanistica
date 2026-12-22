@@ -21,7 +21,7 @@ const ORIGIN = `https://${DOMAIN}`;
 /** pages of the previous site (all must survive) and the pages the relaunch must not lose */
 const REQUIRED = [
   '/', '/approach/', '/impressum/', '/projects/corapan/', '/projects/marele/', '/projects/promat/', '/projects/linguistik/', '/projects/games/',
-  '/datenschutz/', '/research/', '/teaching/', '/projects/', '/publications/', '/notes/'
+  '/datenschutz/', '/research/', '/talks/', '/teaching/', '/projects/', '/publications/', '/notes/'
 ];
 const REQUIRED_REDIRECTS = { '/projects/corapan-pilot': '/projects/corapan/' };
 const NOINDEX_ALLOWED = ['/datenschutz/', '/404.html'];
@@ -204,6 +204,15 @@ for (const p of pages.values()) {
     if (ok && listed.length && !listed.some((li) => (!type || li['data-type'] === type) && (!topics.length || topics.some((t) => has(li, 'data-themes', t))) && (!project || has(li, 'data-projects', project))))
       warnings.push(`${at}: the filter matches no publication`);
   }
+}
+
+/* 6. talks: the built list is complete (cancelled talks excepted) */
+const talks = ((await readJson(`${ROOT}/data/editorial/talks.json`))?.talks ?? []).filter((t) => t.status !== 'cancelled');
+const talkPage = pages.get('/talks/');
+if (talkPage && talks.length) {
+  const shown = new Set(tags(talkPage.html, 'li').map((li) => li.id));
+  const missing = talks.filter((t) => !shown.has(`talk-${t.id}`));
+  if (missing.length) errors.push(`talks page lacks ${missing.length} talk(s), e.g. ${missing[0].id}`);
 }
 
 const summary = `release check: ${files.length} files, ${pages.size} pages, ${listed.length} publications, ${filterLinks} filter links; ${errors.length} error(s), ${warnings.length} warning(s)`;

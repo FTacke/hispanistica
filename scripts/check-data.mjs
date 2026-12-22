@@ -8,6 +8,7 @@
 import { ROOT, readJson, jobSummary } from './orcid/io.mjs';
 import { readSite, readNotes, asList } from './orcid/site-refs.mjs';
 import { TYPE_LABELS, normalizeDoi } from './orcid/model.mjs';
+import { checkTalks } from './talks-check.mjs';
 
 const errors = [], warnings = [];
 const load = async (path, required = true) => {
@@ -94,6 +95,12 @@ for (const n of notes) {
   asList(n.data.projects).forEach((s) => project(s, where));
 }
 
+/* talks */
+const talks = (await load('data/editorial/talks.json', false))?.talks ?? [];
+const talkReport = checkTalks(talks, themes);
+errors.push(...talkReport.errors);
+warnings.push(...talkReport.warnings);
+
 /* review hints */
 for (const id of Object.keys(up.items ?? {})) if (!ids.has(id)) warnings.push(`unpaywall: stale entry ${id} (removed by the next oa:sync)`);
 const noTheme = works.filter((w) => !cur.items?.[w.id]?.themes?.length);
@@ -109,7 +116,7 @@ if (unverified) warnings.push(`${unverified} manual open-access entr${unverified
 const status = await readJson(`${ROOT}/data/orcid/sync-status.json`).catch(() => null);
 if (status && !status.ok) warnings.push(`last ORCID sync failed (${status.error}); the snapshot from ${snap.meta.fetchedAt} is in use`);
 
-console.log(`works ${works.length}; curated ${Object.keys(cur.items ?? {}).length}; manual OA ${Object.keys(man.items ?? {}).length}; Unpaywall entries ${Object.keys(up.items ?? {}).length}; notes ${notes.length}`);
+console.log(`works ${works.length}; curated ${Object.keys(cur.items ?? {}).length}; manual OA ${Object.keys(man.items ?? {}).length}; Unpaywall entries ${Object.keys(up.items ?? {}).length}; notes ${notes.length}; talks ${talks.length}`);
 warnings.forEach((w) => console.log('warning:', w));
 errors.forEach((e) => console.error('ERROR:', e));
 await jobSummary([

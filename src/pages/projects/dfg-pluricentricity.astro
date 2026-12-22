@@ -3,27 +3,27 @@
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
 import { dfg, profile } from '../../data/site';
 ---
-<ProjectLayout slug="dfg-pluricentricity" title="Profiling Spanish Pluricentricity" description={`${dfg.title} – DFG project ${dfg.number}, ${dfg.years}.`} pubHeading="Preparatory and related publications">
-  <p class="lede">
-    <em>Profiling Spanish Pluricentricity: National Standard Varieties as Configurations of Standard Usage.</em>
-    DFG project {dfg.number}, funded {dfg.years}.
-  </p>
+<ProjectLayout slug="dfg-pluricentricity" title="Profiling Spanish Pluricentricity" description={`${dfg.title} – DFG project ${dfg.number}, ${dfg.period}.`} pubHeading="Related publications">
+  <p class="lede"><em>{dfg.title}</em></p>
+  <p class="note-line">DFG project {dfg.number} · {dfg.period}</p>
 
   <p>
-    Spanish has several national centres, each with its own norms of usage. Codification is organised largely across
-    borders, so dictionaries and grammars say little about what standard usage actually looks like in a given country.
-    The project describes national standard varieties of Spanish empirically: as configurations of standard usage across
-    many linguistic features instead of as deviations from a single reference norm.
+    Spanish is widely recognised as a pluricentric language, yet systematic and empirically comparable descriptions of
+    standard usage across the Spanish-speaking world remain scarce. The project investigates how patterns of standard
+    usage are configured across countries and communicative settings, approaching national standard varieties through the
+    relative frequencies and distributions of linguistic variants rather than through inventories of distinctive features.
   </p>
-  <ul>
-    <li>to describe national standard varieties as configurations of features of standard usage;</li>
-    <li>to compare these configurations across the Spanish-speaking world on the basis of methodologically aligned corpora of spoken and written media usage;</li>
-    <li>to make corpora, data and methods available as open, documented research infrastructure.</li>
-  </ul>
   <p>
-    The empirical basis is formed by the radio corpus <a href="/projects/corapan-research/">CO.RA.PAN</a> and the press
-    corpus <a href="/projects/copre-pan/">CO.PRE.PAN</a>. Both are developed as research infrastructures of their own and
-    continue in parallel to the project; the development work on which the project builds began before the funding period.
+    The project examines the relationships between national profiles of standard usage, including potential patterns of
+    convergence, divergence and supra-national grouping. Particular attention is paid to how these profiles vary across
+    different communicative settings, providing insights into the internal dynamics of pluricentric Spanish.
+  </p>
+  <p>
+    The empirical foundation is provided by <a href="/projects/corapan-research/">CO.RA.PAN</a> and
+    <a href="/projects/copre-pan/">CO.PRE.PAN</a>, two methodologically aligned research corpora grouped under the label
+    <a href="/projects/panhispanic-media-corpora/">Panhispanic Media Corpora</a>. Both are developed independently of and
+    in parallel with the DFG-funded project, whose research builds on this continuing methodological and infrastructural
+    work.
   </p>
 
   <h2>Team</h2>
@@ -32,5 +32,4 @@ import { dfg, profile } from '../../data/site';
     <li><strong>Doctoral researcher:</strong> one position</li>
     <li><strong>Student research assistants:</strong> two positions</li>
   </ul>
-  <p class="note-line">Names and start dates will be added once the positions are filled.</p>
 </ProjectLayout>

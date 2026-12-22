@@ -88,7 +88,10 @@ body.ed {
 .nav a { color: var(--text-2); text-decoration: none; padding: .35rem 0; border-bottom: 1px solid transparent; }
 .nav a:hover { color: var(--text); border-bottom-color: var(--rule-strong); }
 .nav a[aria-current='page'] { color: var(--text); border-bottom-color: var(--accent); }
-.theme-toggle { font: inherit; font-family: var(--sans); font-size: .85rem; color: var(--muted); background: none; border: 1px solid var(--rule); border-radius: 999px; padding: .2rem .75rem; cursor: pointer; }
+.theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; color: var(--muted); background: none; border: 1px solid var(--rule); border-radius: 999px; cursor: pointer; }
+.theme-toggle svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.theme-toggle .sun, [data-theme='dark'] .theme-toggle .moon { display: none; }
+[data-theme='dark'] .theme-toggle .sun { display: block; }
 .theme-toggle:hover { color: var(--text); border-color: var(--rule-strong); }
 
 /* ---------- generic sections ---------- */
@@ -423,11 +426,12 @@ figure.fig svg { display: block; width: 100%; height: auto; overflow: visible; }
 @media (min-width: 40rem) { .prow { grid-template-columns: 15rem minmax(0, 1fr); } }
 .prow-logo { display: block; width: min(100%, 15rem); }
 .prow-text p { margin: 0 0 .35rem; color: var(--text-2); max-width: 34rem; }
-/* teaching: introduction, project list and recognition share one column; their rules end with it */
-.column { max-width: 46rem; }
+/* teaching: introduction, project rows and recognition on the reading axis of the project pages; rules end with it */
+.column { max-width: var(--measure); }
 .ed .column .lede, .ed .column .prow-text p { max-width: none; }
 .column .prows { max-width: none; margin-top: 2.25rem; }
 .ed .column h2:not(.sr-only) { font-size: 1.35rem; margin: 3rem 0 .6rem; }
+@media (min-width: 40rem) { .column .prow { grid-template-columns: 14rem minmax(0, 1fr); gap: .9rem 1.75rem; } .column .prow-logo { width: 14rem; } }
 .prow-link { font-family: var(--sans); font-size: .93rem; font-weight: 500; }
 
 /* project detail: small logo, then text */
@@ -505,3 +509,10 @@ figure.fig svg { display: block; width: 100%; height: auto; overflow: visible; }
 .releases li > a { font-weight: 500; }
 .releases li ~ li { border-top: 1px solid var(--rule); }
 .access-pill { display: inline-block; font-size: .78rem; line-height: 1.4; padding: .05rem .6rem; border-radius: 999px; color: var(--text-2); background: var(--bg-soft); box-shadow: inset 0 0 0 1px var(--rule); }
+
+/* talks: title, venue line, then date and format as in the publication list */
+.talk .where { font-family: var(--sans); font-size: .9rem; line-height: 1.45; color: var(--text-2); margin: 0 0 .3rem; }
+.upcoming-pill { display: inline-block; font-family: var(--sans); font-size: .78rem; font-weight: 400; line-height: 1.4; padding: .05rem .6rem; border-radius: 999px; color: #35507c; background: #e4e9f4; }
+[data-theme='dark'] .upcoming-pill { color: #c0cfee; background: #252f47; }
+.recent .upcoming-pill { margin-right: .6rem; }
+.block-d h2 .h-links { display: inline-flex; gap: 1.5rem; }

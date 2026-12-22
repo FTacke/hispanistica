@@ -6,9 +6,11 @@
 
 export const nav = [
   { id: 'research', label: 'Research', href: '/research/' },
-  { id: 'teaching', label: 'Teaching', href: '/teaching/' },
   { id: 'projects', label: 'Projects', href: '/projects/' },
   { id: 'publications', label: 'Publications', href: '/publications/' },
+  { id: 'talks', label: 'Talks', href: '/talks/' },
+  { id: 'teaching', label: 'Teaching', href: '/teaching/' },
+  /* only in the menu once a research note is published (layouts/SiteLayout.astro) */
   { id: 'notes', label: 'Research Notes', href: '/notes/' }
 ] as const;
 export type NavId = (typeof nav)[number]['id'] | '';
@@ -49,14 +51,16 @@ export const bio =
   'His digital humanities projects connect linguistic research with university teaching, teacher education and the development of open educational resources.';
 
 /**
- * "Recent" on the home page is selected automatically by publication date (rule: src/lib/recency.ts). The two lists
- * steer it: work ids (DOI or stable id from data/orcid/works.json), or `notes/<name>` for a research note. Priority
- * entries come first, in this order, and may be reviews, research data or introductions; they too are only shown
- * while they are current. Details: docs/content-guide.md.
+ * "Updates" on the home page: announced talks (data/editorial/talks.json) and, selected automatically by publication
+ * date (rule: src/lib/recency.ts), current publications and featured research notes. The lists steer it: work ids (DOI
+ * or stable id from data/orcid/works.json), `notes/<name>`, or in `recentExclude` also `talks/<id>`. Priority entries
+ * come first, in this order, and may be reviews, research data or introductions; they too are only shown while they are
+ * current. Details: docs/content-guide.md.
  */
 export const recentPriority: string[] = [];
 export const recentExclude: string[] = [];
 export const recentMax = 3;
+export const upcomingMax = 2;
 
 /* ------------------------------------------------------------------ research ---------- */
 export interface Area {
@@ -139,6 +143,7 @@ export const dfg = {
   title: 'Profiling Spanish Pluricentricity: National Standard Varieties as Configurations of Standard Usage',
   number: '589066669',
   years: '2027–2030',
+  period: '1 February 2027 – 31 January 2030',
   funder: 'Deutsche Forschungsgemeinschaft (DFG)'
 };
 

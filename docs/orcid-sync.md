@@ -50,7 +50,7 @@ npm run orcid:sync -- --force           # accept a result in which works have di
   text of the ORCID entry. Do not keep anything there that must not be public on the website.
 
 * **Publication date:** year, month and day are taken over as far as the record gives them (`year`, `month`, `day`).
-  The site cites the year; month and day date the "New" mark and "Recent" (see [content-guide.md](content-guide.md)).
+  The site cites the year; month and day date the "New" mark and "Updates" (see [content-guide.md](content-guide.md)).
 
 ### Work ids
 

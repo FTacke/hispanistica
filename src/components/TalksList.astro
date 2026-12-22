@@ -1,0 +1,91 @@
+---
+/**
+ * All talks, grouped by year like the publication list, with a topic filter and shareable URLs (?topic=language-space,
+ * several topics comma-separated). All talks are rendered into the HTML; the script only hides entries.
+ */
+import { themes } from '../data/publications';
+import { talks } from '../data/talks';
+import { dateLabel, formatLabels, linkLabels, upcomingWindow, venue } from '../lib/talks';
+import { berlinDay } from '../lib/recency';
+
+const today = berlinDay(new Date());
+const years = [...new Set(talks.map((t) => t.date.slice(0, 4)))];
+const used = themes.filter((t) => talks.some((x) => x.topics.includes(t.id)));
+const labels = Object.fromEntries(used.map((t) => [t.id, t.label]));
+---
+<div class="wrap">
+  <div class="page-head" style="padding-bottom:1.25rem">
+    <h1>Talks</h1>
+  </div>
+
+  <div class="filters" role="group" aria-label="Filter talks">
+    <div class="facet facet--select">
+      <label class="facet-label" for="talk-topic">Topic</label>
+      <span class="select-wrap">
+        <select id="talk-topic">
+          <option value="all">All topics</option>
+          {used.map((t) => <option value={t.id}>{t.label}</option>)}
+        </select>
+      </span>
+      <span class="chip" id="talk-multi" hidden><span id="talk-multi-name"></span> <button type="button" id="talk-multi-clear" aria-label="Remove topic filter">×</button></span>
+    </div>
+  </div>
+
+  <div id="talks" data-topics={JSON.stringify(labels)}>
+    {years.map((y) => (
+      <section class="year" data-year={y}>
+        <h2>{y}</h2>
+        <ol class="pubs">
+          {talks.filter((t) => t.date.startsWith(y)).map((t) => {
+            const w = upcomingWindow(t);
+            const links = Object.entries(t.links ?? {}) as [keyof typeof linkLabels, string][];
+            return (
+              <li id={`talk-${t.id}`} class="talk" data-themes={t.topics.join(' ')}>
+                <p class="cite"><span class="t">{t.title}</span></p>
+                <p class="where">{venue(t)}</p>
+                <div class="meta">
+                  {w && today < w.until && <span class="upcoming-pill" data-while data-from={w.from} data-until={w.until} hidden>Upcoming</span>}
+                  {formatLabels[t.type] && <span class="type">{formatLabels[t.type]}</span>}
+                  <span>{dateLabel(t)}{t.recurrence && ` · annually until ${t.recurrence.untilYear}`}</span>
+                  {w && <span data-after data-until={w.until} hidden={today < w.until}>announced</span>}
+                  {t.coSpeakers && <span>with {t.coSpeakers.join(', ')}</span>}
+                  {links.map(([kind, href]) => <a href={href}>{linkLabels[kind]}</a>)}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    ))}
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var list = document.getElementById('talks');
+    var items = list.querySelectorAll('.pubs > li');
+    var years = list.querySelectorAll('.year');
+    var select = document.getElementById('talk-topic');
+    var multi = document.getElementById('talk-multi');
+    var labels = JSON.parse(list.getAttribute('data-topics') || '{}');
+    var q = new URLSearchParams(location.search);
+    var topic = (q.get('topic') || '').split(',').filter(function (t) { return labels[t]; });
+
+    function apply() {
+      multi.hidden = topic.length < 2;
+      select.parentElement.hidden = topic.length > 1;
+      select.value = topic.length === 1 ? topic[0] : 'all';
+      if (topic.length > 1) document.getElementById('talk-multi-name').textContent = topic.map(function (t) { return labels[t]; }).join(' · ');
+      items.forEach(function (li) {
+        var th = ' ' + (li.getAttribute('data-themes') || '') + ' ';
+        li.hidden = !!topic.length && !topic.some(function (t) { return th.indexOf(' ' + t + ' ') > -1; });
+      });
+      years.forEach(function (s) { s.hidden = !s.querySelector('li:not([hidden])'); });
+      history.replaceState(null, '', location.pathname + (topic.length ? '?topic=' + topic.map(encodeURIComponent).join(',') : '') + location.hash);
+    }
+    select.addEventListener('change', function () { topic = select.value === 'all' ? [] : [select.value]; apply(); });
+    document.getElementById('talk-multi-clear').addEventListener('click', function () { topic = []; apply(); });
+    apply();
+    if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+  })();
+</script>

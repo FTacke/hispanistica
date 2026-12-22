@@ -76,27 +76,31 @@ const component = await readFile(join(REPO, 'src/components/RecencyScript.astro'
 const script = /<script is:inline>([\s\S]*?)<\/script>/.exec(component)?.[1];
 const node = (from, until) => ({ hidden: null, getAttribute: (n) => ({ 'data-from': from, 'data-until': until })[n] });
 
-/** Run the script with `today` as the visitor's date. */
-function browse(today, { marks = [], entries = [], max = 3 }) {
-  const list = { getAttribute: () => String(max), querySelectorAll: () => entries };
+/** Run the script at noon UTC of `day` (the same date in Europe/Berlin). */
+function browse(day, { marks = [], after = [], entries = [], max = { talk: 2, work: 3 } }) {
+  const list = { getAttribute: (n) => String(max[n.replace('data-max-', '')]), querySelectorAll: () => entries };
   const block = { hidden: null, querySelector: () => list };
-  const [y, m, d] = today.split('-').map(Number);
-  class FixedDate extends Date { constructor() { super(y, m - 1, d, 12); } }
-  runInNewContext(script, { Date: FixedDate, document: { querySelectorAll: (s) => (s === '[data-new]' ? marks : [block]) } });
+  class FixedDate extends Date { constructor() { super(`${day}T12:00:00Z`); } }
+  const found = { '[data-while]': marks, '[data-after]': after, '[data-updates]': [block] };
+  runInNewContext(script, { Date: FixedDate, Intl, document: { querySelectorAll: (s) => found[s] } });
   return block;
 }
 
 test('in the browser: marks start and expire without a new build', () => {
-  const at = (today) => { const m = node('2026-04-28', '2027-02-28'); browse(today, { marks: [m] }); return !m.hidden; };
-  assert.deepEqual(['2026-04-27', '2026-04-28', '2027-02-27', '2027-02-28'].map(at), [false, true, true, false]);
+  const at = (day) => { const m = node('2026-04-28', '2027-02-28'); const a = node('', '2027-02-28'); browse(day, { marks: [m], after: [a] }); return [!m.hidden, !a.hidden]; };
+  assert.deepEqual(['2026-04-27', '2026-04-28', '2027-02-27', '2027-02-28'].map(at), [[false, false], [true, false], [true, false], [false, true]]);
 });
 
-test('in the browser: at most `max` current entries, and no block without any', () => {
-  const entries = () => [node('2026-09-01', '2027-07-01'), node('2026-05-01', '2027-03-01'), node('2026-04-01', '2027-02-01'), node('2026-03-01', '2027-01-01')];
+test('in the browser: at most `max` current entries per group, and no block without any', () => {
+  const entry = (group, from, until) => { const n = node(from, until); const get = n.getAttribute; n.getAttribute = (a) => (a === 'data-group' ? group : get(a)); return n; };
+  const entries = () => [entry('talk', '0000-01-01', '2027-01-17'), entry('work', '2026-09-01', '2027-07-01'), entry('work', '2026-05-01', '2027-03-01'), entry('work', '2026-04-01', '2027-02-01'), entry('work', '2026-03-01', '2027-01-01')];
   let list = entries();
-  let block = browse('2026-08-01', { entries: list, max: 2 });
-  assert.deepEqual(list.map((e) => !e.hidden), [false, true, true, false], 'the future entry does not take a place');
+  let block = browse('2026-08-01', { entries: list, max: { talk: 2, work: 2 } });
+  assert.deepEqual(list.map((e) => !e.hidden), [true, false, true, true, false], 'the future entry does not take a place; the talk has its own');
   assert.equal(block.hidden, false);
+  list = entries();
+  browse('2027-01-17', { entries: list });
+  assert.equal(list[0].hidden, true, 'the talk has passed');
   list = entries();
   block = browse('2027-09-01', { entries: list });
   assert.equal(block.hidden, true);

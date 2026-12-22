@@ -20,11 +20,12 @@ by hand ───────────────────────> s
 | `src/layouts/SiteLayout.astro` | head, metadata, header, navigation, footer, theme and menu scripts |
 | `src/layouts/ProjectLayout.astro` | frame of a project page; adds the project's publications and updates |
 | `src/components/` | `ProjectRow` (overview entry), `ProjectLinks`, `Banner`/`TypoBanner` (logos), `PubEntry`, `PublicationsList` (list and filter) |
-| `src/data/site.ts` | profile, links, biography, "Recent", research lines, project registry |
+| `src/data/site.ts` | profile, links, biography, steering of "Updates", research lines, project registry |
 | `src/data/publications.ts`, `oa.ts` | joins snapshot, editorial layer and open-access data; no content of its own |
 | `src/content.config.ts` | schema of the notes collection |
 | `src/lib/notes.ts` | note queries; hides drafts and illustrative entries in release builds |
-| `src/lib/recency.ts`, `src/components/RecencyScript.astro` | ten-month rule of "New" and "Recent": windows computed at build time, compared with today in the browser |
+| `src/lib/recency.ts`, `src/components/RecencyScript.astro` | date windows of "New", "Upcoming" and "Updates": computed at build time, compared with today (Europe/Berlin) in the browser |
+| `data/editorial/talks.json`, `src/data/talks.ts`, `src/lib/talks.ts`, `src/components/TalksList.astro` | talks: the one list, loading, rules (dates, "Upcoming"), page with topic filter |
 | `src/styles/academic.css` | the whole design system, light and dark |
 | `public/` | files served as they are: fonts, images, `CNAME`, `robots.txt`, favicons |
 | `data/` | synchronised snapshots and editorial layers, see [orcid-sync.md](orcid-sync.md) |
@@ -36,7 +37,7 @@ by hand ───────────────────────> s
 
 ## Pages and addresses
 
-`/`, `/research/`, `/teaching/`, `/projects/`, `/publications/`, `/notes/`, `/approach/`, `/impressum/`,
+`/`, `/research/`, `/teaching/`, `/projects/`, `/publications/`, `/talks/`, `/notes/`, `/approach/`, `/impressum/`,
 `/datenschutz/` (draft, `noindex`), and the project pages:
 
 | Address | Project |

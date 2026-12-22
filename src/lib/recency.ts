@@ -10,6 +10,9 @@ export const RECENT_MONTHS = 10;
 export interface DateParts { year: number; month?: number; day?: number }
 export interface Window { from: string; until: string }
 
+/** Today's date in Europe/Berlin as YYYY-MM-DD (the browser script does the same). */
+export const berlinDay = (now: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+
 const pad = (n: number) => String(n).padStart(2, '0');
 const daysIn = (year: number, month: number) => new Date(Date.UTC(year, month, 0)).getUTCDate();
 

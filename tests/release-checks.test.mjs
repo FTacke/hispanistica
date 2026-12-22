@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { rm } from 'node:fs/promises';
 import { tempSite, run, snapshot, snapshotWork } from './helpers.mjs';
 
-const ROUTES = ['', 'approach', 'impressum', 'projects/corapan', 'projects/marele', 'projects/promat', 'projects/linguistik', 'projects/games', 'datenschutz', 'research', 'teaching', 'projects', 'publications', 'notes'];
+const ROUTES = ['', 'approach', 'impressum', 'projects/corapan', 'projects/marele', 'projects/promat', 'projects/linguistik', 'projects/games', 'datenschutz', 'research', 'talks', 'teaching', 'projects', 'publications', 'notes'];
 const url = (route) => `https://hispanistica.com/${route ? `${route}/` : ''}`;
 const file = (route) => `dist/${route ? `${route}/` : ''}index.html`;
 const html = (route, body = '', head = `<link rel="canonical" href="${url(route)}">`) =>
