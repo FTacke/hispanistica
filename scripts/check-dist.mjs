@@ -125,9 +125,10 @@ for (const [file, text] of texts) {
 
 /* 4. indexing and metadata */
 const titles = new Map();
+const published = (await readNotes(ROOT)).some((n) => n.data && !n.data.draft && !n.data.illustrative);
 for (const [route, p] of pages) {
   if (p.redirect !== null) continue;
-  if (p.noindex && !NOINDEX_ALLOWED.includes(route)) errors.push(`${p.file}: noindex (only ${NOINDEX_ALLOWED.join(', ')} and redirects may carry it)`);
+  if (p.noindex && !NOINDEX_ALLOWED.includes(route) && !(route === '/notes/' && !published)) errors.push(`${p.file}: noindex (only ${NOINDEX_ALLOWED.join(', ')} and redirects may carry it)`);
   const title = /<title>([\s\S]*?)<\/title>/i.exec(p.html)?.[1]?.trim();
   if (!title) errors.push(`${p.file}: no <title>`);
   else if (!p.noindex) titles.set(title, [...(titles.get(title) ?? []), route]);

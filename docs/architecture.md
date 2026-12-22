@@ -17,7 +17,7 @@ by hand ───────────────────────> s
 | Path | Content |
 | --- | --- |
 | `src/pages/` | one file per URL; `projects/<slug>.astro` are the project pages, `404.astro` the error page |
-| `src/layouts/SiteLayout.astro` | head, metadata, header, navigation, footer, theme and menu scripts |
+| `src/layouts/SiteLayout.astro` | head, title pattern (`siteTitle`), structured data, header, navigation, footer, theme and menu scripts |
 | `src/layouts/ProjectLayout.astro` | frame of a project page; adds the project's publications and updates |
 | `src/components/` | `ProjectRow` (overview entry), `ProjectLinks`, `Banner`/`TypoBanner` (logos), `PubEntry`, `PublicationsList` (list and filter) |
 | `src/data/site.ts` | profile, links, biography, steering of "Updates", research lines, project registry |
@@ -31,7 +31,7 @@ by hand ───────────────────────> s
 | `src/lib/bibnote.ts`, `oa-rules.ts`, `scripts/orcid/text.mjs` | what the ORCID note may show, which open-access statement counts, cleaning of markup in imported text |
 | `src/data/privacy.ts`, `src/components/Statistics.astro` | visit statistics and release state of the privacy statement |
 | `src/styles/academic.css` | the whole design system, light and dark |
-| `public/` | files served as they are: fonts, images, `CNAME`, `robots.txt`, favicons |
+| `public/` | files served as they are: fonts, images, `CNAME`, `robots.txt`, favicons (monogram as SVG, ICO, PNG, touch icon). Unreferenced PNG logos and `favicon.png` keep addresses of the previous site |
 | `data/` | synchronised snapshots and editorial layers, see [orcid-sync.md](orcid-sync.md) |
 | `scripts/` | synchronisation and release checks (plain Node, no dependencies) |
 | `tests/` | `node:test`, mock APIs and temporary directories |
@@ -42,7 +42,8 @@ by hand ───────────────────────> s
 ## Pages and addresses
 
 `/`, `/research/`, `/teaching/`, `/projects/`, `/publications/`, `/talks/`, `/notes/`, `/impressum/`,
-`/datenschutz/` (`noindex`), and the project pages (the former `/approach/` redirects to `/research/`):
+`/datenschutz/` (`noindex` until released), and the project pages (the former `/approach/` redirects to `/research/`; addresses of earlier versions such as `/toolkit` redirect as listed in
+`astro.config.mjs`):
 
 | Address | Project |
 | --- | --- |

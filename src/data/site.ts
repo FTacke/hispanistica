@@ -15,6 +15,10 @@ export const nav = [
 ] as const;
 export type NavId = (typeof nav)[number]['id'] | '';
 
+/** Name of the site and the one pattern of browser titles: "Page | Felix Tacke · Hispanistica". */
+export const siteName = 'Hispanistica';
+export const siteTitle = (page?: string) => (page ? `${page} | ` : '') + `${profile.name} · ${siteName}`;
+
 /** Every external profile address, once. Footer, home page and pages use these. */
 export const profileUrls = {
   university: 'https://uni-marburg.de/YW1KYG',

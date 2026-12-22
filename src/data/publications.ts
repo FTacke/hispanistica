@@ -27,7 +27,7 @@ export interface Publication {
   year: number;
   month?: number;
   day?: number;
-  /** time span of the "New" mark and of "Recent"; null if only the year is known */
+  /** time span of the "New" mark and of "Updates"; null if only the year is known */
   window: Window | null;
   container: string | null;
   volume: string | null;
@@ -72,7 +72,7 @@ export const publications: Publication[] = (snapshot as any).works.map((w: any):
     id: w.id,
     anchor: 'pub-' + String(w.id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
     type: w.type, orcidType: w.orcidType, title: w.title, titleMarkup: w.titleMarkup, authors: w.authors, editors: w.editors, year: w.year, month: w.month, day: w.day,
-    // the editorial date only dates the mark and "Recent"; the citation keeps the ORCID year
+    // the editorial date only dates the mark and "Updates"; the citation keeps the ORCID year
     window: recencyWindow(parseDate(c?.published) ?? { year: w.year, month: w.month, day: w.day }),
     container: w.container, volume: w.volume, number: w.number, pages: w.pages, series: w.series, publisher: w.publisher, place: w.place,
     doi: w.doi, url: w.url, bibtex: w.bibtex,
@@ -88,13 +88,6 @@ export const publications: Publication[] = (snapshot as any).works.map((w: any):
 export const syncedAt: string = (snapshot as any).meta.fetchedAt;
 export const orcidId: string = (snapshot as any).meta.orcid;
 
-export const pubById = (id: string) => publications.find((p) => p.id === id);
-/** Strict: a content typo (unknown work id) must fail the build instead of silently dropping an entry. */
-export const pubsById = (ids: string[]) => ids.map((id) => {
-  const p = pubById(id);
-  if (!p) throw new Error(`Unknown work id in site content: ${id}`);
-  return p;
-});
 export const pubHref = (p: Publication) => (p.doi ? `https://doi.org/${p.doi}` : p.url);
 export const byTopic = (t: string | string[]) => {
   const ids = Array.isArray(t) ? t : [t];

@@ -14,7 +14,6 @@ export type { OaInfo, OaState };
 const upItems = (unpaywall as any).items as Record<string, any>;
 const manItems = (manual as any).items as Record<string, any>;
 
-export const oaChecked: string | null = (unpaywall as any).meta?.fetchedAt ?? null;
 
 export const versionLabel: Record<string, string> = {
   publishedVersion: 'published version',

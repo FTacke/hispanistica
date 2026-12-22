@@ -151,9 +151,6 @@ npm run oa:sync -- --refresh                          # re-query everything
 
 ## Release checks
 
-`node scripts/check-links.mjs` checks internal links, assets and anchors of `dist/`. `node scripts/check-dist.mjs` fails
-if a page of the previous site, a redirect or the CNAME is missing, if a draft or illustrative note was built, if the
-output contains local paths, uncleared e-mail addresses, manuscript markers (`_v2` …), secrets or source files, on an
-unintended `noindex`, on inconsistent canonical / robots / sitemap entries, and on publication filter links that name
-unknown topics or projects. The allowed addresses and required pages are listed at the top of the script.
-Tests: `npm test` (mock APIs and temporary directories; no network).
+See [architecture.md](architecture.md) (checks) and [release.md](release.md). Tests: `npm test` (mock APIs and temporary
+directories; no network).
+

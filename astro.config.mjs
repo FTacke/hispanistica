@@ -1,5 +1,9 @@
 import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
+import { privacyReviewed } from './src/data/privacy.ts';
+import { readNotes } from './scripts/orcid/site-refs.mjs';
+
+const hasNotes = (await readNotes('.')).some((n) => n.data && !n.data.draft && !n.data.illustrative);
 
 export default defineConfig({
   site: 'https://hispanistica.com',
@@ -10,10 +14,26 @@ export default defineConfig({
     // short address printed in the Games.Hispanistica web app
     '/games': '/projects/games/',
     // the former Approach page is part of the Research page
-    '/approach': '/research/'
+    '/approach': '/research/',
+    // addresses of earlier versions of the site
+    '/about': '/',
+    '/es': '/',
+    '/es/about': '/',
+    '/es/impressum': '/impressum/',
+    '/corapan': '/projects/corapan/',
+    '/es/corapan': '/projects/corapan/',
+    '/projects/co-ra-pan': '/projects/corapan/',
+    '/marele': '/projects/marele/',
+    '/es/marele': '/projects/marele/',
+    '/projects/mar-ele': '/projects/marele/',
+    '/projects/pro-mat': '/projects/promat/',
+    '/toolkit': '/projects/linguistik/',
+    '/spanisch-toolkit': '/projects/linguistik/',
+    '/es/spanisch-toolkit': '/projects/linguistik/',
+    '/projects/school': '/projects/linguistik/'
   },
-  // Pages that carry noindex stay out of the sitemap (the privacy page is a draft awaiting legal review).
-  integrations: [sitemap({ filter: (page) => !page.endsWith('/datenschutz/') })],
+  // Pages that carry noindex stay out of the sitemap (the privacy page until it is released, the empty notes index).
+  integrations: [sitemap({ filter: (page) => (privacyReviewed || !page.endsWith('/datenschutz/')) && (hasNotes || !page.endsWith('/notes/')) })],
   build: {
     assets: 'assets'
   },

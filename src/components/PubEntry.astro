@@ -4,6 +4,7 @@ import { oaDetail } from '../data/oa';
 import MetaLine from './MetaLine.astro';
 import Title from './TalkTitle.astro';
 import { berlinDay } from '../lib/recency';
+import { publicBibtex } from '../lib/bibnote';
 
 interface Props {
   pub: Publication;
@@ -44,7 +45,7 @@ const Tag = tag;
     {author} ({p.year}):
     {italicTitle ? <i class="t"><Title title={p.titleMarkup ?? p.title} /></i> : <span class="t"><Title title={p.titleMarkup ?? p.title} /></span>}{p.type === 'dataset' ? ' [Research data].' : stop}
     {(p.type === 'article' || p.type === 'review') && p.container && (<Fragment>In: <i>{p.container}</i>{vol ? ` ${vol}` : ''}{p.pages ? `, ${p.pages}` : ''}.</Fragment>)}
-    {p.type === 'chapter' && (<Fragment>In: {edNote ? `${edNote}: ` : ''}<i>{p.container}</i>.{placePub ? ` ${placePub}` : ''}{series}{p.pages ? `, ${p.pages}` : ''}.</Fragment>)}
+    {p.type === 'chapter' && (<Fragment>In: {edNote ? `${edNote}: ` : ''}<i>{p.container}</i>{/[.!?]$/.test(p.container ?? '') ? '' : '.'}{placePub ? ` ${placePub}` : ''}{series}{p.pages ? `, ${p.pages}` : ''}{placePub || series || p.pages ? '.' : ''}</Fragment>)}
     {p.type === 'edited' && p.container && (<Fragment>Special issue of <i>{p.container}</i>{p.volume ? ` ${p.volume}` : ''}{p.pages ? `, ${p.pages}` : ''}.</Fragment>)}
     {(p.type === 'monograph' || (p.type === 'edited' && !p.container)) && placePub && <Fragment>{placePub}{series}.</Fragment>}
     {p.type === 'dataset' && placePub && <Fragment>{placePub}.</Fragment>}
@@ -59,7 +60,7 @@ const Tag = tag;
         <span class="m">
           <details>
             <summary>BibTeX</summary>
-            <pre class="bibtex">{p.bibtex.replace(/,(\w+=)/g, ',\n  $1').replace(/\}\s*$/, '\n}')}</pre>
+            <pre class="bibtex">{publicBibtex(p.bibtex).replace(/,(\w+=)/g, ',\n  $1').replace(/\}\s*$/, '\n}')}</pre>
           </details>
         </span>
       )}

@@ -5,9 +5,11 @@ import { getNotes, kindLabel, fmtDate, isDemo, noteWindow } from '../../lib/note
 import { berlinDay } from '../../lib/recency';
 import { projectName, projectHref as href } from '../../data/site';
 const notes = await getNotes();
+// while nothing is published the page is not offered to search engines
+const empty = (await getNotes({ publishedOnly: true })).length === 0;
 const today = berlinDay(new Date());
 ---
-<SiteLayout title="Research Notes – Hispanistica" description="Research notes and project updates by Felix Tacke." current="notes">
+<SiteLayout title="Research Notes" noindex={empty} description="Research notes and project updates by Felix Tacke." current="notes">
   <div class="wrap">
     <div class="page-head" style="padding-bottom:1.5rem">
       <h1>Research Notes</h1>

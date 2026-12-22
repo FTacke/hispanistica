@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { normalizeWork, pickPreferred, publicationDate, finalize } from '../scripts/orcid/model.mjs';
 import { carryOverIds } from '../scripts/orcid/identity.mjs';
 import { cleanText, cleanBibtex } from '../scripts/orcid/text.mjs';
-import { parseNote } from '../src/lib/bibnote.ts';
+import { parseNote, publicBibtex } from '../src/lib/bibnote.ts';
 import { resolveOa } from '../src/lib/oa-rules.ts';
 import { recencyWindow, isCurrent } from '../src/lib/recency.ts';
 
@@ -96,4 +96,13 @@ test('"New" follows the best attested date', () => {
   assert.equal(isCurrent(w, '2026-12-22'), true);
   assert.equal(isCurrent(w, '2026-11-14'), false);
   assert.equal(isCurrent(w, '2027-09-15'), false);
+});
+
+test('BibTeX on the site carries no working remarks, but keeps statements about other publications', () => {
+  const plain = publicBibtex('@misc{k, title={{T}}, note={Laufender {interner} Vermerk; DOI: Forschungsdaten}, year={2024}}');
+  assert.equal(plain, '@misc{k, title={{T}}, year={2024}}');
+  const kept = publicBibtex('@article{k, title={T}, note = {Rezension; Also published in Infoling 11.37 (2026): https://x.org/a}}');
+  assert.match(kept, /note=\{Also published in Infoling 11\.37 \(2026\): https:\/\/x\.org\/a\}\n\}$/);
+  assert.doesNotMatch(kept, /Rezension/);
+  assert.equal(publicBibtex('@book{k, title={A note on notes}}'), '@book{k, title={A note on notes}}');
 });

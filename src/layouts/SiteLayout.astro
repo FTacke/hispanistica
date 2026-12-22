@@ -1,23 +1,44 @@
 ---
 /**
- * Layout of the Hispanistica site (Editorial Academic design): five-item main navigation, wordmark to the home
+ * Layout of the Hispanistica site (Editorial Academic design): main navigation, wordmark to the home
  * page, light/dark mode, minimal footer. Replaces the former Base layout; keeps its theme storage key.
  */
 import '../styles/academic.css';
 import RecencyScript from '../components/RecencyScript.astro';
 import Statistics from '../components/Statistics.astro';
 import { getNotes } from '../lib/notes';
-import { nav, profile, profileUrls, type NavId } from '../data/site';
+import { nav, profile, profileUrls, siteName, siteTitle, type NavId } from '../data/site';
 
 interface Props {
-  title: string;
+  /** name of the page only; omitted on the home page. The full title comes from siteTitle(). */
+  title?: string;
   description?: string;
   current?: NavId;
   /** keep a page out of search indexes (drafts, review pages) */
   noindex?: boolean;
+  /** language of the page's own text (the frame is English) */
+  lang?: 'en' | 'de';
 }
-const { title, description = 'Hispanistica – research platform of Felix Tacke, Professor of Hispanic Linguistics at Marburg University.', current = '', noindex = false } = Astro.props;
+const { title: page, description = `${siteName} – research website of ${profile.name}, ${profile.title} at ${profile.university}.`, current = '', noindex = false, lang = 'en' } = Astro.props;
+const title = siteTitle(page);
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// structured data: the same person on every page
+const home = new URL('/', Astro.site).href;
+const person = `${home}#person`;
+const structured = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person', '@id': person, name: profile.name, jobTitle: profile.title, url: home,
+      image: new URL(profile.photo, Astro.site).href,
+      affiliation: { '@type': 'CollegeOrUniversity', name: profile.university, url: 'https://www.uni-marburg.de/' },
+      identifier: profileUrls.orcid,
+      sameAs: Object.values(profileUrls)
+    },
+    { '@type': 'WebSite', '@id': `${home}#website`, url: home, name: siteName, publisher: { '@id': person } },
+    { '@type': page ? 'WebPage' : 'ProfilePage', url: canonical.href, name: title, inLanguage: lang, isPartOf: { '@id': `${home}#website` }, author: { '@id': person }, ...(page ? {} : { mainEntity: { '@id': person } }) }
+  ]
+};
 // drafts and demonstrations do not count, in the preview as little as in the release
 const hasNotes = (await getNotes({ publishedOnly: true })).length > 0;
 const menu = nav.filter((n) => n.id !== 'notes' || hasNotes);
@@ -29,16 +50,21 @@ const menu = nav.filter((n) => n.id !== 'notes' || hasNotes);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={profile.name} />
     {noindex ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={canonical} />}
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     {!noindex && <meta property="og:url" content={canonical} />}
-    <meta property="og:site_name" content="Hispanistica" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content={lang === 'de' ? 'de_DE' : 'en_US'} />
     <meta property="og:image" content={new URL('/img/felix-tacke-round.jpg', Astro.site)} />
     <meta property="og:image:alt" content="Portrait of Felix Tacke" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta name="twitter:card" content="summary" />
+    {!noindex && <script is:inline type="application/ld+json" set:html={JSON.stringify(structured).replace(/</g, '\\u003c')} />}
     <link rel="stylesheet" href="/fonts/fonts.css" />
     <link rel="preload" href="/fonts/SourceSerif4-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
     <script is:inline>

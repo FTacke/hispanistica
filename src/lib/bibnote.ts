@@ -31,3 +31,36 @@ export function parseNote(note: string | null | undefined): { openAccess: boolea
   });
   return { openAccess: parts.some((p) => /^open access\.?$/i.test(p)), hints };
 }
+
+/**
+ * The BibTeX record as offered on the site. The free-text `note` of the ORCID entry holds working remarks; of it only
+ * the statements about another publication are kept, the same ones the page shows.
+ */
+export function publicBibtex(citation: string): string {
+  let out = citation;
+  const kept: string[] = [];
+  const field = /,\s*note\s*=\s*/i;
+  for (let m = field.exec(out); m; m = field.exec(out)) {
+    let i = m.index + m[0].length;
+    const open = out[i];
+    let value = '';
+    if (open === '{' || open === '"') {
+      let depth = 0, k = i;
+      for (; k < out.length; k++) {
+        const c = out[k];
+        if (c === '\\') { k++; continue; }
+        if (open === '{') { if (c === '{') depth++; else if (c === '}' && --depth === 0) break; }
+        else if (k > i && c === '"') break;
+      }
+      value = out.slice(i + 1, k);
+      i = k + 1;
+    } else {
+      const end = out.slice(i).search(/[,}]/);
+      value = out.slice(i, end < 0 ? out.length : i + end);
+      i += value.length;
+    }
+    kept.push(...value.replace(/\s+/g, ' ').split(';').map((p) => p.trim()).filter((p) => RELATION.test(p)));
+    out = out.slice(0, m.index) + out.slice(i);
+  }
+  return kept.length ? out.replace(/\s*\}\s*$/, `,\n  note={${kept.join('; ')}}\n}`) : out;
+}

@@ -28,6 +28,8 @@ Environment variables are optional and listed in `.env.example`; the site builds
 | [docs/architecture.md](docs/architecture.md) | how the site is put together, addresses, checks |
 | [docs/content-guide.md](docs/content-guide.md) | routine tasks: publications, projects, notes, figures |
 | [docs/release.md](docs/release.md) | testing, publishing, workflows, rollback |
+| [docs/privacy.md](docs/privacy.md) | visit statistics, privacy statement, open legal points |
+| [docs/publication-classification.md](docs/publication-classification.md) | generated review table of topics |
 | [docs/orcid-sync.md](docs/orcid-sync.md) | publication data pipeline |
 
 ## License

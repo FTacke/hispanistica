@@ -38,7 +38,7 @@ const talkList = shows.talks === false ? [] : talksByProject(slug);
 const both = pubs.length > 0 && talkList.length > 0;
 const talkHeading = pubHeading.startsWith('Related') ? 'Related talks' : 'Talks';
 ---
-<SiteLayout title={`${title} – Projects – Hispanistica`} description={description} current="projects">
+<SiteLayout title={title} description={description} current="projects">
   <div class="wrap">
     <div class="detail">
       <p class="crumbs"><a href="/projects/">← Projects</a></p>

@@ -15,7 +15,7 @@ node scripts/check-links.mjs --external    # optional: request all external link
 2. `git fetch`; the data sync may have committed to `main` in the meantime.
 3. Merge into `main` through a pull request, with a **merge commit** (keeps a rollback to one command).
 4. `deploy.yml` checks and builds `main` and pushes `dist/` to the branch `gh-pages`, which GitHub Pages serves.
-5. Verify: home page, one project page, publication filter, `/games`, both themes, a phone.
+5. Verify: home page, one project page, publication and talk filters, `/games` and `/approach`, both themes, a phone.
 
 **Approval gate.** `deploy.yml` additionally runs `node scripts/check-release-approval.mjs` and publishes nothing while
 the privacy statement is not released (`privacyReviewed` in `src/data/privacy.ts`, see [privacy.md](privacy.md)). This
@@ -51,7 +51,10 @@ git revert -m 1 <merge commit of the release>
 git push
 ```
 
-If data-sync commits followed the merge, they stay and do not disturb the old build.
+If data-sync commits followed the merge, the revert stops with a modify/delete conflict on files in `data/` (the old
+site has no such folder). Resolve it with `git rm -r -q -f data` and `git revert --continue`; the result is the previous
+site. To publish the relaunch again later, revert the revert commit (`git revert <that commit>`): merging the branch a
+second time would not bring the changes back.
 
 **Immediate, if the build itself is the problem:** put the old files back on `gh-pages`.
 

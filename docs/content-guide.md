@@ -91,7 +91,7 @@ All talks live in `data/editorial/talks.json`; the Talks page and "Updates" read
 *Add:*
 
 1. Entry in `projects` (`slug`, `name`, `card`, `group`, `href`, optional `links`, and `img` or `tile`).
-2. Page `src/pages/projects/<slug>.astro` using `<ProjectLayout slug="…">` and, for external links, `<ProjectLinks slug="…" />`.
+2. Page `src/pages/projects/<slug>.astro` using `<ProjectLayout slug="…" title="…" description="…">` and, for external links, `<ProjectLinks slug="…" />`.
    Videos go into `media` and are placed with `<ProjectLinks slug="…" media />`. `ProjectLayout` takes `subtitle` (small
    heading under the logo). What a project page leaves out under "Related work" is set in the registry
    (`related: { talks: false, data: false }`); the assignments in the data stay as they are.

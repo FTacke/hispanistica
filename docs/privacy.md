@@ -64,6 +64,7 @@ No cookies alone does not settle § 25 TDDDG.
 * Whether a data processing agreement with GoatCounter is needed and can be concluded; no public one was found.
 * Whether counting without consent is defensible (then `mode: 'direct'`).
 * Retention periods for GitHub's logs (not stated by GitHub) and for the statistics (account setting).
-* Impressum (§ 5 DDG): the legal form of the university is not stated; name of the supervisory ministry and postal
-  details differ from other university pages; whether a statement under § 18 (2) MStV is needed for research notes.
+* Impressum (§ 5 DDG): legal form and supervisory ministry follow the university's own imprint
+  (uni-marburg.de/de/impressum, read 2026-12-22). Whether a statement under § 18 (2) MStV is needed for research notes is
+  open.
 * An English summary of the privacy statement, if wanted.

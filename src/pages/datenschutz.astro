@@ -9,7 +9,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import { statistics, privacyReviewed } from '../data/privacy';
 import { profile } from '../data/site';
 ---
-<SiteLayout title="Datenschutz – Hispanistica" description="Datenschutzerklärung zu hispanistica.com" noindex>
+<SiteLayout title="Datenschutz" lang="de" description="Datenschutzerklärung zu hispanistica.com" noindex={!privacyReviewed}>
   <div class="wrap" lang="de">
     <div class="page-head" style="padding-bottom:1.25rem">
       <h1>Datenschutz</h1>
@@ -105,7 +105,10 @@ import { profile } from '../data/site';
         Datenübertragbarkeit. Sie können einer Verarbeitung auf Grundlage berechtigter Interessen widersprechen und erteilte
         Einwilligungen jederzeit widerrufen.
       </p>
-      <p>Zudem haben Sie das Recht, sich bei einer Datenschutzaufsichtsbehörde zu beschweren.</p>
+      <p>
+        Zudem haben Sie das Recht, sich bei einer Datenschutzaufsichtsbehörde zu beschweren. Zuständig ist in Hessen der
+        <a href="https://datenschutz.hessen.de/">Hessische Beauftragte für Datenschutz und Informationsfreiheit</a>.
+      </p>
     </div>
   </div>
 </SiteLayout>

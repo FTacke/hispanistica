@@ -1,5 +1,5 @@
 /**
- * One rule for the "New" mark of the publication list and the "Recent" block of the home page: ten calendar months
+ * One rule for the "New" mark of the publication list and the "Updates" block of the home page: ten calendar months
  * from publication. A window runs from `from` (inclusive) to `until` (exclusive), both ISO days (YYYY-MM-DD).
  *
  * The build computes the windows; the browser only compares them with today's date (components/RecencyScript.astro),
@@ -43,7 +43,7 @@ export function recencyWindow({ year, month, day }: DateParts): Window | null {
 /** Current on `today`: published (not in the future) and not yet expired. */
 export const isCurrent = (w: Window | null, today: string) => w !== null && w.from <= today && today < w.until;
 
-/** Reviews, research data and introductions do not enter "Recent" by themselves. */
+/** Reviews, research data and introductions do not enter "Updates" by themselves. */
 export const isSecondary = (type: string, title: string) =>
   type === 'review' || type === 'dataset' || /^(einleitung|introducción|introduction|presentación|vorwort|preface)\b/i.test(title);
 
@@ -58,7 +58,7 @@ export interface Candidate {
 }
 
 /**
- * Candidates for "Recent" in display order: the priority list first (in its order), then featured entries, then the
+ * Candidates for "Updates" in display order: the priority list first (in its order), then featured entries, then the
  * newest. Entries that are excluded, undated or already expired on `today` are dropped. Future ones stay: the browser
  * shows them once their date has come, and applies the limit of entries at that moment.
  */

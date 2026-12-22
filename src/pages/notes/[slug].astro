@@ -18,7 +18,7 @@ const { Content, headings } = await render(entry);
 const toc = headings.filter((h) => h.depth === 2 && h.slug !== 'footnote-label');
 const d = entry.data;
 ---
-<SiteLayout title={`${d.title} – Research Notes – Hispanistica`} description={d.summary} current="notes" noindex={isDemo(entry)}>
+<SiteLayout title={d.title} description={d.summary} current="notes" noindex={isDemo(entry)}>
   <article class="note-d">
     <div class="note-grid">
       <div class="note-col">
