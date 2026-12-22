@@ -105,6 +105,7 @@ function build(list, bulkDoc) {
     return normalizeWork({ full: rec, summary: preferred, others, groupIds });
   });
   const warnings = itemErrors.map((m) => `ORCID returned an error for a non-preferred version: ${m}`);
+  for (const r of records) for (const i of r.issues) if (i.startsWith('date-conflict:')) warnings.push(`contradicting publication dates for ${r.id} (${i.slice(14)}); the ORCID date is used`);
   return { records, warnings, lastModified: list['last-modified-date']?.value ?? null };
 }
 

@@ -9,6 +9,7 @@
  */
 import { createHash } from 'node:crypto';
 import { parseBibtex, clean, splitNames, hasLatexResidue } from './bibtex.mjs';
+import { cleanText, cleanBibtex } from './text.mjs';
 
 /** ORCID work type -> site type. `null` means "decide by contributor roles" (see siteType). */
 export const TYPE_MAP = {
@@ -95,6 +96,39 @@ export function stableId({ doi, title, year, type, container, pages }) {
 
 const extId = (w, type) => (w?.['external-ids']?.['external-id'] || []).filter((e) => e['external-id-type'] === type);
 
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+const realDay = (y, mo, d) => mo >= 1 && mo <= 12 && d >= 1 && d <= new Date(Date.UTC(y, mo, 0)).getUTCDate();
+
+/** Date of a BibTeX record: `date = {YYYY-MM[-DD]}`, else `year` and `month`. Anything else gives no month. */
+function bibtexDate(f) {
+  const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(String(f.date ?? '').trim());
+  if (m && Number(m[2]) >= 1 && Number(m[2]) <= 12) {
+    const [year, month] = [Number(m[1]), Number(m[2])];
+    return { year, month, day: m[3] && realDay(year, month, Number(m[3])) ? Number(m[3]) : null };
+  }
+  const raw = String(f.month ?? '').trim().toLowerCase();
+  const month = /^\d{1,2}$/.test(raw) ? Number(raw) : MONTHS.indexOf(raw.slice(0, 3)) + 1;
+  return { year: Number(f.year) || null, month: month >= 1 && month <= 12 ? month : null, day: null };
+}
+
+/**
+ * Publication date, in this order: the structured ORCID date; where it is incomplete, the BibTeX date if it agrees with
+ * what ORCID states; otherwise what is there. Nothing is filled in. Contradictions are reported, ORCID wins.
+ */
+export function publicationDate(structured, f = {}) {
+  const num = (k) => Number(structured?.[k]?.value) || null;
+  const s = { year: num('year'), month: num('month'), day: null };
+  s.day = s.month ? num('day') : null;
+  const b = bibtexDate(f);
+  const agrees = ['year', 'month', 'day'].every((k) => !s[k] || !b[k] || s[k] === b[k]);
+  const year = s.year || b.year;
+  const shown = (d) => [d.year, d.month, d.day].filter(Boolean).map((x) => String(x).padStart(2, '0')).join('-');
+  if (!agrees) return { year, month: s.month, day: s.day, fromBibtex: false, conflict: `orcid=${shown(s)};bibtex=${shown(b)}` };
+  const month = s.month || b.month;
+  const day = s.day || (month && b.month === month ? b.day : null);
+  return { year, month, day, fromBibtex: month !== s.month || day !== s.day, conflict: null };
+}
+
 /** Normalise one preferred work (full record) plus its group metadata. */
 export function normalizeWork({ full, summary, others = [], groupIds = [] }) {
   const issues = [];
@@ -119,12 +153,13 @@ export function normalizeWork({ full, summary, others = [], groupIds = [] }) {
   if (!doi && bibDoi) { doi = bibDoi; doiSource = 'bibtex'; issues.push('doi-only-in-bibtex'); }
   if (doi && bibDoi && doi !== bibDoi) issues.push(`doi-conflict:orcid=${doi};bibtex=${bibDoi}`);
 
-  const title = clean(f.title) || full?.title?.title?.value || summary.title?.title?.value || '';
-  const subtitle = full?.title?.subtitle?.value ?? null;
+  const name = cleanText(clean(f.title) || full?.title?.title?.value || summary.title?.title?.value || '');
+  const title = name.plain;
+  const subtitle = cleanText(full?.title?.subtitle?.value ?? null).plain;
   const pubDate = full?.['publication-date'] ?? summary['publication-date'] ?? {};
-  const year = Number(pubDate?.year?.value) || Number(f.year) || null;
-  const month = Number(pubDate?.month?.value) || null;
-  const day = month ? Number(pubDate?.day?.value) || null : null;
+  const date = publicationDate(pubDate, f);
+  const { year, month, day } = date;
+  if (date.conflict) issues.push(`date-conflict:${date.conflict}`);
   if (f.year && year && Number(f.year) !== year) issues.push(`year-mismatch:orcid=${year};bibtex=${f.year}`);
 
   const names = (role) => contributors.filter((c) => roleOf(c) === role).map((c) => clean(c['credit-name']?.value)).filter(Boolean);
@@ -132,7 +167,7 @@ export function normalizeWork({ full, summary, others = [], groupIds = [] }) {
   const editors = f.editor ? splitNames(f.editor) : names('editor');
   if (hasLatexResidue(citation)) issues.push('latex-residue-in-bibtex');
 
-  const container = clean(f.journal || f.booktitle || full?.['journal-title']?.value || '') || null;
+  const container = cleanText(clean(f.journal || f.booktitle || full?.['journal-title']?.value || '')).plain || null;
   const urlOrcid = full?.url?.value ?? null;
   const rec = {
     id: stableId({ doi, title, year, type, container, pages: clean(f.pages) }),
@@ -143,12 +178,14 @@ export function normalizeWork({ full, summary, others = [], groupIds = [] }) {
     typeSource,
     orcidType,
     title,
+    ...(name.markup ? { titleMarkup: name.markup } : {}),
     ...(subtitle ? { subtitle } : {}),
     authors,
     editors,
     year,
     ...(month ? { month } : {}),
     ...(day ? { day } : {}),
+    ...(date.fromBibtex ? { dateSource: 'bibtex' } : {}),
     container,
     volume: clean(f.volume) || null,
     number: clean(f.number) || null,
@@ -162,8 +199,8 @@ export function normalizeWork({ full, summary, others = [], groupIds = [] }) {
     url: urlOrcid || clean(f.url) || null,
     language: full?.['language-code'] ?? null,
     /** free text of the ORCID/BibTeX record; kept for editorial review, never rendered as is */
-    note: clean(f.note) || null,
-    bibtex: citation ? citation.trim() : null,
+    note: cleanText(clean(f.note)).plain || null,
+    bibtex: citation ? cleanBibtex(citation.trim()) : null,
     bibtexKey: bib?.key ?? null,
     bibtexType: bib?.type ?? null,
     orcid: {

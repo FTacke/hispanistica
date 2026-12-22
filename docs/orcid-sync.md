@@ -49,8 +49,25 @@ npm run orcid:sync -- --force           # accept a result in which works have di
 * **The BibTeX record is published** (disclosure on the publications page), including its `note` field, i.e. the free
   text of the ORCID entry. Do not keep anything there that must not be public on the website.
 
-* **Publication date:** year, month and day are taken over as far as the record gives them (`year`, `month`, `day`).
-  The site cites the year; month and day date the "New" mark and "Updates" (see [content-guide.md](content-guide.md)).
+* **Publication date** of the preferred version, in this binding order:
+  1. the complete structured `publication-date` of ORCID;
+  2. where it is incomplete, the BibTeX `date` (e.g. `date = {2026-11-15}`), if it agrees with the parts ORCID states;
+     the record then carries `dateSource: "bibtex"`;
+  3. otherwise year and, where available, month (structured, else BibTeX `month`).
+
+  Contradictions: ORCID wins and the summary reports them. No day or month is invented; dates of import, creation or
+  change of an entry are never publication dates. The year of ORCID groups the list; month and day date the "New" mark
+  and "Updates". An editorial `published` in `curation.json` (see [content-guide.md](content-guide.md)) outranks all.
+* **Note** (BibTeX `note`, parts separated by ";"): the marker `Open Access` counts as author information (below). Parts
+  beginning with a relation to another publication (`Also published in …`, `Reprinted in …`, `Translated into …`, also in
+  German, Spanish or French) are shown under the entry, linked to the address or DOI given in the part, e.g.
+  `Also published in Infoling 11.37 (2026): https://…`. Nothing else of the note is shown there (the BibTeX record still
+  contains the whole note).
+* **Markup in titles** (Crossref sends HTML): paired known tags only. Italics are kept as `titleMarkup` with `*…*`, the
+  plain title is used for keys and metadata, BibTeX gets `\textit{…}`. Angle brackets that are notation stay text;
+  nothing from ORCID is rendered as HTML.
+* Other versions of a work group are recorded (`orcid.otherVersions`) but supply no data, so that two bibliographic
+  versions are never mixed. What is missing in the preferred version is added there, in ORCID.
 
 ### Work ids
 
@@ -108,6 +125,9 @@ npm run oa:sync -- --refresh                          # re-query everything
   none) and `unknown` (no DOI, DOI not covered, e.g. DataCite/Zenodo, or not yet checked). Only `open` is marked (a
   small "Open access" pill); there is no access filter and no mark for unknown or closed. PDF / full-text links are
   shown only where Unpaywall reports an address or a manual entry has a `verified` date.
+* **Marker in the ORCID note:** `Open Access` marks a work as open where there is no manual entry and Unpaywall reports
+  no open copy (mark only, no full-text link; the tooltip says it is unverified). Order: manual `override`, Unpaywall,
+  manual entry, marker.
 * **Manual layer** (`oa-manual.json`): for works without DOI, repository versions, DataCite DOIs. Used where Unpaywall
   has no open location; `"override": true` replaces the Unpaywall result. Entries without `verified` date are shown
   as open (pill only, no link) and flagged as author information in the tooltip; the 12 initial entries come from the

@@ -2,9 +2,9 @@
  "meta": {
   "orcid": "0000-0002-6716-7839",
   "api": "ORCID Public API v3.0 (anonymous)",
-  "source": "live",
-  "fetchedAt": "2026-12-22T09:06:47.989Z",
-  "orcidLastModified": 1797928821699,
+  "source": "stored raw responses",
+  "fetchedAt": "2026-12-22T12:25:04.669Z",
+  "orcidLastModified": 1797942186972,
   "groups": 66,
   "works": 66,
   "counts": {
@@ -17,6 +17,114 @@
   }
  },
  "works": [
+  {
+   "id": "nd-2026-rezension-zu-sinner-carsten-pla-112967",
+   "doi": "10.36950/elies.2026.51.2.11",
+   "doiSource": "orcid",
+   "type": "review",
+   "typeSource": "orcid-native",
+   "orcidType": "book-review",
+   "title": "Reseña de Sinner, Carsten; Pla Colomer, Francisco Pedro y Valman, Giselle (eds.). 2026. Contradicciones, incoherencias y paradojas en la fonética y fonología del español. Madrid: Iberoamericana Vervuert.",
+   "authors": [
+    "Tacke, Felix"
+   ],
+   "editors": [],
+   "year": 2026,
+   "month": 12,
+   "day": 22,
+   "container": "Estudios de Lingüística del Español",
+   "volume": "51",
+   "number": "2",
+   "pages": null,
+   "series": null,
+   "publisher": null,
+   "place": null,
+   "edition": null,
+   "isbn": [],
+   "issn": [],
+   "url": "https://infoling.org/informacion/Review582.html",
+   "language": null,
+   "note": "Also published in Infoling 11.37 (2026): https://infoling.org/informacion/Review582.html",
+   "bibtex": "@article{tacke2026-rez-sinner,\n  author  = {Tacke, Felix},\n  title   = {{Reseña de Sinner, Carsten; Pla Colomer,\n              Francisco Pedro y Valman, Giselle (eds.).\n              2026. Contradicciones, incoherencias y paradojas\n              en la fonética y fonología del español.\n              Madrid: Iberoamericana Vervuert.}},\n  year    = {2026},\n  journal = {Estudios de Lingüística del Español},\n  volume  = {51},\n  number  = {2},\n  doi     = {10.36950/elies.2026.51.2.11},\n  note    = {Also published in Infoling 11.37 (2026):\n             https://infoling.org/informacion/Review582.html}\n}",
+   "bibtexKey": "tacke2026-rez-sinner",
+   "bibtexType": "article",
+   "orcid": {
+    "putCode": 237449761,
+    "source": "Felix Tacke",
+    "displayIndex": 10,
+    "lastModified": 1797942016455,
+    "externalIds": [
+     "doi:10.36950/elies.2026.51.2.11",
+     "uri:https://infoling.org/informacion/Review582.html"
+    ],
+    "otherVersions": [
+     {
+      "putCode": 237590021,
+      "source": "Crossref",
+      "orcidType": "journal-article",
+      "title": "Reseña de Sinner, Carsten; Pla Colomer, Francisco Pedro y Valman, Giselle (eds.). 2026. <i>Contradicciones, incoherencias y paradojas en</i> <i>la fonética y fonología del español</i>. Madrid: Iberoamericana Vervuert.",
+      "displayIndex": 9
+     }
+    ]
+   },
+   "issues": [
+    "other-version-differs-in-type"
+   ]
+  },
+  {
+   "id": "10.17118/11143/25719",
+   "doi": "10.17118/11143/25719",
+   "doiSource": "orcid",
+   "type": "review",
+   "typeSource": "orcid-native",
+   "orcidType": "book-review",
+   "title": "Rezension zu Große, Sybille (2026): Sprachnorm und Sprachnormierung im Französischen. Berlin/Boston: De Gruyter (Romanistische Arbeitshefte 69).",
+   "authors": [
+    "Tacke, Felix"
+   ],
+   "editors": [],
+   "year": 2026,
+   "month": 11,
+   "day": 15,
+   "dateSource": "bibtex",
+   "container": "Circula. Revue d’idéologies linguistiques",
+   "volume": null,
+   "number": "24",
+   "pages": "148–155",
+   "series": null,
+   "publisher": null,
+   "place": null,
+   "edition": null,
+   "isbn": [],
+   "issn": [],
+   "url": "https://doi.org/10.17118/11143/25719",
+   "language": null,
+   "note": "Rezension; Open Access",
+   "bibtex": "@article{tacke2026-rez-grosse,\n  author  = {Tacke, Felix},\n  title   = {{Rezension zu Große, Sybille (2026):\n              Sprachnorm und Sprachnormierung im Französischen.\n              Berlin/Boston: De Gruyter\n              (Romanistische Arbeitshefte 69).}},\n  year    = {2026},\n  month   = nov,\n  date    = {2026-11-15},\n  journal = {{Circula. Revue d’idéologies linguistiques}},\n  number  = {24},\n  pages   = {148--155},\n  doi     = {10.17118/11143/25719},\n  url     = {https://doi.org/10.17118/11143/25719},\n  note    = {Rezension; Open Access}\n}",
+   "bibtexKey": "tacke2026-rez-grosse",
+   "bibtexType": "article",
+   "orcid": {
+    "putCode": 237450006,
+    "source": "Felix Tacke",
+    "displayIndex": 2,
+    "lastModified": 1797942186972,
+    "externalIds": [
+     "doi:10.17118/11143/25719"
+    ],
+    "otherVersions": [
+     {
+      "putCode": 237260458,
+      "source": "Crossref",
+      "orcidType": "journal-article",
+      "title": "Große, Sybille (2026), Sprachnorm und Sprachnormierung im Französischen, Berlin/Boston, De Gruyter, coll. « Romanistische Arbeitshefte », vol. 69, X + 285 p. [ISBN : 978-3-11-059512-3]",
+      "displayIndex": 1
+     }
+    ]
+   },
+   "issues": [
+    "other-version-differs-in-type"
+   ]
+  },
   {
    "id": "nd-2026-einleitung-6ffb3d",
    "doi": null,
@@ -196,98 +304,6 @@
       "displayIndex": 1
      }
     ]
-   },
-   "issues": []
-  },
-  {
-   "id": "10.17118/11143/25719",
-   "doi": "10.17118/11143/25719",
-   "doiSource": "orcid",
-   "type": "review",
-   "typeSource": "orcid-native",
-   "orcidType": "book-review",
-   "title": "Rezension zu Große, Sybille (2026): Sprachnorm und Sprachnormierung im Französischen. Berlin/Boston: De Gruyter (Romanistische Arbeitshefte 69).",
-   "authors": [
-    "Tacke, Felix"
-   ],
-   "editors": [],
-   "year": 2026,
-   "container": "Circula. Revue d’idéologies linguistiques",
-   "volume": null,
-   "number": "24",
-   "pages": "148–155",
-   "series": null,
-   "publisher": null,
-   "place": null,
-   "edition": null,
-   "isbn": [],
-   "issn": [],
-   "url": "https://doi.org/10.17118/11143/25719",
-   "language": null,
-   "note": "Rezension; Open Access",
-   "bibtex": "@article{tacke2026-rez-grosse,title={{Rezension zu Große, Sybille (2026): Sprachnorm und Sprachnormierung im Französischen. Berlin/Boston: De Gruyter (Romanistische Arbeitshefte 69).}},author={Tacke, Felix},year={2026},journal={{Circula. Revue d’idéologies linguistiques}},number={24},pages={148--155},doi={10.17118/11143/25719},url={https://doi.org/10.17118/11143/25719},note={Rezension; Open Access}}",
-   "bibtexKey": "tacke2026-rez-grosse",
-   "bibtexType": "article",
-   "orcid": {
-    "putCode": 237450006,
-    "source": "Felix Tacke",
-    "displayIndex": 2,
-    "lastModified": 1797849669685,
-    "externalIds": [
-     "doi:10.17118/11143/25719"
-    ],
-    "otherVersions": [
-     {
-      "putCode": 237260458,
-      "source": "Crossref",
-      "orcidType": "journal-article",
-      "title": "Große, Sybille (2026), Sprachnorm und Sprachnormierung im Französischen, Berlin/Boston, De Gruyter, coll. « Romanistische Arbeitshefte », vol. 69, X + 285 p. [ISBN : 978-3-11-059512-3]",
-      "displayIndex": 1
-     }
-    ]
-   },
-   "issues": [
-    "other-version-differs-in-type"
-   ]
-  },
-  {
-   "id": "nd-2026-rezension-zu-sinner-carsten-pla-112967",
-   "doi": null,
-   "doiSource": null,
-   "type": "review",
-   "typeSource": "orcid-native",
-   "orcidType": "book-review",
-   "title": "Rezension zu Sinner, Carsten/Pla Colomer, Francisco Pedro/Valman, Giselle (eds.): Contradicciones, incoherencias y paradojas en la fonética y fonología del español. Madrid/Frankfurt am Main: Iberoamericana/Vervuert, 2026.",
-   "authors": [
-    "Tacke, Felix"
-   ],
-   "editors": [],
-   "year": 2026,
-   "container": "Infoling",
-   "volume": "11",
-   "number": "37",
-   "pages": null,
-   "series": null,
-   "publisher": null,
-   "place": null,
-   "edition": null,
-   "isbn": [],
-   "issn": [],
-   "url": "https://infoling.org/informacion/Review582.html",
-   "language": null,
-   "note": "Rezension",
-   "bibtex": "@article{tacke2026-rez-sinner,title={{Rezension zu Sinner, Carsten/Pla Colomer, Francisco Pedro/Valman, Giselle (eds.): Contradicciones, incoherencias y paradojas en la fonética y fonología del español. Madrid/Frankfurt am Main: Iberoamericana/Vervuert, 2026.}},author={Tacke, Felix},year={2026},journal={{Infoling}},volume={11},number={37},url={https://infoling.org/informacion/Review582.html},note={Rezension}}",
-   "bibtexKey": "tacke2026-rez-sinner",
-   "bibtexType": "article",
-   "orcid": {
-    "putCode": 237449761,
-    "source": "Felix Tacke",
-    "displayIndex": 0,
-    "lastModified": 1797849807275,
-    "externalIds": [
-     "uri:https://infoling.org/informacion/Review582.html"
-    ],
-    "otherVersions": []
    },
    "issues": []
   },

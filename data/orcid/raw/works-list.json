@@ -1,8 +1,190 @@
 {
  "last-modified-date": {
-  "value": 1797928821699
+  "value": 1797942186972
  },
  "group": [
+  {
+   "last-modified-date": {
+    "value": 1797942016455
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.36950/elies.2026.51.2.11",
+      "external-id-normalized": {
+       "value": "10.36950/elies.2026.51.2.11",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": {
+       "value": "https://doi.org/10.36950/elies.2026.51.2.11"
+      },
+      "external-id-relationship": "self"
+     },
+     {
+      "external-id-type": "uri",
+      "external-id-value": "https://infoling.org/informacion/Review582.html",
+      "external-id-normalized": {
+       "value": "https://infoling.org/informacion/Review582.html",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449761,
+     "created-date": {
+      "value": 1797848377453
+     },
+     "last-modified-date": {
+      "value": 1797942016455
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Rezension zu Sinner, Carsten/Pla Colomer, Francisco Pedro/Valman, Giselle (eds.): Contradicciones, incoherencias y paradojas en la fonética y fonología del español. Madrid/Frankfurt am Main: Iberoamericana/Vervuert, 2026."
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.36950/elies.2026.51.2.11",
+        "external-id-normalized": {
+         "value": "10.36950/elies.2026.51.2.11",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.36950/elies.2026.51.2.11"
+        },
+        "external-id-relationship": "self"
+       },
+       {
+        "external-id-type": "uri",
+        "external-id-value": "https://infoling.org/informacion/Review582.html",
+        "external-id-normalized": {
+         "value": "https://infoling.org/informacion/Review582.html",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://infoling.org/informacion/Review582.html"
+     },
+     "type": "book-review",
+     "publication-date": {
+      "year": {
+       "value": "2026"
+      },
+      "month": {
+       "value": "12"
+      },
+      "day": {
+       "value": "22"
+      }
+     },
+     "journal-title": {
+      "value": "Estudios de Lingüística del Español"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449761",
+     "display-index": "10"
+    },
+    {
+     "put-code": 237590021,
+     "created-date": {
+      "value": 1797938162560
+     },
+     "last-modified-date": {
+      "value": 1797941619725
+     },
+     "source": {
+      "source-orcid": null,
+      "source-client-id": {
+       "uri": "https://orcid.org/client/0000-0001-9884-1913",
+       "path": "0000-0001-9884-1913",
+       "host": "orcid.org"
+      },
+      "source-name": {
+       "value": "Crossref"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Reseña de Sinner, Carsten; Pla Colomer, Francisco Pedro y Valman, Giselle (eds.). 2026. <i>Contradicciones, incoherencias y paradojas en</i> <i>la fonética y fonología del español</i>. Madrid: Iberoamericana Vervuert."
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.36950/elies.2026.51.2.11",
+        "external-id-normalized": {
+         "value": "10.36950/elies.2026.51.2.11",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.36950/elies.2026.51.2.11"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.36950/elies.2026.51.2.11"
+     },
+     "type": "journal-article",
+     "publication-date": {
+      "year": {
+       "value": "2026"
+      },
+      "month": {
+       "value": "12"
+      },
+      "day": {
+       "value": "22"
+      }
+     },
+     "journal-title": {
+      "value": "Estudios de Lingüística del Español"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237590021",
+     "display-index": "9"
+    }
+   ]
+  },
   {
    "last-modified-date": {
     "value": 1797925244024
@@ -395,7 +577,7 @@
   },
   {
    "last-modified-date": {
-    "value": 1797849669685
+    "value": 1797942186972
    },
    "external-ids": {
     "external-id": [
@@ -421,7 +603,7 @@
       "value": 1797848595256
      },
      "last-modified-date": {
-      "value": 1797849669685
+      "value": 1797942186972
      },
      "source": {
       "source-orcid": {
@@ -542,90 +724,6 @@
      "visibility": "public",
      "path": "/0000-0002-6716-7839/work/237260458",
      "display-index": "1"
-    }
-   ]
-  },
-  {
-   "last-modified-date": {
-    "value": 1797849807275
-   },
-   "external-ids": {
-    "external-id": [
-     {
-      "external-id-type": "uri",
-      "external-id-value": "https://infoling.org/informacion/Review582.html",
-      "external-id-normalized": {
-       "value": "https://infoling.org/informacion/Review582.html",
-       "transient": true
-      },
-      "external-id-normalized-error": null,
-      "external-id-url": null,
-      "external-id-relationship": "self"
-     }
-    ]
-   },
-   "work-summary": [
-    {
-     "put-code": 237449761,
-     "created-date": {
-      "value": 1797848377453
-     },
-     "last-modified-date": {
-      "value": 1797849807275
-     },
-     "source": {
-      "source-orcid": {
-       "uri": "https://orcid.org/0000-0002-6716-7839",
-       "path": "0000-0002-6716-7839",
-       "host": "orcid.org"
-      },
-      "source-client-id": null,
-      "source-name": {
-       "value": "Felix Tacke"
-      },
-      "assertion-origin-orcid": null,
-      "assertion-origin-client-id": null,
-      "assertion-origin-name": null
-     },
-     "title": {
-      "title": {
-       "value": "Rezension zu Sinner, Carsten/Pla Colomer, Francisco Pedro/Valman, Giselle (eds.): Contradicciones, incoherencias y paradojas en la fonética y fonología del español. Madrid/Frankfurt am Main: Iberoamericana/Vervuert, 2026."
-      },
-      "subtitle": null,
-      "translated-title": null
-     },
-     "external-ids": {
-      "external-id": [
-       {
-        "external-id-type": "uri",
-        "external-id-value": "https://infoling.org/informacion/Review582.html",
-        "external-id-normalized": {
-         "value": "https://infoling.org/informacion/Review582.html",
-         "transient": true
-        },
-        "external-id-normalized-error": null,
-        "external-id-url": null,
-        "external-id-relationship": "self"
-       }
-      ]
-     },
-     "url": {
-      "value": "https://infoling.org/informacion/Review582.html"
-     },
-     "type": "book-review",
-     "publication-date": {
-      "year": {
-       "value": "2026"
-      },
-      "month": null,
-      "day": null
-     },
-     "journal-title": {
-      "value": "Infoling"
-     },
-     "visibility": "public",
-     "path": "/0000-0002-6716-7839/work/237449761",
-     "display-index": "0"
     }
    ]
   },

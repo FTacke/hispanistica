@@ -1,38 +1,21 @@
 {
  "meta": {
   "api": "Unpaywall v2",
-  "fetchedAt": "2026-12-21T16:45:07.253Z",
+  "fetchedAt": "2026-12-22T12:26:46.753Z",
   "stats": {
    "ok_open": 8,
    "ok_no_open_copy": 42,
-   "not_found": 3,
-   "error": 0,
-   "no_doi": 13
+   "not_found": 4,
+   "unknown": 0,
+   "no_doi": 12
   }
  },
  "items": {
-  "10.5281/zenodo.15360942": {
-   "doi": "10.5281/zenodo.15360942",
-   "checkedAt": "2026-12-21T16:45:07.253Z",
+  "nd-2026-rezension-zu-sinner-carsten-pla-112967": {
+   "doi": "10.36950/elies.2026.51.2.11",
+   "checkedAt": "2026-12-22T12:26:46.753Z",
    "status": "not-found",
    "http": 404
-  },
-  "10.17192/openumr/598": {
-   "doi": "10.17192/openumr/598",
-   "checkedAt": "2026-12-21T16:45:07.253Z",
-   "status": "not-found",
-   "http": 404
-  },
-  "10.4324/9781003629078-9": {
-   "doi": "10.4324/9781003629078-9",
-   "checkedAt": "2026-12-21T16:45:07.253Z",
-   "status": "ok",
-   "http": 200,
-   "is_oa": false,
-   "oa_status": "closed",
-   "journal_is_oa": false,
-   "best": null,
-   "locations": []
   },
   "10.17118/11143/25719": {
    "doi": "10.17118/11143/25719",
@@ -66,6 +49,29 @@
      "updated": "deprecated"
     }
    ]
+  },
+  "10.17192/openumr/598": {
+   "doi": "10.17192/openumr/598",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "not-found",
+   "http": 404
+  },
+  "10.5281/zenodo.15360942": {
+   "doi": "10.5281/zenodo.15360942",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "not-found",
+   "http": 404
+  },
+  "10.4324/9781003629078-9": {
+   "doi": "10.4324/9781003629078-9",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
   },
   "10.1515/9783110686593-005": {
    "doi": "10.1515/9783110686593-005",

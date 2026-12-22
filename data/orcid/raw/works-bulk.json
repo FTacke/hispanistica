@@ -3,77 +3,6 @@
   {
    "work": {
     "created-date": {
-     "value": 1797848563995
-    },
-    "last-modified-date": {
-     "value": 1797849740986
-    },
-    "source": {
-     "source-orcid": {
-      "uri": "https://orcid.org/0000-0002-6716-7839",
-      "path": "0000-0002-6716-7839",
-      "host": "orcid.org"
-     },
-     "source-client-id": null,
-     "source-name": {
-      "value": "Felix Tacke"
-     },
-     "assertion-origin-orcid": null,
-     "assertion-origin-client-id": null,
-     "assertion-origin-name": null
-    },
-    "put-code": 237449963,
-    "path": "/0000-0002-6716-7839/work/237449963",
-    "title": {
-     "title": {
-      "value": "Rezension zu Jorge Cagiao y Conde/Juan Jiménez-Salcedo (Hg.), Políticas lingüísticas en democracias multilingües: ¿es evitable el conflicto? (Colección Investigación y Debate, 159). Madrid: Catarata 2015."
-     },
-     "subtitle": null,
-     "translated-title": null
-    },
-    "journal-title": {
-     "value": "Revista Internacional de Lingüística Iberoamericana"
-    },
-    "short-description": null,
-    "citation": {
-     "citation-type": "bibtex",
-     "citation-value": "@article{tacke2016-rez-cagiao-jimenez,title={{Rezension zu Jorge Cagiao y Conde/Juan Jiménez-Salcedo (Hg.), Políticas lingüísticas en democracias multilingües: ¿es evitable el conflicto? (Colección Investigación y Debate, 159). Madrid: Catarata 2015.}},author={Tacke, Felix},year={2016},journal={{Revista Internacional de Lingüística Iberoamericana}},volume={28},pages={217--222},note={Rezension}}\n"
-    },
-    "type": "book-review",
-    "publication-date": {
-     "year": {
-      "value": "2016"
-     },
-     "month": null,
-     "day": null
-    },
-    "external-ids": {
-     "external-id": null
-    },
-    "url": null,
-    "contributors": {
-     "contributor": [
-      {
-       "contributor-orcid": null,
-       "credit-name": {
-        "value": "Tacke, Felix"
-       },
-       "contributor-email": null,
-       "contributor-attributes": {
-        "contributor-sequence": null,
-        "contributor-role": "author"
-       }
-      }
-     ]
-    },
-    "language-code": null,
-    "country": null,
-    "visibility": "public"
-   }
-  },
-  {
-   "work": {
-    "created-date": {
      "value": 1797848547614
     },
     "last-modified-date": {
@@ -3997,93 +3926,6 @@
   {
    "work": {
     "created-date": {
-     "value": 1797848595256
-    },
-    "last-modified-date": {
-     "value": 1797849669685
-    },
-    "source": {
-     "source-orcid": {
-      "uri": "https://orcid.org/0000-0002-6716-7839",
-      "path": "0000-0002-6716-7839",
-      "host": "orcid.org"
-     },
-     "source-client-id": null,
-     "source-name": {
-      "value": "Felix Tacke"
-     },
-     "assertion-origin-orcid": null,
-     "assertion-origin-client-id": null,
-     "assertion-origin-name": null
-    },
-    "put-code": 237450006,
-    "path": "/0000-0002-6716-7839/work/237450006",
-    "title": {
-     "title": {
-      "value": "Rezension zu Große, Sybille (2026): Sprachnorm und Sprachnormierung im Französischen. Berlin/Boston: De Gruyter (Romanistische Arbeitshefte 69)."
-     },
-     "subtitle": null,
-     "translated-title": null
-    },
-    "journal-title": {
-     "value": "Circula. Revue d’idéologies linguistiques"
-    },
-    "short-description": null,
-    "citation": {
-     "citation-type": "bibtex",
-     "citation-value": "@article{tacke2026-rez-grosse,title={{Rezension zu Große, Sybille (2026): Sprachnorm und Sprachnormierung im Französischen. Berlin/Boston: De Gruyter (Romanistische Arbeitshefte 69).}},author={Tacke, Felix},year={2026},journal={{Circula. Revue d’idéologies linguistiques}},number={24},pages={148--155},doi={10.17118/11143/25719},url={https://doi.org/10.17118/11143/25719},note={Rezension; Open Access}}\n"
-    },
-    "type": "book-review",
-    "publication-date": {
-     "year": {
-      "value": "2026"
-     },
-     "month": null,
-     "day": null
-    },
-    "external-ids": {
-     "external-id": [
-      {
-       "external-id-type": "doi",
-       "external-id-value": "10.17118/11143/25719",
-       "external-id-normalized": {
-        "value": "10.17118/11143/25719",
-        "transient": true
-       },
-       "external-id-normalized-error": null,
-       "external-id-url": {
-        "value": "https://doi.org/10.17118/11143/25719"
-       },
-       "external-id-relationship": "self"
-      }
-     ]
-    },
-    "url": {
-     "value": "https://doi.org/10.17118/11143/25719"
-    },
-    "contributors": {
-     "contributor": [
-      {
-       "contributor-orcid": null,
-       "credit-name": {
-        "value": "Tacke, Felix"
-       },
-       "contributor-email": null,
-       "contributor-attributes": {
-        "contributor-sequence": null,
-        "contributor-role": "author"
-       }
-      }
-     ]
-    },
-    "language-code": null,
-    "country": null,
-    "visibility": "public"
-   }
-  },
-  {
-   "work": {
-    "created-date": {
      "value": 1797848563991
     },
     "last-modified-date": {
@@ -4234,91 +4076,6 @@
     },
     "url": {
      "value": "https://doi.org/10.3196/003581217821153779"
-    },
-    "contributors": {
-     "contributor": [
-      {
-       "contributor-orcid": null,
-       "credit-name": {
-        "value": "Tacke, Felix"
-       },
-       "contributor-email": null,
-       "contributor-attributes": {
-        "contributor-sequence": null,
-        "contributor-role": "author"
-       }
-      }
-     ]
-    },
-    "language-code": null,
-    "country": null,
-    "visibility": "public"
-   }
-  },
-  {
-   "work": {
-    "created-date": {
-     "value": 1797848377453
-    },
-    "last-modified-date": {
-     "value": 1797849807275
-    },
-    "source": {
-     "source-orcid": {
-      "uri": "https://orcid.org/0000-0002-6716-7839",
-      "path": "0000-0002-6716-7839",
-      "host": "orcid.org"
-     },
-     "source-client-id": null,
-     "source-name": {
-      "value": "Felix Tacke"
-     },
-     "assertion-origin-orcid": null,
-     "assertion-origin-client-id": null,
-     "assertion-origin-name": null
-    },
-    "put-code": 237449761,
-    "path": "/0000-0002-6716-7839/work/237449761",
-    "title": {
-     "title": {
-      "value": "Rezension zu Sinner, Carsten/Pla Colomer, Francisco Pedro/Valman, Giselle (eds.): Contradicciones, incoherencias y paradojas en la fonética y fonología del español. Madrid/Frankfurt am Main: Iberoamericana/Vervuert, 2026."
-     },
-     "subtitle": null,
-     "translated-title": null
-    },
-    "journal-title": {
-     "value": "Infoling"
-    },
-    "short-description": null,
-    "citation": {
-     "citation-type": "bibtex",
-     "citation-value": "@article{tacke2026-rez-sinner,title={{Rezension zu Sinner, Carsten/Pla Colomer, Francisco Pedro/Valman, Giselle (eds.): Contradicciones, incoherencias y paradojas en la fonética y fonología del español. Madrid/Frankfurt am Main: Iberoamericana/Vervuert, 2026.}},author={Tacke, Felix},year={2026},journal={{Infoling}},volume={11},number={37},url={https://infoling.org/informacion/Review582.html},note={Rezension}}\n"
-    },
-    "type": "book-review",
-    "publication-date": {
-     "year": {
-      "value": "2026"
-     },
-     "month": null,
-     "day": null
-    },
-    "external-ids": {
-     "external-id": [
-      {
-       "external-id-type": "uri",
-       "external-id-value": "https://infoling.org/informacion/Review582.html",
-       "external-id-normalized": {
-        "value": "https://infoling.org/informacion/Review582.html",
-        "transient": true
-       },
-       "external-id-normalized-error": null,
-       "external-id-url": null,
-       "external-id-relationship": "self"
-      }
-     ]
-    },
-    "url": {
-     "value": "https://infoling.org/informacion/Review582.html"
     },
     "contributors": {
      "contributor": [
@@ -4852,6 +4609,354 @@
        "contributor-attributes": {
         "contributor-sequence": null,
         "contributor-role": "editor"
+       }
+      }
+     ]
+    },
+    "language-code": null,
+    "country": null,
+    "visibility": "public"
+   }
+  },
+  {
+   "work": {
+    "created-date": {
+     "value": 1797938162560
+    },
+    "last-modified-date": {
+     "value": 1797941619725
+    },
+    "source": {
+     "source-orcid": null,
+     "source-client-id": {
+      "uri": "https://orcid.org/client/0000-0001-9884-1913",
+      "path": "0000-0001-9884-1913",
+      "host": "orcid.org"
+     },
+     "source-name": {
+      "value": "Crossref"
+     },
+     "assertion-origin-orcid": null,
+     "assertion-origin-client-id": null,
+     "assertion-origin-name": null
+    },
+    "put-code": 237590021,
+    "path": "/0000-0002-6716-7839/work/237590021",
+    "title": {
+     "title": {
+      "value": "Reseña de Sinner, Carsten; Pla Colomer, Francisco Pedro y Valman, Giselle (eds.). 2026. <i>Contradicciones, incoherencias y paradojas en</i> <i>la fonética y fonología del español</i>. Madrid: Iberoamericana Vervuert."
+     },
+     "subtitle": null,
+     "translated-title": null
+    },
+    "journal-title": {
+     "value": "Estudios de Lingüística del Español"
+    },
+    "short-description": null,
+    "citation": null,
+    "type": "journal-article",
+    "publication-date": {
+     "year": {
+      "value": "2026"
+     },
+     "month": {
+      "value": "12"
+     },
+     "day": {
+      "value": "22"
+     }
+    },
+    "external-ids": {
+     "external-id": [
+      {
+       "external-id-type": "doi",
+       "external-id-value": "10.36950/elies.2026.51.2.11",
+       "external-id-normalized": {
+        "value": "10.36950/elies.2026.51.2.11",
+        "transient": true
+       },
+       "external-id-normalized-error": null,
+       "external-id-url": {
+        "value": "https://doi.org/10.36950/elies.2026.51.2.11"
+       },
+       "external-id-relationship": "self"
+      }
+     ]
+    },
+    "url": {
+     "value": "https://doi.org/10.36950/elies.2026.51.2.11"
+    },
+    "contributors": {
+     "contributor": [
+      {
+       "contributor-orcid": null,
+       "credit-name": {
+        "value": "Felix Tacke"
+       },
+       "contributor-email": null,
+       "contributor-attributes": {
+        "contributor-sequence": null,
+        "contributor-role": "author"
+       }
+      }
+     ]
+    },
+    "language-code": null,
+    "country": null,
+    "visibility": "public"
+   }
+  },
+  {
+   "work": {
+    "created-date": {
+     "value": 1797848377453
+    },
+    "last-modified-date": {
+     "value": 1797942016455
+    },
+    "source": {
+     "source-orcid": {
+      "uri": "https://orcid.org/0000-0002-6716-7839",
+      "path": "0000-0002-6716-7839",
+      "host": "orcid.org"
+     },
+     "source-client-id": null,
+     "source-name": {
+      "value": "Felix Tacke"
+     },
+     "assertion-origin-orcid": null,
+     "assertion-origin-client-id": null,
+     "assertion-origin-name": null
+    },
+    "put-code": 237449761,
+    "path": "/0000-0002-6716-7839/work/237449761",
+    "title": {
+     "title": {
+      "value": "Rezension zu Sinner, Carsten/Pla Colomer, Francisco Pedro/Valman, Giselle (eds.): Contradicciones, incoherencias y paradojas en la fonética y fonología del español. Madrid/Frankfurt am Main: Iberoamericana/Vervuert, 2026."
+     },
+     "subtitle": null,
+     "translated-title": null
+    },
+    "journal-title": {
+     "value": "Estudios de Lingüística del Español"
+    },
+    "short-description": null,
+    "citation": {
+     "citation-type": "bibtex",
+     "citation-value": "@article{tacke2026-rez-sinner,\n  author  = {Tacke, Felix},\n  title   = {{Reseña de Sinner, Carsten; Pla Colomer,\n              Francisco Pedro y Valman, Giselle (eds.).\n              2026. Contradicciones, incoherencias y paradojas\n              en la fonética y fonología del español.\n              Madrid: Iberoamericana Vervuert.}},\n  year    = {2026},\n  journal = {Estudios de Lingüística del Español},\n  volume  = {51},\n  number  = {2},\n  doi     = {10.36950/elies.2026.51.2.11},\n  note    = {Also published in Infoling 11.37 (2026):\n             https://infoling.org/informacion/Review582.html}\n}\n"
+    },
+    "type": "book-review",
+    "publication-date": {
+     "year": {
+      "value": "2026"
+     },
+     "month": {
+      "value": "12"
+     },
+     "day": {
+      "value": "22"
+     }
+    },
+    "external-ids": {
+     "external-id": [
+      {
+       "external-id-type": "doi",
+       "external-id-value": "10.36950/elies.2026.51.2.11",
+       "external-id-normalized": {
+        "value": "10.36950/elies.2026.51.2.11",
+        "transient": true
+       },
+       "external-id-normalized-error": null,
+       "external-id-url": {
+        "value": "https://doi.org/10.36950/elies.2026.51.2.11"
+       },
+       "external-id-relationship": "self"
+      },
+      {
+       "external-id-type": "uri",
+       "external-id-value": "https://infoling.org/informacion/Review582.html",
+       "external-id-normalized": {
+        "value": "https://infoling.org/informacion/Review582.html",
+        "transient": true
+       },
+       "external-id-normalized-error": null,
+       "external-id-url": null,
+       "external-id-relationship": "self"
+      }
+     ]
+    },
+    "url": {
+     "value": "https://infoling.org/informacion/Review582.html"
+    },
+    "contributors": {
+     "contributor": [
+      {
+       "contributor-orcid": null,
+       "credit-name": {
+        "value": "Tacke, Felix"
+       },
+       "contributor-email": null,
+       "contributor-attributes": {
+        "contributor-sequence": null,
+        "contributor-role": "author"
+       }
+      }
+     ]
+    },
+    "language-code": null,
+    "country": null,
+    "visibility": "public"
+   }
+  },
+  {
+   "work": {
+    "created-date": {
+     "value": 1797848595256
+    },
+    "last-modified-date": {
+     "value": 1797942186972
+    },
+    "source": {
+     "source-orcid": {
+      "uri": "https://orcid.org/0000-0002-6716-7839",
+      "path": "0000-0002-6716-7839",
+      "host": "orcid.org"
+     },
+     "source-client-id": null,
+     "source-name": {
+      "value": "Felix Tacke"
+     },
+     "assertion-origin-orcid": null,
+     "assertion-origin-client-id": null,
+     "assertion-origin-name": null
+    },
+    "put-code": 237450006,
+    "path": "/0000-0002-6716-7839/work/237450006",
+    "title": {
+     "title": {
+      "value": "Rezension zu Große, Sybille (2026): Sprachnorm und Sprachnormierung im Französischen. Berlin/Boston: De Gruyter (Romanistische Arbeitshefte 69)."
+     },
+     "subtitle": null,
+     "translated-title": null
+    },
+    "journal-title": {
+     "value": "Circula. Revue d’idéologies linguistiques"
+    },
+    "short-description": null,
+    "citation": {
+     "citation-type": "bibtex",
+     "citation-value": "@article{tacke2026-rez-grosse,\n  author  = {Tacke, Felix},\n  title   = {{Rezension zu Große, Sybille (2026):\n              Sprachnorm und Sprachnormierung im Französischen.\n              Berlin/Boston: De Gruyter\n              (Romanistische Arbeitshefte 69).}},\n  year    = {2026},\n  month   = nov,\n  date    = {2026-11-15},\n  journal = {{Circula. Revue d’idéologies linguistiques}},\n  number  = {24},\n  pages   = {148--155},\n  doi     = {10.17118/11143/25719},\n  url     = {https://doi.org/10.17118/11143/25719},\n  note    = {Rezension; Open Access}\n}\n"
+    },
+    "type": "book-review",
+    "publication-date": {
+     "year": {
+      "value": "2026"
+     },
+     "month": null,
+     "day": null
+    },
+    "external-ids": {
+     "external-id": [
+      {
+       "external-id-type": "doi",
+       "external-id-value": "10.17118/11143/25719",
+       "external-id-normalized": {
+        "value": "10.17118/11143/25719",
+        "transient": true
+       },
+       "external-id-normalized-error": null,
+       "external-id-url": {
+        "value": "https://doi.org/10.17118/11143/25719"
+       },
+       "external-id-relationship": "self"
+      }
+     ]
+    },
+    "url": {
+     "value": "https://doi.org/10.17118/11143/25719"
+    },
+    "contributors": {
+     "contributor": [
+      {
+       "contributor-orcid": null,
+       "credit-name": {
+        "value": "Tacke, Felix"
+       },
+       "contributor-email": null,
+       "contributor-attributes": {
+        "contributor-sequence": null,
+        "contributor-role": "author"
+       }
+      }
+     ]
+    },
+    "language-code": null,
+    "country": null,
+    "visibility": "public"
+   }
+  },
+  {
+   "work": {
+    "created-date": {
+     "value": 1797848563995
+    },
+    "last-modified-date": {
+     "value": 1797849740986
+    },
+    "source": {
+     "source-orcid": {
+      "uri": "https://orcid.org/0000-0002-6716-7839",
+      "path": "0000-0002-6716-7839",
+      "host": "orcid.org"
+     },
+     "source-client-id": null,
+     "source-name": {
+      "value": "Felix Tacke"
+     },
+     "assertion-origin-orcid": null,
+     "assertion-origin-client-id": null,
+     "assertion-origin-name": null
+    },
+    "put-code": 237449963,
+    "path": "/0000-0002-6716-7839/work/237449963",
+    "title": {
+     "title": {
+      "value": "Rezension zu Jorge Cagiao y Conde/Juan Jiménez-Salcedo (Hg.), Políticas lingüísticas en democracias multilingües: ¿es evitable el conflicto? (Colección Investigación y Debate, 159). Madrid: Catarata 2015."
+     },
+     "subtitle": null,
+     "translated-title": null
+    },
+    "journal-title": {
+     "value": "Revista Internacional de Lingüística Iberoamericana"
+    },
+    "short-description": null,
+    "citation": {
+     "citation-type": "bibtex",
+     "citation-value": "@article{tacke2016-rez-cagiao-jimenez,title={{Rezension zu Jorge Cagiao y Conde/Juan Jiménez-Salcedo (Hg.), Políticas lingüísticas en democracias multilingües: ¿es evitable el conflicto? (Colección Investigación y Debate, 159). Madrid: Catarata 2015.}},author={Tacke, Felix},year={2016},journal={{Revista Internacional de Lingüística Iberoamericana}},volume={28},pages={217--222},note={Rezension}}\n"
+    },
+    "type": "book-review",
+    "publication-date": {
+     "year": {
+      "value": "2016"
+     },
+     "month": null,
+     "day": null
+    },
+    "external-ids": {
+     "external-id": null
+    },
+    "url": null,
+    "contributors": {
+     "contributor": [
+      {
+       "contributor-orcid": null,
+       "credit-name": {
+        "value": "Tacke, Felix"
+       },
+       "contributor-email": null,
+       "contributor-attributes": {
+        "contributor-sequence": null,
+        "contributor-role": "author"
        }
       }
      ]

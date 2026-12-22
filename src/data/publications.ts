@@ -10,6 +10,7 @@ import curation from '../../data/editorial/curation.json';
 import themeDoc from '../../data/editorial/themes.json';
 import { oaFor, type OaInfo } from './oa';
 import { parseDate, recencyWindow, type Window } from '../lib/recency';
+import { parseNote, type Hint } from '../lib/bibnote';
 
 export type PubType = 'monograph' | 'edited' | 'article' | 'chapter' | 'review' | 'dataset' | 'conference' | 'report' | 'preprint' | 'resource' | 'other';
 
@@ -19,6 +20,8 @@ export interface Publication {
   type: PubType;
   orcidType: string;
   title: string;
+  /** the title with italics as *…*, only where the source has them */
+  titleMarkup?: string;
   authors: string[];
   editors: string[];
   year: number;
@@ -41,6 +44,8 @@ export interface Publication {
   links: { label: string; href: string }[];
   curated: boolean;
   oa: OaInfo;
+  /** other publications of the same work (second publication, reprint, translation) */
+  hints: Hint[];
 }
 
 export const typeLabels: Record<PubType, string> = {
@@ -62,10 +67,11 @@ const known = new Set(themes.map((t) => t.id));
 
 export const publications: Publication[] = (snapshot as any).works.map((w: any): Publication => {
   const c = items[w.id];
+  const note = parseNote(w.note);
   return {
     id: w.id,
     anchor: 'pub-' + String(w.id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
-    type: w.type, orcidType: w.orcidType, title: w.title, authors: w.authors, editors: w.editors, year: w.year, month: w.month, day: w.day,
+    type: w.type, orcidType: w.orcidType, title: w.title, titleMarkup: w.titleMarkup, authors: w.authors, editors: w.editors, year: w.year, month: w.month, day: w.day,
     // the editorial date only dates the mark and "Recent"; the citation keeps the ORCID year
     window: recencyWindow(parseDate(c?.published) ?? { year: w.year, month: w.month, day: w.day }),
     container: w.container, volume: w.volume, number: w.number, pages: w.pages, series: w.series, publisher: w.publisher, place: w.place,
@@ -74,7 +80,8 @@ export const publications: Publication[] = (snapshot as any).works.map((w: any):
     projects: c?.projects ?? [],
     links: c?.links ?? [],
     curated: Boolean(c),
-    oa: oaFor(w.id)
+    oa: oaFor(w.id, note.openAccess),
+    hints: note.hints
   };
 });
 

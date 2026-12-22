@@ -1,7 +1,9 @@
 ---
 import { typeLabels, pubHref, type Publication } from '../data/publications';
 import { oaDetail } from '../data/oa';
-import { berlinDay, isCurrent } from '../lib/recency';
+import MetaLine from './MetaLine.astro';
+import Title from './TalkTitle.astro';
+import { berlinDay } from '../lib/recency';
 
 interface Props {
   pub: Publication;
@@ -40,26 +42,33 @@ const Tag = tag;
 <Tag id={p.anchor} class="pub" data-type={p.type} data-themes={p.themes.join(' ')} data-projects={p.projects.join(' ')}>
   <p class="cite">
     {author} ({p.year}):
-    {italicTitle ? <i class="t">{p.title}</i> : <span class="t">{p.title}</span>}{p.type === 'dataset' ? ' [Research data].' : stop}
+    {italicTitle ? <i class="t"><Title title={p.titleMarkup ?? p.title} /></i> : <span class="t"><Title title={p.titleMarkup ?? p.title} /></span>}{p.type === 'dataset' ? ' [Research data].' : stop}
     {(p.type === 'article' || p.type === 'review') && p.container && (<Fragment>In: <i>{p.container}</i>{vol ? ` ${vol}` : ''}{p.pages ? `, ${p.pages}` : ''}.</Fragment>)}
     {p.type === 'chapter' && (<Fragment>In: {edNote ? `${edNote}: ` : ''}<i>{p.container}</i>.{placePub ? ` ${placePub}` : ''}{series}{p.pages ? `, ${p.pages}` : ''}.</Fragment>)}
     {p.type === 'edited' && p.container && (<Fragment>Special issue of <i>{p.container}</i>{p.volume ? ` ${p.volume}` : ''}{p.pages ? `, ${p.pages}` : ''}.</Fragment>)}
     {(p.type === 'monograph' || (p.type === 'edited' && !p.container)) && placePub && <Fragment>{placePub}{series}.</Fragment>}
     {p.type === 'dataset' && placePub && <Fragment>{placePub}.</Fragment>}
   </p>
-  <div class="meta">
-    <span class="type">{typeLabels[p.type]}</span>
-    {url && <a href={url}>{p.doi ? `doi:${p.doi}` : url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a>}
-    {p.links.map((l) => <a href={l.href}>{l.label}</a>)}
-    {mark && <span class="new-pill" data-while data-from={mark.from} data-until={mark.until} hidden={!isCurrent(mark, today)}>New</span>}
-    {oa.state === 'open' && <span class="oa-pill" title={oaDetail(oa)}>Open access</span>}
-    {pdf && <a href={pdf} rel="noopener">PDF</a>}
-    {landing && !pdf && <a href={landing} rel="noopener">Full text</a>}
-    {bibtex && p.bibtex && (
-      <details>
-        <summary>BibTeX</summary>
-        <pre class="bibtex">{p.bibtex.replace(/,(\w+=)/g, ',\n  $1').replace(/\}\s*$/, '\n}')}</pre>
-      </details>
-    )}
-  </div>
+  <MetaLine status={mark && { kind: 'new', window: mark, today }} type={typeLabels[p.type]} openAccess={oa.state === 'open' ? oaDetail(oa) : undefined}>
+    <Fragment slot="links">
+      {url && <span class="m"><a href={url}>{p.doi ? `doi:${p.doi}` : url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a></span>}
+      {p.links.map((l) => <span class="m"><a href={l.href}>{l.label}</a></span>)}
+      {pdf && <span class="m"><a href={pdf} rel="noopener">PDF</a></span>}
+      {landing && !pdf && <span class="m"><a href={landing} rel="noopener">Full text</a></span>}
+      {bibtex && p.bibtex && (
+        <span class="m">
+          <details>
+            <summary>BibTeX</summary>
+            <pre class="bibtex">{p.bibtex.replace(/,(\w+=)/g, ',\n  $1').replace(/\}\s*$/, '\n}')}</pre>
+          </details>
+        </span>
+      )}
+    </Fragment>
+  </MetaLine>
+  {p.hints.map((h) => (
+    <p class="bibnote">
+      {h.lead}{' '}
+      {h.href ? <a href={h.href}><i>{h.venue}</i>{h.rest}</a> : <Fragment><i>{h.venue}</i>{h.rest}</Fragment>}.
+    </p>
+  ))}
 </Tag>
