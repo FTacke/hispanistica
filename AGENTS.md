@@ -41,12 +41,34 @@ Documentation describes these; if the two disagree, the file in this table wins 
 * Illustrative or made-up material carries `draft: true` and `illustrative: true` and never reaches a release build.
 * The bibliography is not maintained by hand. Wrong title, year or type: correct it in ORCID, then synchronise.
 
+## Language and typography
+
+* The website is written in **American English** (German legal pages excepted). Original titles of publications and
+  talks, official project, institution and event names, quotations and bibliographic metadata stay as they are. Dates
+  keep the international form (`16 Jan 2027`).
+* House typography in every language: quotation marks «…», nested ‹…›, apostrophe ’. Object language and examples in
+  italics, without extra quotation marks. IPA and slashes unchanged; terminology not italicized; no outer quotation
+  marks around titles of talks and publications. Never alter source metadata or quoted wording to fit.
+
 ## Design
 
 * Keep the established appearance. Reuse `ProjectLayout`, `ProjectRow`, `ProjectLinks`, `Banner`, `TypoBanner`,
   `PubEntry` and the existing classes before writing new ones.
 * Colours and typefaces only through the CSS variables in `academic.css`, so that light and dark mode both work.
 * Small logos, one column of text, no three-column layouts. Fonts are self-hosted; add no third-party font, script or embed.
+* **Metadata lines** read: status marks → content type → context → further links. The marks ("New" / "Upcoming", "Open
+  access") stand side by side; then the type, then the bibliographic or institutional context, then DOI/PDF/BibTeX. It is
+  running text with middle dots; missing fields are left out. Lists that do not show the date elsewhere put it right
+  after the marks. Use `MetaLine.astro` (and `PubEntry`, `TalkEntry`); do not build such a line by hand. Marks take
+  their dates from the shared rules, never from a hand-kept flag.
+* **Topics and projects are different assignments.** `topics` place a work or talk in the research lines; `projects`
+  only where it belongs to that project. Do not derive projects from topics or from title similarity; leave unclear
+  cases out and report them. Work that preceded a funding period is not presented as a result of it.
+  The DFG project lists only the preparatory works the owner named (2025 chapter and 2024 "Rethinking Standard
+  Languages"; the keynote of 9 June and the SIDG talk of 7 September 2026); new work joins it from the funding start on
+  1 February 2027. Do not assign older work to it because it concerns standardology or pluricentricity.
+  Work on the CO.RA.PAN pilot is never moved to the redeveloped research corpus. Assignments are data; what a project
+  page shows of them is set in the registry (`related`), so hide there instead of deleting assignments.
 
 ## Links, metadata, accessibility
 
@@ -59,6 +81,9 @@ Documentation describes these; if the two disagree, the file in this table wins 
 
 ## Privacy and security
 
+* Visit statistics send the page path and the referring host only, on the live site only, in the mode set in
+  `src/data/privacy.ts`. Changing what is sent means changing the privacy statement and [docs/privacy.md](docs/privacy.md)
+  with it. `privacyReviewed` is set by the owner's decision only.
 * No secrets, tokens, local machine paths, private data or unpublished material in tracked files **or in the history**.
   Check what a push would publish, including all its commits.
 * The only e-mail addresses allowed in the built site are listed in `scripts/check-dist.mjs`.

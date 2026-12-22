@@ -84,7 +84,7 @@ export const areas: Area[] = [
   {
     id: 'digital-corpus', group: 'current',
     title: 'Digital and Corpus Linguistics',
-    text: 'Corpora, annotation procedures and search interfaces are treated as part of the research design itself. They are developed as documented research infrastructures, as open as copyright and data protection allow, so that data and tools can be reused in research and in teaching. A particular interest lies in how automated procedures can be used in corpus construction without giving up scientific control.',
+    text: 'Corpora, annotation procedures, and search interfaces are treated as integral components of the research design. They are developed as documented and versioned research infrastructures, guided by FAIR and open science principles, with data and tools made available for reuse in research and teaching wherever copyright and data protection permit. A particular interest lies in combining automated and AI-assisted methods for large-scale corpus construction with systematic evaluation and scientific quality control.',
     topics: ['digital-corpus'],
     projects: ['corapan-research', 'copre-pan', 'promat']
   },
@@ -135,6 +135,16 @@ export interface Project {
   links?: ProjectLink[];
   /** presentations and videos, a text line at the end of the project page */
   media?: ProjectLink[];
+  /**
+   * What the project page leaves out under "Related work". This is display only: the assignments stay with the
+   * publications (curation.json) and talks (talks.json) and keep working in the filters of the overview pages.
+   */
+  related?: {
+    /** false: no talk list on the page */
+    talks?: boolean;
+    /** false: research data are not listed again, the page links the records itself */
+    data?: boolean;
+  };
 }
 const p = (slug: string) => `/projects/${slug}/`;
 const doi = (id: string) => `https://doi.org/${id}`;
@@ -177,13 +187,13 @@ export const projects: Project[] = [
       { label: 'Project presentation (German)', href: 'https://youtu.be/ucvpPAONGoY' },
       { label: 'Project follow-up (German)', href: 'https://youtu.be/32Ws06xpVPY' }
     ] },
-  { slug: 'corapan', name: 'CO.RA.PAN – Public Pilot Corpus', card: 'The publicly searchable pilot corpus of about 1.5 million words, with web application and data releases.', img: '/img/projects/corapan.jpg', group: 'earlier', href: p('corapan'),
+  { slug: 'corapan', name: 'CO.RA.PAN – Public Pilot Corpus', card: 'The publicly searchable pilot corpus of about 1.5 million words, with web application and data releases.', img: '/img/projects/corapan.jpg', group: 'earlier', related: { talks: false, data: false }, href: p('corapan'),
     links: [
       { label: 'Web application', href: 'https://corapan.hispanistica.com' },
       { label: 'GitHub', href: 'https://github.com/FTacke/corapan-webapp' },
       { label: 'DOI (web application)', href: doi('10.5281/zenodo.17834023') }
     ] },
-  { slug: 'marele', name: 'MAR.ELE', card: 'Corpus of Spanish pronunciation by learners in Marburg, with web application and data access on request.', img: '/img/projects/marele.jpg', group: 'earlier', href: p('marele'),
+  { slug: 'marele', name: 'MAR.ELE', card: 'Corpus of Spanish pronunciation by learners in Marburg, with web application and data access on request.', img: '/img/projects/marele.jpg', group: 'earlier', related: { data: false }, href: p('marele'),
     links: [
       { label: 'Web application', href: 'https://marele.hispanistica.com' },
       { label: 'GitHub', href: 'https://github.com/FTacke/marele-webapp' },

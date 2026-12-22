@@ -1,8 +1,11 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import { getNotes, kindLabel, fmtDate, isDemo } from '../../lib/notes';
+import MetaLine from '../../components/MetaLine.astro';
+import { getNotes, kindLabel, fmtDate, isDemo, noteWindow } from '../../lib/notes';
+import { berlinDay } from '../../lib/recency';
 import { projectName, projectHref as href } from '../../data/site';
 const notes = await getNotes();
+const today = berlinDay(new Date());
 ---
 <SiteLayout title="Research Notes – Hispanistica" description="Research notes and project updates by Felix Tacke." current="notes">
   <div class="wrap">
@@ -18,10 +21,14 @@ const notes = await getNotes();
           <li>
             <span class="when">{fmtDate(n.data.date)}</span>
             <div>
-              <span class="kind">{kindLabel[n.data.kind]}{isDemo(n) ? ' · preview only, not published' : ''}</span>
               <h3><a href={`/notes/${n.id}/`}>{n.data.title}</a></h3>
               <p>{n.data.summary}</p>
-              {n.data.projects.length > 0 && <p class="tagline">{n.data.projects.map((s, i) => <Fragment>{i > 0 ? ' · ' : ''}<a href={href(s)}>{projectName(s)}</a></Fragment>)}</p>}
+              <MetaLine status={{ kind: 'new', window: noteWindow(n), today }} type={kindLabel[n.data.kind]}>
+                <Fragment slot="context">
+                  {n.data.projects.map((s) => <span class="m"><a href={href(s)}>{projectName(s)}</a></span>)}
+                  {isDemo(n) && <span class="m">preview only, not published</span>}
+                </Fragment>
+              </MetaLine>
             </div>
           </li>
         ))}

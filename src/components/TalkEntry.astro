@@ -1,0 +1,29 @@
+---
+/** One talk, on the Talks page and in the related work of a project: title and one metadata line. */
+import MetaLine from './MetaLine.astro';
+import TalkTitle from './TalkTitle.astro';
+import { dateLabel, formatLabels, linkLabels, upcomingWindow, venue, type Talk } from '../lib/talks';
+
+interface Props {
+  talk: Talk;
+  /** the build day */
+  today: string;
+  /** full date and no anchor: for lists that are not grouped by year */
+  withYear?: boolean;
+}
+const { talk: t, today, withYear = false } = Astro.props;
+const w = upcomingWindow(t);
+const links = Object.entries(t.links ?? {}) as [keyof typeof linkLabels, string][];
+const date = dateLabel(t, withYear) + (t.recurrence ? ` · annually until ${t.recurrence.untilYear}` : '');
+---
+<li id={withYear ? undefined : `talk-${t.id}`} class="talk" data-themes={t.topics.join(' ')} data-projects={(t.projects ?? []).join(' ')}>
+  <p class="cite"><span class="t"><TalkTitle title={t.title} /></span></p>
+  <MetaLine status={w && today < w.until ? { kind: 'upcoming', window: w, today } : null} date={date} type={formatLabels[t.type]}>
+    <Fragment slot="context">
+      <span class="m">{venue(t)}</span>
+      {t.coSpeakers && <span class="m">with {t.coSpeakers.join(', ')}</span>}
+      {w && <span class="m" data-after data-until={w.until} hidden={today < w.until}>announced</span>}
+    </Fragment>
+    <Fragment slot="links">{links.map(([kind, href]) => <span class="m"><a href={href}>{linkLabels[kind]}</a></span>)}</Fragment>
+  </MetaLine>
+</li>

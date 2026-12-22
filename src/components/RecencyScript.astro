@@ -5,6 +5,7 @@
  *   data-while    shown only between data-from and data-until ("New", "Upcoming")
  *   data-after    shown only from data-until on
  *   data-updates  the home page block: current entries, at most data-max-<group> per group; hidden if there are none
+ *   data-needs    a link shown only while an entry of that data-kind is shown
  */
 ---
 <script is:inline>
@@ -17,12 +18,15 @@
       var list = block.querySelector('ul');
       var used = {};
       var total = 0;
+      var kinds = {};
       list.querySelectorAll('li').forEach(function (li) {
         var group = li.getAttribute('data-group');
         var ok = (used[group] || 0) < Number(list.getAttribute('data-max-' + group)) && current(li);
         li.hidden = !ok;
-        if (ok) { used[group] = (used[group] || 0) + 1; total++; }
+        if (ok) { used[group] = (used[group] || 0) + 1; total++; kinds[li.getAttribute('data-kind')] = true; }
       });
+      // links to an overview that only makes sense while such an entry is shown
+      block.querySelectorAll('[data-needs]').forEach(function (a) { a.hidden = !kinds[a.getAttribute('data-needs')]; });
       block.hidden = total === 0;
     });
   })();

@@ -1,8 +1,8 @@
 # Architecture
 
 Static site built with Astro. All pages are rendered at build time from files in this repository; a build needs no
-network. The browser runs three small inline scripts (theme toggle and mobile menu, publication filter) and, on the
-live domain only, the GoatCounter page counter.
+network. The browser runs small inline scripts (theme and mobile menu, list filters, date marks) and, on the live domain only and
+after consent, one count request to GoatCounter ([privacy.md](privacy.md)).
 
 ```
 ORCID Public API ─ orcid:sync ─> data/orcid/works.json ┐
@@ -26,6 +26,10 @@ by hand ───────────────────────> s
 | `src/lib/notes.ts` | note queries; hides drafts and illustrative entries in release builds |
 | `src/lib/recency.ts`, `src/components/RecencyScript.astro` | date windows of "New", "Upcoming" and "Updates": computed at build time, compared with today (Europe/Berlin) in the browser |
 | `data/editorial/talks.json`, `src/data/talks.ts`, `src/lib/talks.ts`, `src/components/TalksList.astro` | talks: the one list, loading, rules (dates, "Upcoming"), page with topic filter |
+| `src/components/MetaLine.astro`, `TalkEntry.astro`, `PubEntry.astro` | the one metadata line (fixes its order) and the two entry renderings used by lists and project pages |
+| `src/lib/context.ts` | bibliographic context by work type, for the home page |
+| `src/lib/bibnote.ts`, `oa-rules.ts`, `scripts/orcid/text.mjs` | what the ORCID note may show, which open-access statement counts, cleaning of markup in imported text |
+| `src/data/privacy.ts`, `src/components/Statistics.astro` | visit statistics and release state of the privacy statement |
 | `src/styles/academic.css` | the whole design system, light and dark |
 | `public/` | files served as they are: fonts, images, `CNAME`, `robots.txt`, favicons |
 | `data/` | synchronised snapshots and editorial layers, see [orcid-sync.md](orcid-sync.md) |
@@ -37,8 +41,8 @@ by hand ───────────────────────> s
 
 ## Pages and addresses
 
-`/`, `/research/`, `/teaching/`, `/projects/`, `/publications/`, `/talks/`, `/notes/`, `/approach/`, `/impressum/`,
-`/datenschutz/` (draft, `noindex`), and the project pages:
+`/`, `/research/`, `/teaching/`, `/projects/`, `/publications/`, `/talks/`, `/notes/`, `/impressum/`,
+`/datenschutz/` (`noindex`), and the project pages (the former `/approach/` redirects to `/research/`):
 
 | Address | Project |
 | --- | --- |

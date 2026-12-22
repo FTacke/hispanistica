@@ -20,10 +20,10 @@ const DOMAIN = 'hispanistica.com';
 const ORIGIN = `https://${DOMAIN}`;
 /** pages of the previous site (all must survive) and the pages the relaunch must not lose */
 const REQUIRED = [
-  '/', '/approach/', '/impressum/', '/projects/corapan/', '/projects/marele/', '/projects/promat/', '/projects/linguistik/', '/projects/games/',
+  '/', '/impressum/', '/projects/corapan/', '/projects/marele/', '/projects/promat/', '/projects/linguistik/', '/projects/games/',
   '/datenschutz/', '/research/', '/talks/', '/teaching/', '/projects/', '/publications/', '/notes/'
 ];
-const REQUIRED_REDIRECTS = { '/projects/corapan-pilot': '/projects/corapan/' };
+const REQUIRED_REDIRECTS = { '/projects/corapan-pilot': '/projects/corapan/', '/approach': '/research/' };
 const NOINDEX_ALLOWED = ['/datenschutz/', '/404.html'];
 /** the author's public address and the university contact named in the Impressum */
 const EMAILS_ALLOWED = ['felix.tacke@uni-marburg.de', 'info@uni-marburg.de'];
@@ -184,13 +184,15 @@ if (list) {
   if (listed.length !== works.length) errors.push(`publications page lists ${listed.length} of ${works.length} works of the snapshot (rebuild after a sync)`);
   for (const li of listed) for (const t of (li['data-themes'] ?? '').split(' ').filter(Boolean)) if (!themes.has(t)) errors.push(`publications page: unknown topic "${t}" on ${li.id}`);
 }
+const talkItems = tags(pages.get('/talks/')?.html ?? '', 'li').filter((li) => /(^|\s)talk(\s|$)/.test(li.class ?? ''));
 let filterLinks = 0;
 for (const p of pages.values()) {
   for (const { href } of tags(p.html, 'a')) {
     if (!href) continue;
     let url;
     try { url = new URL(href, `${ORIGIN}${routeOf(p.file)}`); } catch { continue; }
-    if (url.hostname !== DOMAIN || !/^\/publications\/?$/.test(url.pathname) || !url.search) continue;
+    if (url.hostname !== DOMAIN || !/^\/(publications|talks)\/?$/.test(url.pathname) || !url.search) continue;
+    const onTalks = url.pathname.startsWith('/talks');
     filterLinks++;
     const q = url.searchParams, at = `${p.file}: link ${href}`;
     const topics = (q.get('topic') ?? q.get('theme') ?? '').split(',').filter(Boolean);
@@ -201,8 +203,9 @@ for (const p of pages.values()) {
     if (project && !site.slugs.has(project)) { errors.push(`${at}: unknown project "${project}"`); ok = false; }
     for (const key of q.keys()) if (!['topic', 'theme', 'type', 'project'].includes(key)) warnings.push(`${at}: unknown parameter "${key}"`);
     const has = (li, attr, value) => (li[attr] ?? '').split(' ').includes(value);
-    if (ok && listed.length && !listed.some((li) => (!type || li['data-type'] === type) && (!topics.length || topics.some((t) => has(li, 'data-themes', t))) && (!project || has(li, 'data-projects', project))))
-      warnings.push(`${at}: the filter matches no publication`);
+    const entries = onTalks ? talkItems : listed;
+    if (ok && entries.length && !entries.some((li) => (!type || li['data-type'] === type) && (!topics.length || topics.some((t) => has(li, 'data-themes', t))) && (!project || has(li, 'data-projects', project))))
+      warnings.push(`${at}: the filter matches no ${onTalks ? 'talk' : 'publication'}`);
   }
 }
 

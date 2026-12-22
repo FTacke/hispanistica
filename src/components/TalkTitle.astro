@@ -1,0 +1,7 @@
+---
+/** A title with its italics (*…* in the data), of a talk or a publication. Built from text parts, never from HTML. */
+import { titleParts } from '../lib/talks';
+interface Props { title: string }
+const parts = titleParts(Astro.props.title);
+---
+{parts.map((p) => (p.italic ? <i>{p.text}</i> : p.text))}

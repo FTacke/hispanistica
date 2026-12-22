@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { parseDate, recencyWindow, type Window } from './recency';
 
 export type Note = CollectionEntry<'notes'>;
 
@@ -13,3 +14,5 @@ export async function getNotes(filter: { project?: string; kind?: 'note' | 'upda
 export const kindLabel = { note: 'Research note', update: 'Project update' } as const;
 export const fmtDate = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 export const isDemo = (n: Note) => n.data.draft || n.data.illustrative;
+/** Time span of the "New" mark of a note, by the same rule as for publications. */
+export const noteWindow = (n: Note): Window => recencyWindow(parseDate(n.data.date.toISOString().slice(0, 10))!)!;

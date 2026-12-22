@@ -1,15 +1,19 @@
 ---
 /**
- * Frame of every project page: breadcrumb, small logo, the page's own content (slot), then the project's
- * publications and updates, both taken from shared data (curation.json, content collection), never typed twice.
+ * Frame of every project page: breadcrumb, small logo, the page's own content (slot), then the project's related work
+ * (publications and talks) and updates, all taken from shared data (curation.json, talks.json, content collection).
  * The visible name is the logo; the page title is kept as a visually hidden h1.
  */
 import SiteLayout from './SiteLayout.astro';
 import Banner from '../components/Banner.astro';
 import PubEntry from '../components/PubEntry.astro';
+import TalkEntry from '../components/TalkEntry.astro';
+import { talksByProject, talksUrl } from '../data/talks';
 import { projectBySlug } from '../data/site';
 import { byProject, newestFirst, pubsUrl } from '../data/publications';
-import { getNotes, kindLabel, fmtDate } from '../lib/notes';
+import MetaLine from '../components/MetaLine.astro';
+import { getNotes, kindLabel, fmtDate, noteWindow } from '../lib/notes';
+import { berlinDay } from '../lib/recency';
 
 interface Props {
   slug: string;
@@ -20,14 +24,19 @@ interface Props {
   pubHeading?: string;
   /** small visible heading under the logo, where the logo alone does not say which stage is shown */
   subtitle?: string;
-  /** leave research data out of the publications: the page links the records itself */
-  hideData?: boolean;
 }
-const { slug, title, description, logos, pubHeading = 'Publications', subtitle, hideData = false } = Astro.props;
+const { slug, title, description, logos, pubHeading = 'Publications', subtitle } = Astro.props;
+// what this page shows of the assigned work (registry); the assignments themselves are not touched
+const shows = projectBySlug(slug)?.related ?? {};
 const shown = (logos ?? [slug]).map((s) => projectBySlug(s)).filter((x): x is NonNullable<typeof x> => Boolean(x));
-const pubs = byProject(slug).filter((p) => !hideData || p.type !== 'dataset').sort(newestFirst);
+const pubs = byProject(slug).filter((p) => shows.data !== false || p.type !== 'dataset').sort(newestFirst);
 // published entries only: demonstrations never appear on a project page
 const updates = await getNotes({ project: slug, publishedOnly: true });
+const today = berlinDay(new Date());
+const talkList = shows.talks === false ? [] : talksByProject(slug);
+// the common heading with two rubrics only where both kinds exist
+const both = pubs.length > 0 && talkList.length > 0;
+const talkHeading = pubHeading.startsWith('Related') ? 'Related talks' : 'Talks';
 ---
 <SiteLayout title={`${title} – Projects – Hispanistica`} description={description} current="projects">
   <div class="wrap">
@@ -43,13 +52,27 @@ const updates = await getNotes({ project: slug, publishedOnly: true });
         : <h1 class="sr-only">{title}</h1>}
       <slot />
 
-      {pubs.length > 0 && (
-        <section class="detail-section" aria-labelledby="proj-pubs">
-          <h2 id="proj-pubs">{pubHeading}</h2>
-          <ol class="pubs pubs--list">
-            {pubs.map((p) => <PubEntry pub={p} />)}
-          </ol>
-          <p class="more-line"><a href={pubsUrl({ project: slug })}>Show in the publication list →</a></p>
+      {(pubs.length > 0 || talkList.length > 0) && (
+        <section class="detail-section" aria-labelledby="proj-work">
+          <h2 id="proj-work">{both ? 'Related work' : pubs.length > 0 ? pubHeading : talkHeading}</h2>
+          {pubs.length > 0 && (
+            <Fragment>
+              {both && <h3 class="rubric">Publications</h3>}
+              <ol class="pubs pubs--list">
+                {pubs.map((p) => <PubEntry pub={p} />)}
+              </ol>
+              <p class="more-line"><a href={pubsUrl({ project: slug })}>Show in the publication list →</a></p>
+            </Fragment>
+          )}
+          {talkList.length > 0 && (
+            <Fragment>
+              {both && <h3 class="rubric">Talks</h3>}
+              <ol class="pubs pubs--list">
+                {talkList.map((t) => <TalkEntry talk={t} today={today} withYear />)}
+              </ol>
+              <p class="more-line"><a href={talksUrl({ project: slug })}>Show in the talk list →</a></p>
+            </Fragment>
+          )}
         </section>
       )}
 
@@ -61,9 +84,9 @@ const updates = await getNotes({ project: slug, publishedOnly: true });
               <li>
                 <span class="when">{fmtDate(n.data.date)}</span>
                 <div>
-                  <span class="kind">{kindLabel[n.data.kind]}</span>
                   <a href={`/notes/${n.id}/`}>{n.data.title}</a>
                   <span class="meta">{n.data.summary}</span>
+                  <MetaLine status={{ kind: 'new', window: noteWindow(n), today }} type={kindLabel[n.data.kind]} />
                 </div>
               </li>
             ))}

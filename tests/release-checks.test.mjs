@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { rm } from 'node:fs/promises';
 import { tempSite, run, snapshot, snapshotWork } from './helpers.mjs';
 
-const ROUTES = ['', 'approach', 'impressum', 'projects/corapan', 'projects/marele', 'projects/promat', 'projects/linguistik', 'projects/games', 'datenschutz', 'research', 'talks', 'teaching', 'projects', 'publications', 'notes'];
+const ROUTES = ['', 'impressum', 'projects/corapan', 'projects/marele', 'projects/promat', 'projects/linguistik', 'projects/games', 'datenschutz', 'research', 'talks', 'teaching', 'projects', 'publications', 'notes'];
 const url = (route) => `https://hispanistica.com/${route ? `${route}/` : ''}`;
 const file = (route) => `dist/${route ? `${route}/` : ''}index.html`;
 const html = (route, body = '', head = `<link rel="canonical" href="${url(route)}">`) =>
@@ -23,6 +23,7 @@ async function built(t, extra = {}) {
     'dist/sitemap-0.xml': `<urlset>${ROUTES.filter((r) => r !== 'datenschutz').map((r) => `<url><loc>${url(r)}</loc></url>`).join('')}</urlset>`,
     'dist/projects/corapan-pilot/index.html': redirect('/projects/corapan/'),
     'dist/games/index.html': redirect('/projects/games/'),
+    'dist/approach/index.html': redirect('/research/'),
     ...Object.fromEntries(ROUTES.map((r) => [file(r), html(r)])),
     [file('datenschutz')]: html('datenschutz', '', '<meta name="robots" content="noindex, nofollow">'),
     [file('publications')]: html('publications', LIST),
@@ -77,7 +78,7 @@ for (const [name, [files, message]] of Object.entries(violations)) {
   });
 }
 
-for (const [name, path] of [['page of the previous site', file('approach')], ['redirect alias', 'dist/projects/corapan-pilot/index.html'], ['CNAME', 'dist/CNAME']]) {
+for (const [name, path] of [['page of the previous site', file('impressum')], ['replaced page without redirect', 'dist/approach/index.html'], ['redirect alias', 'dist/projects/corapan-pilot/index.html'], ['CNAME', 'dist/CNAME']]) {
   test(`check-dist fails on a missing ${name}`, async (t) => {
     const site = await built(t);
     await rm(site.path(path));

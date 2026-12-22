@@ -1,35 +1,54 @@
 ---
 /** Home: reduced personal profile (portrait, affiliations, links, short biography) and a small "Updates" block. */
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { profile as p, bio, recentPriority, recentExclude, recentMax, upcomingMax } from '../data/site';
-import { publications, pubHref } from '../data/publications';
+import MetaLine from '../components/MetaLine.astro';
+import TalkTitle from '../components/TalkTitle.astro';
+import { profile as p, bio, recentPriority, recentExclude, recentMax, upcomingMax, projectName } from '../data/site';
+import { publications, pubHref, typeLabels } from '../data/publications';
+import { oaDetail } from '../data/oa';
+import { bibContext } from '../lib/context';
 import { talks, talkHref } from '../data/talks';
 import { formatLabels, dateLabel, upcomingWindow, venue } from '../lib/talks';
-import { berlinDay, isCurrent, isSecondary, parseDate, recencyWindow, recentCandidates, type Candidate, type Window } from '../lib/recency';
-import { getNotes } from '../lib/notes';
+import { berlinDay, isCurrent, isSecondary, recentCandidates, type Candidate, type Window } from '../lib/recency';
+import { getNotes, kindLabel, noteWindow } from '../lib/notes';
 
-type Entry = Candidate & { when: string; meta?: string; href: string };
+/* Everything shown here comes from the same sources as the overview pages; nothing is maintained for the home page. */
+interface Update {
+  group: 'talk' | 'work';
+  kind: 'talk' | 'publication' | 'note';
+  window: Window;
+  when: string;
+  title: string;
+  href: string;
+  type?: string;
+  context?: string;
+  /** journal or volume titles are set in italics */
+  italicContext?: boolean;
+  openAccess?: string;
+}
+type Entry = Candidate & Omit<Update, 'group' | 'window'>;
 const works = publications.map<Entry>((x) => ({
-  id: x.id, title: x.title, window: x.window, secondary: isSecondary(x.type, x.title),
-  when: String(x.year), meta: x.container ?? undefined, href: pubHref(x) ?? `/publications/#${x.anchor}`
+  id: x.id, window: x.window, secondary: isSecondary(x.type, x.title), kind: 'publication',
+  when: String(x.year), title: x.titleMarkup ?? x.title, href: pubHref(x) ?? `/publications/#${x.anchor}`,
+  type: typeLabels[x.type], context: bibContext(x)?.text, italicContext: bibContext(x)?.italic,
+  openAccess: x.oa.state === 'open' ? oaDetail(x.oa) : undefined
 }));
 // research notes join when they are selected (front matter `featured: true`)
 const notes = (await getNotes({ publishedOnly: true })).filter((n) => n.data.featured).map<Entry>((n) => ({
-  id: `notes/${n.id}`, title: n.data.title, featured: true,
-  window: recencyWindow(parseDate(n.data.date.toISOString().slice(0, 10))!),
-  when: String(n.data.date.getUTCFullYear()), href: `/notes/${n.id}/`
+  id: `notes/${n.id}`, featured: true, kind: 'note', window: noteWindow(n),
+  when: String(n.data.date.getUTCFullYear()), title: n.data.title, href: `/notes/${n.id}/`,
+  type: kindLabel[n.data.kind], context: n.data.projects.map(projectName).join(', ') || undefined
 }));
 
 const today = berlinDay(new Date());
-interface Update { group: 'talk' | 'work'; window: Window; when: string; title: string; meta?: string; href: string }
 // announced talks first, the next one at the top
 const upcoming: Update[] = [...talks].reverse().flatMap((t) => {
   const window = upcomingWindow(t);
   if (!window || today >= window.until || recentExclude.includes(`talks/${t.id}`)) return [];
-  return [{ group: 'talk' as const, window, when: dateLabel(t, true), title: t.title, meta: [formatLabels[t.type], venue(t)].filter(Boolean).join(' · '), href: talkHref(t) }];
+  return [{ group: 'talk' as const, kind: 'talk' as const, window, when: dateLabel(t, true), title: t.title, href: talkHref(t), type: formatLabels[t.type], context: venue(t) }];
 });
 const recent: Update[] = recentCandidates([...works, ...notes], today, { priority: recentPriority, exclude: recentExclude })
-  .map((r) => ({ group: 'work' as const, window: r.window, when: r.when, title: r.title, meta: r.meta, href: r.href }));
+  .map((r) => ({ ...r, group: 'work' as const, window: r.window }));
 
 const max = { talk: upcomingMax, work: recentMax };
 const used = { talk: 0, work: 0 };
@@ -66,19 +85,23 @@ const updates = [...upcoming, ...recent].map((u) => {
 
     {updates.length > 0 && (
       <section class="block-d" aria-labelledby="updates-h" data-updates hidden={!updates.some((u) => u.shown)}>
-        <h2 id="updates-h" class="h-link">Updates <span class="h-links"><a href="/publications/">Publications →</a><a href="/talks/">Talks →</a></span></h2>
+        <h2 id="updates-h" class="h-link">
+          Updates
+          <span class="h-links">
+            <a href="/publications/">Publications →</a>
+            <a href="/talks/">Talks →</a>
+            {updates.some((u) => u.kind === 'note') && <a href="/notes/" data-needs="note" hidden={!updates.some((u) => u.shown && u.kind === 'note')}>Research Notes →</a>}
+          </span>
+        </h2>
         <ul class="recent" data-max-talk={max.talk} data-max-work={max.work}>
           {updates.map((u) => (
-            <li data-group={u.group} data-from={u.window.from} data-until={u.window.until} hidden={!u.shown}>
+            <li data-group={u.group} data-kind={u.kind} data-from={u.window.from} data-until={u.window.until} hidden={!u.shown}>
               <span class="when">{u.when}</span>
               <div>
-                <a href={u.href}>{u.title}</a>
-                {(u.meta || u.group === 'talk') && (
-                  <em class="meta">
-                    {u.group === 'talk' && <span class="upcoming-pill" data-while data-from={u.window.from} data-until={u.window.until} hidden>Upcoming</span>}
-                    {u.meta}
-                  </em>
-                )}
+                <a href={u.href}><TalkTitle title={u.title} /></a>
+                <MetaLine status={{ kind: u.kind === 'talk' ? 'upcoming' : 'new', window: u.window, today }} type={u.type} openAccess={u.openAccess}>
+                  <Fragment slot="context">{u.context && <span class="m">{u.italicContext ? <i>{u.context}</i> : u.context}</span>}</Fragment>
+                </MetaLine>
               </div>
             </li>
           ))}

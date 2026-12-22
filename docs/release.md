@@ -17,6 +17,10 @@ node scripts/check-links.mjs --external    # optional: request all external link
 4. `deploy.yml` checks and builds `main` and pushes `dist/` to the branch `gh-pages`, which GitHub Pages serves.
 5. Verify: home page, one project page, publication filter, `/games`, both themes, a phone.
 
+**Approval gate.** `deploy.yml` additionally runs `node scripts/check-release-approval.mjs` and publishes nothing while
+the privacy statement is not released (`privacyReviewed` in `src/data/privacy.ts`, see [privacy.md](privacy.md)). This
+also stops the deployment that follows the weekly data sync.
+
 ## Workflows
 
 | File | Runs on | Does |

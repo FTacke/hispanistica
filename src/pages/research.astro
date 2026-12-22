@@ -1,7 +1,8 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { areas, projectName, projectHref } from '../data/site';
-import { pubsUrl } from '../data/publications';
+import { pubsUrl, byTopic } from '../data/publications';
+import { talksByTopic, talksUrl } from '../data/talks';
 
 const groups = [
   { id: 'current', title: 'Current research focus' },
@@ -26,11 +27,22 @@ const groups = [
               </div>
               <div class="rel">
                 {a.projects.length > 0 && (
-                  <ul>
-                    {a.projects.map((s) => <li><a href={projectHref(s)}>{projectName(s)}</a></li>)}
-                  </ul>
+                  <Fragment>
+                    <h4>Projects</h4>
+                    <ul>
+                      {a.projects.map((s) => <li><a href={projectHref(s)}>{projectName(s)}</a></li>)}
+                    </ul>
+                  </Fragment>
                 )}
-                <p class="rel-more"><a href={pubsUrl({ topic: a.topics })}>Related publications →</a></p>
+                {(byTopic(a.topics).length > 0 || talksByTopic(a.topics).length > 0) && (
+                  <Fragment>
+                    <h4>Related work</h4>
+                    <ul>
+                      {byTopic(a.topics).length > 0 && <li><a href={pubsUrl({ topic: a.topics })}>Publications →</a></li>}
+                      {talksByTopic(a.topics).length > 0 && <li><a href={talksUrl({ topic: a.topics })}>Talks →</a></li>}
+                    </ul>
+                  </Fragment>
+                )}
               </div>
             </li>
           ))}

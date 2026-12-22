@@ -1,0 +1,64 @@
+---
+/**
+ * Visit counting with GoatCounter, without its script: the page itself requests the count address, so only what is
+ * built here leaves the browser. Sent: the page path (no query, no fragment) and the host name of a referring website.
+ * Not sent: query parameters, title, screen size. IP address and browser identification reach the service with any
+ * request. Nothing is sent on other hosts than the live ones. In mode "consent" nothing is sent before "Allow".
+ */
+import { statistics } from '../data/privacy';
+---
+{statistics.mode === 'consent' && (
+  <div class="consent" id="consent" role="region" aria-label="Visit statistics" hidden>
+    <p>May this site count your visit? No cookies, no profiles. <a href="/datenschutz/">Privacy information (German)</a></p>
+    <p class="consent-actions">
+      <button type="button" data-consent="yes">Allow</button>
+      <button type="button" data-consent="no">Decline</button>
+    </p>
+  </div>
+)}
+{statistics.mode !== 'off' && (
+  <script is:inline data-mode={statistics.mode} data-endpoint={statistics.endpoint} data-hosts={statistics.hosts.join(' ')}>
+    (function () {
+      var cfg = document.currentScript.dataset;
+      var hosts = cfg.hosts.split(' ');
+      var live = hosts.indexOf(location.hostname) > -1;
+      var KEY = 'hispanistica-statistics';
+      var store = function (k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; };
+      var sent = false;
+
+      function count() {
+        // skipgc is GoatCounter's own switch for excluding one's own visits
+        if (!live || sent || window.top !== window || navigator.webdriver || document.visibilityState === 'prerender' || store('skipgc') === 't') return;
+        sent = true;
+        var ref = '';
+        try {
+          var r = new URL(document.referrer);
+          if ((r.protocol === 'https:' || r.protocol === 'http:') && hosts.indexOf(r.hostname) === -1) ref = r.hostname;
+        } catch (e) {}
+        var img = new Image();
+        img.referrerPolicy = 'no-referrer';
+        img.src = cfg.endpoint + '?p=' + encodeURIComponent(location.pathname) + (ref ? '&r=' + encodeURIComponent(ref) : '') + '&rnd=' + Math.random().toString(36).slice(2, 8);
+      }
+
+      if (cfg.mode === 'direct') return count();
+
+      var box = document.getElementById('consent');
+      // "?statistics=preview" shows the question outside the live site (nothing is sent there)
+      var ask = live || new URLSearchParams(location.search).get('statistics') === 'preview';
+      if (store(KEY) === 'yes') count();
+      else if (ask && store(KEY) === null) box.hidden = false;
+      box.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-consent]');
+        if (!b) return;
+        store(KEY, b.getAttribute('data-consent'));
+        box.hidden = true;
+        if (b.getAttribute('data-consent') === 'yes') count();
+        document.dispatchEvent(new CustomEvent('consentchange'));
+      });
+      // withdrawal and change of mind (privacy page)
+      document.querySelectorAll('[data-consent-reset]').forEach(function (b) {
+        b.addEventListener('click', function () { store(KEY, null); box.hidden = false; box.querySelector('button').focus(); });
+      });
+    })();
+  </script>
+)}

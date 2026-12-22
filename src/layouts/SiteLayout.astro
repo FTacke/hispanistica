@@ -1,10 +1,11 @@
 ---
 /**
  * Layout of the Hispanistica site (Editorial Academic design): five-item main navigation, wordmark to the home
- * page, light/dark mode, minimal footer. Replaces the former Base layout; keeps its theme storage key and analytics hook.
+ * page, light/dark mode, minimal footer. Replaces the former Base layout; keeps its theme storage key.
  */
 import '../styles/academic.css';
 import RecencyScript from '../components/RecencyScript.astro';
+import Statistics from '../components/Statistics.astro';
 import { getNotes } from '../lib/notes';
 import { nav, profile, profileUrls, type NavId } from '../data/site';
 
@@ -50,18 +51,6 @@ const menu = nav.filter((n) => n.id !== 'notes' || hasNotes);
         } catch (e) {}
       })();
     </script>
-    <script is:inline>
-      (function () {
-        var host = window.location.hostname;
-        if (host === 'hispanistica.com' || host === 'www.hispanistica.com') {
-          var script = document.createElement('script');
-          script.async = true;
-          script.src = 'https://gc.zgo.at/count.js';
-          script.setAttribute('data-goatcounter', 'https://hispanistica.goatcounter.com/count');
-          document.head.appendChild(script);
-        }
-      })();
-    </script>
   </head>
   <body class="ed">
     <a class="skip" href="#main">Skip to main content</a>
@@ -88,13 +77,13 @@ const menu = nav.filter((n) => n.id !== 'notes' || hasNotes);
           <a href={`mailto:${profile.email}`}>E-mail</a>
           <a href={profileUrls.orcid}>ORCID</a>
           <a href={profileUrls.github}>GitHub</a>
-          <a href="/approach/">Approach</a>
           <a href="/impressum/">Imprint</a>
           <a href="/datenschutz/">Privacy</a>
         </span>
       </div>
     </footer>
     <RecencyScript />
+    <Statistics />
     <script is:inline>
       (function () {
         var b = document.getElementById('theme-toggle');

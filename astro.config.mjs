@@ -8,7 +8,9 @@ export default defineConfig({
   redirects: {
     '/projects/corapan-pilot': '/projects/corapan/',
     // short address printed in the Games.Hispanistica web app
-    '/games': '/projects/games/'
+    '/games': '/projects/games/',
+    // the former Approach page is part of the Research page
+    '/approach': '/research/'
   },
   // Pages that carry noindex stay out of the sitemap (the privacy page is a draft awaiting legal review).
   integrations: [sitemap({ filter: (page) => !page.endsWith('/datenschutz/') })],

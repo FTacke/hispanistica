@@ -21,17 +21,17 @@ Works with more than one theme: 21; works without theme: 0.
 
 | # | Year | Type (ORCID native) | Work | Themes | Projects | Open access |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 2026 | Chapter (book-chapter) | Einleitung | Linguistics & Education | linguistik | open (manual, unverified) |
-| 2 | 2026 | Edited volume (book) | Linguistik im Spanischunterricht. Ein digitales Lehrbuch für (angehende) Lehrkräfte — 10.17192/openumr/598 | Linguistics & Education | linguistik | open (manual, unverified) |
-| 3 | 2026 | Research data (data-set) | Corpus Radiofónico Panhispánico (CO.RA.PAN) — 10.5281/zenodo.15360942 | Digital & Corpus Linguistics; Variation & Standardization | corapan | unknown |
-| 4 | 2026 | Chapter (book-chapter) | Minority languages and democracy in Germany and Spain. Current trends in applying the European Charter for … — 10.4324/9781003629078-9 | Language Policy, Ideologies & Minority Languages | — | no open copy found |
-| 5 | 2026 | Review (book-review) | Rezension zu Große, Sybille (2026): Sprachnorm und Sprachnormierung im Französischen. Berlin/Boston: De Gru… — 10.17118/11143/25719 | Variation & Standardization | — | open (gold) |
-| 6 | 2026 | Review (book-review) | Rezension zu Sinner, Carsten/Pla Colomer, Francisco Pedro/Valman, Giselle (eds.): Contradicciones, incohere… | Variation & Standardization; Phonetics & Phonology | — | unknown (no DOI) |
+| 1 | 2026 | Review (book-review) | Reseña de Sinner, Carsten; Pla Colomer, Francisco Pedro y Valman, Giselle (eds.). 2026. Contradicciones, in… — 10.36950/elies.2026.51.2.11 | Variation & Standardization; Phonetics & Phonology | — | unknown |
+| 2 | 2026 | Review (book-review) | Rezension zu Große, Sybille (2026): Sprachnorm und Sprachnormierung im Französischen. Berlin/Boston: De Gru… — 10.17118/11143/25719 | Variation & Standardization | — | open (gold) |
+| 3 | 2026 | Chapter (book-chapter) | Einleitung | Linguistics & Education | linguistik | open (manual, unverified) |
+| 4 | 2026 | Edited volume (book) | Linguistik im Spanischunterricht. Ein digitales Lehrbuch für (angehende) Lehrkräfte — 10.17192/openumr/598 | Linguistics & Education | linguistik | open (manual, unverified) |
+| 5 | 2026 | Research data (data-set) | Corpus Radiofónico Panhispánico (CO.RA.PAN) — 10.5281/zenodo.15360942 | Digital & Corpus Linguistics; Variation & Standardization | corapan | unknown |
+| 6 | 2026 | Chapter (book-chapter) | Minority languages and democracy in Germany and Spain. Current trends in applying the European Charter for … — 10.4324/9781003629078-9 | Language Policy, Ideologies & Minority Languages | — | no open copy found |
 | 7 | 2025 | Chapter (book-chapter) | A corpus-driven approach to emerging national standard varieties in Spanish: The Corpus Radiofónico Panhisp… | Variation & Standardization; Digital & Corpus Linguistics | corapan, dfg-pluricentricity | unknown (no DOI) |
 | 8 | 2025 | Chapter (book-chapter) | Language and Space — 10.1515/9783110686593-005 | Language & Space | — | no open copy found |
 | 9 | 2024 | Chapter (book-chapter) | Constructions and discourse traditions across languages. The case of stage directions — 10.14220/9783737016698.361 | Grammar, Cognition & Discourse | — | no open copy found |
-| 10 | 2024 | Chapter (book-chapter) | Die Rekonfiguration und Modernisierung romanischer Standardsprachen: Zu einem doppelten Paradigmenwechsel i… | Variation & Standardization; Historical Linguistics | dfg-pluricentricity | unknown (no DOI) |
-| 11 | 2024 | Edited volume (journal-issue) | Informal Standardization and the Regionalization of Language Norms | Variation & Standardization | dfg-pluricentricity | open (manual, unverified) |
+| 10 | 2024 | Chapter (book-chapter) | Die Rekonfiguration und Modernisierung romanischer Standardsprachen: Zu einem doppelten Paradigmenwechsel i… | Variation & Standardization; Historical Linguistics | — | unknown (no DOI) |
+| 11 | 2024 | Edited volume (journal-issue) | Informal Standardization and the Regionalization of Language Norms | Variation & Standardization | — | open (manual, unverified) |
 | 12 | 2024 | Chapter (book-chapter) | Konstruktion und Kontext. Zum Begriff der Konstruktion und zur Rolle der Pragmatik — 10.14220/9783737016698.125 | Grammar, Cognition & Discourse | — | no open copy found |
 | 13 | 2024 | Edited volume (book) | Konstruktionen, Kontexte, Gattungen. Constructions, Contexts, Genres — 10.14220/9783737016698 | Grammar, Cognition & Discourse | — | no open copy found |
 | 14 | 2024 | Research data (data-set) | MAR.ELE – Corpus sobre la pronunciación del español por aprendientes de ELE en Marburg — 10.5281/zenodo.15373537 | Digital & Corpus Linguistics; Linguistics & Education; Phonetics & Phonology | marele | unknown |
@@ -85,7 +85,7 @@ Works with more than one theme: 21; works without theme: 0.
 | 62 | 2012 | Chapter (book-chapter) | Schweiz (Schweizerische Eidgenossenschaft) — 10.1515/9783110240849.265 | Language Policy, Ideologies & Minority Languages | — | no open copy found |
 | 63 | 2012 | Chapter (book-chapter) | Slowenien (Republika Slovenija) — 10.1515/9783110240849.319 | Language Policy, Ideologies & Minority Languages | — | no open copy found |
 | 64 | 2012 | Chapter (book-chapter) | Spanien (Reino de España) — 10.1515/9783110240849.335 | Language Policy, Ideologies & Minority Languages | — | no open copy found |
-| 65 | 2011 | Journal article (journal-article) | Plurizentrik und normativer Diskurs in der Nueva gramática de la lengua española — 10.3196/003581211796029376 | Variation & Standardization | dfg-pluricentricity | no open copy found |
+| 65 | 2011 | Journal article (journal-article) | Plurizentrik und normativer Diskurs in der Nueva gramática de la lengua española — 10.3196/003581211796029376 | Variation & Standardization | — | no open copy found |
 | 66 | 2011 | Review (book-review) | Rezension zu Clara Curell Aguilà: Diccionario de galicismos del español peninsular contemporáneo (Bibliothè… — 10.3196/003581211798716993 | Historical Linguistics | — | no open copy found |
 
 ## Assignments to look at first (uncertain)

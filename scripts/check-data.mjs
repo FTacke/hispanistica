@@ -97,7 +97,7 @@ for (const n of notes) {
 
 /* talks */
 const talks = (await load('data/editorial/talks.json', false))?.talks ?? [];
-const talkReport = checkTalks(talks, themes);
+const talkReport = checkTalks(talks, themes, undefined, site.slugs);
 errors.push(...talkReport.errors);
 warnings.push(...talkReport.warnings);
 

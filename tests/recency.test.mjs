@@ -77,9 +77,9 @@ const script = /<script is:inline>([\s\S]*?)<\/script>/.exec(component)?.[1];
 const node = (from, until) => ({ hidden: null, getAttribute: (n) => ({ 'data-from': from, 'data-until': until })[n] });
 
 /** Run the script at noon UTC of `day` (the same date in Europe/Berlin). */
-function browse(day, { marks = [], after = [], entries = [], max = { talk: 2, work: 3 } }) {
+function browse(day, { marks = [], after = [], entries = [], needs = [], max = { talk: 2, work: 3 } }) {
   const list = { getAttribute: (n) => String(max[n.replace('data-max-', '')]), querySelectorAll: () => entries };
-  const block = { hidden: null, querySelector: () => list };
+  const block = { hidden: null, querySelector: () => list, querySelectorAll: () => needs };
   class FixedDate extends Date { constructor() { super(`${day}T12:00:00Z`); } }
   const found = { '[data-while]': marks, '[data-after]': after, '[data-updates]': [block] };
   runInNewContext(script, { Date: FixedDate, Intl, document: { querySelectorAll: (s) => found[s] } });
@@ -104,4 +104,15 @@ test('in the browser: at most `max` current entries per group, and no block with
   list = entries();
   block = browse('2027-09-01', { entries: list });
   assert.equal(block.hidden, true);
+});
+
+test('in the browser: the Research Notes link shows only while a note is listed', () => {
+  const link = { hidden: null, getAttribute: () => 'note' };
+  const note = node('2026-04-01', '2027-02-01');
+  const get = note.getAttribute;
+  note.getAttribute = (a) => ({ 'data-group': 'work', 'data-kind': 'note' })[a] ?? get(a);
+  browse('2026-08-01', { entries: [note], needs: [link] });
+  assert.equal(link.hidden, false);
+  browse('2027-08-01', { entries: [note], needs: [link] });
+  assert.equal(link.hidden, true);
 });

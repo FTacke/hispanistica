@@ -23,7 +23,10 @@ export interface Talk {
   coSpeakers?: string[];
   /** given repeatedly; only the first date and the last year are known */
   recurrence?: { frequency: 'annual'; untilYear: number };
+  /** research lines, shared with the publications */
   topics: string[];
+  /** slugs of the projects the talk belongs to */
+  projects?: string[];
   /** web address or site path (also a future HTML presentation of the site) */
   links?: { slides?: string; video?: string; website?: string };
 }
@@ -45,9 +48,9 @@ export function dateLabel(t: Pick<Talk, 'date' | 'dateEnd'>, withYear = false): 
   return withYear ? `${label} ${(end ?? t.date).slice(0, 4)}` : label;
 }
 
-/** Event, then institution and place. */
+/** Event, then institution and place; a line never starts with the dot. */
 export const venue = (t: Pick<Talk, 'event' | 'institution' | 'location' | 'mode'>) =>
-  [t.event, [t.institution, t.location].filter(Boolean).join(', '), t.mode === 'online' ? 'Online' : ''].filter(Boolean).join(' · ');
+  [t.event, [t.institution, t.location].filter(Boolean).join(', '), t.mode === 'online' ? 'Online' : ''].filter(Boolean).join('\u00a0· ');
 
 /** Cancelled talks are not shown anywhere; newest first. */
 export const listed = <T extends Pick<Talk, 'status' | 'date' | 'title'>>(talks: T[]) =>
@@ -61,3 +64,10 @@ const nextDay = (iso: string) => new Date(Date.parse(`${iso}T00:00:00Z`) + 864e5
  */
 export const upcomingWindow = (t: Pick<Talk, 'date' | 'dateEnd' | 'status'>): Window | null =>
   t.status === 'scheduled' ? { from: '0000-01-01', until: nextDay(t.dateEnd ?? t.date) } : null;
+
+/** Titles may mark object language and titles of works with *asterisks*; nothing else is markup. */
+export function titleParts(title: string): { text: string; italic: boolean }[] {
+  return title.split(/\*([^*]+)\*/).map((text, i) => ({ text, italic: i % 2 === 1 })).filter((p) => p.text);
+}
+/** The title without markup, for metadata, search and exports. */
+export const plainTitle = (title: string) => titleParts(title).map((p) => p.text).join('');

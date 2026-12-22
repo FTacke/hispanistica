@@ -460,9 +460,10 @@ figure.fig svg { display: block; width: 100%; height: auto; overflow: visible; }
 .lines h3 { font-size: 1.35rem; font-weight: 600; margin-bottom: .5rem; }
 .lines p { color: var(--text-2); margin: 0; font-size: 1.02rem; max-width: var(--measure); }
 .rel { font-family: var(--sans); font-size: .93rem; color: var(--text-2); }
-.rel ul { list-style: none; margin: 0 0 .9rem; padding: 0; }
+.ed .rel h4 { font-family: var(--sans); font-size: .78rem; font-weight: 600; letter-spacing: .11em; text-transform: uppercase; color: var(--muted); margin: 0 0 .5rem; }
+.rel ul { list-style: none; margin: 0; padding: 0; }
+.ed .rel ul + h4 { margin-top: 1.5rem; }
 .rel li { margin-bottom: .4rem; line-height: 1.4; }
-.rel .rel-more { margin: 0; font-weight: 500; }
 @media (min-width: 52rem) { .rel { padding-top: .35rem; } }
 
 /* publications: filters, entries, metadata line */
@@ -482,17 +483,23 @@ figure.fig svg { display: block; width: 100%; height: auto; overflow: visible; }
 .chip button { color: var(--muted); font-size: 1.05rem; line-height: 1; background: none; border: 0; cursor: pointer; padding: 0; }
 .result-line { font-family: var(--sans); font-size: .88rem; color: var(--muted); margin: 0 0 .5rem; }
 .pubs .cite { margin-bottom: .3rem; }
-.pubs .meta { font-family: var(--sans); font-size: .85rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: center; }
-.pubs .meta .type { font-weight: 600; color: var(--text-2); }
-.pubs .meta a { color: var(--muted); text-decoration-color: var(--rule-strong); }
-.pubs .meta a:hover { color: var(--accent-ink); }
+/* running text: status marks side by side, then fields separated by a middle dot that stays at the end of a line */
+.metaline { font-family: var(--sans); font-size: .85rem; font-style: normal; line-height: 1.75; color: var(--muted); }
+.metaline .pills > * { margin-right: .35rem; }
+.metaline .pills + .m { margin-left: .2rem; }
+.metaline .m:has(~ .m:not([hidden]))::after { content: '\00a0· '; font-weight: 400; color: var(--muted); }
+.metaline details { display: inline-block; vertical-align: top; }
+.metaline details[open] { display: block; }
+.metaline .type { font-weight: 600; color: var(--text-2); }
+.ed .metaline a { color: var(--muted); text-decoration-color: var(--rule-strong); }
+.ed .metaline a:hover { color: var(--accent-ink); }
 .oa-pill, .new-pill { display: inline-block; font-size: .78rem; line-height: 1.4; padding: .05rem .6rem; border-radius: 999px; }
 .oa-pill { color: #2f5d43; background: #e3efe6; }
 .new-pill { color: #6a5016; background: #f1e6c8; }
 [data-theme='dark'] .new-pill { color: #e2cf9c; background: #383019; }
 [data-theme='dark'] .oa-pill { color: #b6d9c3; background: #23372b; }
 .pubs summary { color: var(--muted); }
-.pubs--compact .meta details { display: none; }
+.pubs--compact .metaline details { display: none; }
 .source-line { font-family: var(--sans); font-size: .88rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 1.1rem; margin: 2.5rem 0 0; }
 .team li { margin-bottom: .2rem; }
 .filters .facet > button { font: inherit; font-family: var(--sans); font-size: .93rem; background: none; border: 0; border-bottom: 1px solid transparent; padding: .15rem 0; color: var(--text-2); cursor: pointer; }
@@ -510,9 +517,30 @@ figure.fig svg { display: block; width: 100%; height: auto; overflow: visible; }
 .releases li ~ li { border-top: 1px solid var(--rule); }
 .access-pill { display: inline-block; font-size: .78rem; line-height: 1.4; padding: .05rem .6rem; border-radius: 999px; color: var(--text-2); background: var(--bg-soft); box-shadow: inset 0 0 0 1px var(--rule); }
 
-/* talks: title, venue line, then date and format as in the publication list */
-.talk .where { font-family: var(--sans); font-size: .9rem; line-height: 1.45; color: var(--text-2); margin: 0 0 .3rem; }
+/* talks: title and one metadata line, as in the publication list */
 .upcoming-pill { display: inline-block; font-family: var(--sans); font-size: .78rem; font-weight: 400; line-height: 1.4; padding: .05rem .6rem; border-radius: 999px; color: #35507c; background: #e4e9f4; }
 [data-theme='dark'] .upcoming-pill { color: #c0cfee; background: #252f47; }
-.recent .upcoming-pill { margin-right: .6rem; }
-.block-d h2 .h-links { display: inline-flex; gap: 1.5rem; }
+.block-d h2.h-link { flex-wrap: wrap; row-gap: .5rem; }
+.block-d h2 .h-links { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; gap: .4rem 1.5rem; }
+.recent .metaline, .notes .metaline, .updates .metaline { margin-top: .25rem; }
+
+/* legal pages: the reading frame of the project pages */
+.legal h2:first-of-type { margin-top: 0; }
+.legal .format-note { margin-bottom: 2rem; }
+.text-button { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+
+/* question before visits are counted (mode "consent") */
+.consent { position: fixed; z-index: 20; left: var(--gutter); right: var(--gutter); bottom: 1rem; max-width: 34rem; margin-inline: auto; background: var(--surface); border: 1px solid var(--rule-strong); border-radius: 6px; padding: .9rem 1.1rem; font-family: var(--sans); font-size: .9rem; line-height: 1.5; color: var(--text-2); box-shadow: 0 6px 24px rgb(0 0 0 / .14); }
+.consent p { margin: 0; }
+.consent .consent-actions { display: flex; gap: .75rem; margin-top: .7rem; }
+.consent button { font: inherit; font-weight: 600; color: var(--text); background: none; border: 1px solid var(--rule-strong); border-radius: 999px; padding: .2rem 1rem; cursor: pointer; }
+.consent button:hover { border-color: var(--accent); }
+
+/* project pages: rubrics inside "Related work" */
+.ed .detail h3.rubric { font-family: var(--sans); font-size: .78rem; font-weight: 600; letter-spacing: .11em; text-transform: uppercase; color: var(--muted); margin: 1.5rem 0 .75rem; }
+
+/* second publications, reprints, translations: a quiet line below the metadata; italics inside italic titles stand upright */
+.pubs .bibnote { font-family: var(--sans); font-size: .85rem; line-height: 1.5; color: var(--muted); margin: .2rem 0 0; }
+.ed .pubs .bibnote a { color: var(--muted); text-decoration-color: var(--rule-strong); }
+.ed .pubs .bibnote a:hover { color: var(--accent-ink); }
+.pubs .cite i.t i { font-style: normal; }

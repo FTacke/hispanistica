@@ -66,14 +66,21 @@ All talks live in `data/editorial/talks.json`; the Talks page and "Updates" read
 }
 ```
 
+* `title`: the original wording. Mark object language, examples and titles of works with `*asterisks*` (rendered in
+  italics, removed where plain text is needed); quotations in «…», nested ‹…›. No other markup.
 * `type`: `keynote`, `plenary-talk`, `invited-talk` (these three are named on the page), `conference-talk`,
   `workshop-talk`, `lecture`, `talk`.
+  `invited-talk`: on invitation, in a colloquium, lecture series or research seminar of another university than your
+  own at the time. Do not assume an invitation.
 * `status`: `scheduled` while announced. **After the date, set it to `held`** (until then the entry says "announced",
   and `npm run data:check` warns). `cancelled` keeps the entry out of the site. Postponed: change `date`.
 * `dateEnd`: only for an event of several days of which the day of the talk is not recorded.
 * Optional: `coSpeakers` (list), `mode: "online"`, `recurrence: { "frequency": "annual", "untilYear": 2022 }`,
   `links: { "slides": "…", "video": "…", "website": "…" }` (https address or a path of this site).
-* `topics`: ids from `data/editorial/themes.json`, shared with the publications. Only topics with a talk appear in the
+* `projects` (optional): project slugs, only where the talk belongs to the project. It then appears under "Related work"
+  on the project page and in `/talks/?project=<slug>`.
+* `topics`: ids from `data/editorial/themes.json`, shared with the publications. The Research page links both lists
+  filtered by the topics of a research line (`areas` in `site.ts`). Only topics with a talk appear in the
   filter. Deep link: `/talks/?topic=language-space` (several: comma-separated).
 
 ## 4. Update or add a project
@@ -86,8 +93,8 @@ All talks live in `data/editorial/talks.json`; the Talks page and "Updates" read
 1. Entry in `projects` (`slug`, `name`, `card`, `group`, `href`, optional `links`, and `img` or `tile`).
 2. Page `src/pages/projects/<slug>.astro` using `<ProjectLayout slug="…">` and, for external links, `<ProjectLinks slug="…" />`.
    Videos go into `media` and are placed with `<ProjectLinks slug="…" media />`. `ProjectLayout` takes `subtitle` (small
-   heading under the logo) and `hideData` (the page links its data records itself, so they are not listed again under
-   Publications).
+   heading under the logo). What a project page leaves out under "Related work" is set in the registry
+   (`related: { talks: false, data: false }`); the assignments in the data stay as they are.
 3. Logo: image of ratio about 2.7 : 1 in `public/img/projects/`, or a variant in `src/components/TypoBanner.astro`.
 4. Where it belongs, add the slug to a research line (`areas` in `site.ts`). The Projects page lists it by its group;
    the Teaching page shows the `teaching` group

@@ -35,7 +35,7 @@ A research note is a short, citable text with a single column. Paragraphs, headi
   <div class="plate">
     <span class="flag">Illustrative data</span>
     <p class="ftitle">Figure 2 · Made-up bar chart</p>
-    <p class="fsub">Invented shares, inline SVG in the theme colours</p>
+    <p class="fsub">Invented shares, inline SVG in the theme colors</p>
     <svg viewBox="0 0 400 118" role="img" aria-label="Invented bar chart: country A 30 per cent, country B 68 per cent, country C 48 per cent" style="font-family:var(--sans);font-size:13px">
       <g style="fill:var(--text-2)"><text x="0" y="24">A</text><text x="0" y="62">B</text><text x="0" y="100">C</text></g>
       <g style="fill:var(--accent)"><rect x="22" y="10" width="102" height="20"></rect><rect x="22" y="48" width="231" height="20"></rect><rect x="22" y="86" width="163" height="20"></rect></g>
@@ -56,7 +56,7 @@ A research note is a short, citable text with a single column. Paragraphs, headi
       <g style="fill:var(--text)" text-anchor="middle"><text x="34" y="39">A · 1</text><text x="98" y="39">B · 2</text><text x="98" y="103">C · 1</text><text x="162" y="103">D · 2</text><text x="34" y="103">E · 2</text></g>
     </svg>
   </div>
-  <figcaption><b>Figure 3.</b> A map states its categories in the labels, not by colour alone. Source: invented.</figcaption>
+  <figcaption><b>Figure 3.</b> A map states its categories in the labels, not by color alone. Source: invented.</figcaption>
 </figure>
 
 ## Sources
