@@ -1,0 +1,78 @@
+# Weekly refresh of the publication data (ORCID, open access). See docs/orcid-sync.md.
+# Commits to main only if data/ changed and all checks pass, then deploys that commit.
+# Optional repository secrets: UNPAYWALL_EMAIL (without it the open-access lookup is skipped) and
+# ORCID_API_TOKEN (without it the ORCID API is read anonymously).
+name: Data sync
+
+on:
+  schedule:
+    - cron: '23 4 * * 1' # Mondays, 04:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: data-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+
+      - name: Synchronise ORCID
+        run: npm run orcid:sync
+        env:
+          ORCID_API_TOKEN: ${{ secrets.ORCID_API_TOKEN }}
+
+      # The script skips itself with a notice when the secret is not set.
+      - name: Look up open access
+        run: npm run oa:sync
+        env:
+          UNPAYWALL_EMAIL: ${{ secrets.UNPAYWALL_EMAIL }}
+
+      - name: Validate
+        run: npm run release:check
+
+      - name: Commit changed data
+        id: commit
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git add --all -- data
+          if git diff --cached --quiet; then
+            echo 'No data changes, nothing to commit.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email= commit -m 'data: refresh publication data'
+          git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "Committed $(git rev-parse --short HEAD); deploying." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Report failure
+        if: failure()
+        run: echo '**Data sync failed. Nothing was committed or deployed; see the failed step above.**' >> "$GITHUB_STEP_SUMMARY"
+
+  deploy:
+    needs: sync
+    if: needs.sync.outputs.sha != ''
+    permissions:
+      contents: write
+    uses: ./.github/workflows/deploy.yml
+    with:
+      ref: ${{ needs.sync.outputs.sha }}

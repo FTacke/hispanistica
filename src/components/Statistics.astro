@@ -1,0 +1,30 @@
+---
+/**
+ * Visit counting with GoatCounter, without its script, used only in mode "direct" (currently off, see
+ * docs/privacy.md). The page itself would request the count address, so only what is built here leaves the browser:
+ * the page path (no query, no fragment) and the host name of a referring website. Not sent: query parameters, title,
+ * screen size. IP address and browser identification reach the service with any request. Nothing is sent on other
+ * hosts than the live ones.
+ */
+import { statistics } from '../data/privacy';
+---
+{statistics.mode === 'direct' && (
+  <script is:inline data-endpoint={statistics.endpoint} data-hosts={statistics.hosts.join(' ')}>
+    (function () {
+      var cfg = document.currentScript.dataset;
+      var hosts = cfg.hosts.split(' ');
+      // skipgc is GoatCounter's own switch for excluding one's own visits
+      var skip = false;
+      try { skip = localStorage.getItem('skipgc') === 't'; } catch (e) {}
+      if (hosts.indexOf(location.hostname) === -1 || skip || window.top !== window || navigator.webdriver || document.visibilityState === 'prerender') return;
+      var ref = '';
+      try {
+        var r = new URL(document.referrer);
+        if ((r.protocol === 'https:' || r.protocol === 'http:') && hosts.indexOf(r.hostname) === -1) ref = r.hostname;
+      } catch (e) {}
+      var img = new Image();
+      img.referrerPolicy = 'no-referrer';
+      img.src = cfg.endpoint + '?p=' + encodeURIComponent(location.pathname) + (ref ? '&r=' + encodeURIComponent(ref) : '') + '&rnd=' + Math.random().toString(36).slice(2, 8);
+    })();
+  </script>
+)}

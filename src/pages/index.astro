@@ -1,46 +1,112 @@
 ---
-/**
- * Homepage
- * 
- * Landing page with hero section and three equal project cards.
- */
+/** Home: reduced personal profile (portrait, affiliations, links, short biography) and a small "Updates" block. */
+import SiteLayout from '../layouts/SiteLayout.astro';
+import MetaLine from '../components/MetaLine.astro';
+import TalkTitle from '../components/TalkTitle.astro';
+import { profile as p, bio, recentPriority, recentExclude, recentMax, upcomingMax, projectName } from '../data/site';
+import { publications, pubHref, typeLabels } from '../data/publications';
+import { oaDetail } from '../data/oa';
+import { bibContext } from '../lib/context';
+import { talks, talkHref } from '../data/talks';
+import { formatLabels, dateLabel, upcomingWindow, venue } from '../lib/talks';
+import { berlinDay, isCurrent, isSecondary, recentCandidates, type Candidate, type Window } from '../lib/recency';
+import { getNotes, kindLabel, noteWindow } from '../lib/notes';
 
-import Base from '../layouts/Base.astro';
-import Nav from '../components/Nav.astro';
-import Card from '../components/Card.astro';
-import Footer from '../components/Footer.astro';
-import { projectLinks, siteProjects } from '../config/links';
+/* Everything shown here comes from the same sources as the overview pages; nothing is maintained for the home page. */
+interface Update {
+  group: 'talk' | 'work';
+  kind: 'talk' | 'publication' | 'note';
+  window: Window;
+  when: string;
+  title: string;
+  href: string;
+  type?: string;
+  context?: string;
+  /** journal or volume titles are set in italics */
+  italicContext?: boolean;
+  openAccess?: string;
+}
+type Entry = Candidate & Omit<Update, 'group' | 'window'>;
+const works = publications.map<Entry>((x) => ({
+  id: x.id, window: x.window, secondary: isSecondary(x.type, x.title), kind: 'publication',
+  when: String(x.year), title: x.titleMarkup ?? x.title, href: pubHref(x) ?? `/publications/#${x.anchor}`,
+  type: typeLabels[x.type], context: bibContext(x)?.text, italicContext: bibContext(x)?.italic,
+  openAccess: x.oa.state === 'open' ? oaDetail(x.oa) : undefined
+}));
+// research notes join when they are selected (front matter `featured: true`)
+const notes = (await getNotes({ publishedOnly: true })).filter((n) => n.data.featured).map<Entry>((n) => ({
+  id: `notes/${n.id}`, featured: true, kind: 'note', window: noteWindow(n),
+  when: String(n.data.date.getUTCFullYear()), title: n.data.title, href: `/notes/${n.id}/`,
+  type: kindLabel[n.data.kind], context: n.data.projects.map(projectName).join(', ') || undefined
+}));
+
+const today = berlinDay(new Date());
+// announced talks first, the next one at the top
+const upcoming: Update[] = [...talks].reverse().flatMap((t) => {
+  const window = upcomingWindow(t);
+  if (!window || today >= window.until || recentExclude.includes(`talks/${t.id}`)) return [];
+  return [{ group: 'talk' as const, kind: 'talk' as const, window, when: dateLabel(t, true), title: t.title, href: talkHref(t), type: formatLabels[t.type], context: venue(t) }];
+});
+const recent: Update[] = recentCandidates([...works, ...notes], today, { priority: recentPriority, exclude: recentExclude })
+  .map((r) => ({ ...r, group: 'work' as const, window: r.window }));
+
+const max = { talk: upcomingMax, work: recentMax };
+const used = { talk: 0, work: 0 };
+const updates = [...upcoming, ...recent].map((u) => {
+  const shown = used[u.group] < max[u.group] && isCurrent(u.window, today);
+  if (shown) used[u.group]++;
+  return { ...u, shown };
+});
 ---
-
-<Base>
-  <Nav />
-  
-  <main>
-    <section class="hero container">
-      <img 
-        src="/hispanistica-logo.png" 
-        alt="Hispanistica Logo" 
-        class="logo logo--home"
-        style="margin: 0 auto var(--space-6);"
-      />
-      <p class="hero__text">Hispanistica documents Digital Humanities projects in Hispanic linguistics at Philipps University of Marburg, highlighting their technical foundations, versioned development workflows, and adherence to FAIR principles. It provides an overview of research infrastructures, corpora, and digital teaching tools developed by <a href={projectLinks.general.felixTacke} target="_blank" rel="noopener noreferrer">Felix Tacke</a>.</p>
-    </section>
-    
-    <section class="container">
-      <div class="card-grid">
-        {siteProjects.map(project => (
-          <Card 
-            title={project.title}
-            logoSrc={project.logoSrc}
-            logoAlt={project.logoAlt}
-            description={project.description}
-            href={project.href}
-          />
-        ))}
+<SiteLayout description="Felix Tacke, Professor of Hispanic Linguistics at Marburg University: research, teaching, projects and publications.">
+  <div class="wrap"><div class="col-d">
+    <section class="id-d" aria-label="Profile">
+      <img class="avatar" src={p.photo} alt={p.photoAlt} width="280" height="280" />
+      <div class="who">
+        <h1>{p.name}</h1>
+        <p class="role">{p.title}</p>
+      </div>
+      <div class="rest">
+        <p class="uni">{p.university}</p>
+        <ul class="aff">
+          {p.affiliations.map((a) => <li><a href={a.href}>{a.label}</a></li>)}
+        </ul>
+        <p class="id-links">
+          {p.links.map((l, i) => <span>{i > 0 && <span class="sep" aria-hidden="true">·</span>}<a href={l.href}>{l.label}</a></span>)}
+        </p>
+        <p class="id-mail"><a href={`mailto:${p.email}`}>{p.email}</a></p>
       </div>
     </section>
 
-  </main>
-  
-  <Footer />
-</Base>
+    <section class="block-d" aria-labelledby="bio-h">
+      <h2 id="bio-h">Short biography</h2>
+      <p class="bio">{bio}</p>
+    </section>
+
+    {updates.length > 0 && (
+      <section class="block-d" aria-labelledby="updates-h" data-updates hidden={!updates.some((u) => u.shown)}>
+        <h2 id="updates-h" class="h-link">
+          Updates
+          <span class="h-links">
+            <a href="/publications/">Publications →</a>
+            <a href="/talks/">Talks →</a>
+            {updates.some((u) => u.kind === 'note') && <a href="/notes/" data-needs="note" hidden={!updates.some((u) => u.shown && u.kind === 'note')}>Research Notes →</a>}
+          </span>
+        </h2>
+        <ul class="recent" data-max-talk={max.talk} data-max-work={max.work}>
+          {updates.map((u) => (
+            <li data-group={u.group} data-kind={u.kind} data-from={u.window.from} data-until={u.window.until} hidden={!u.shown}>
+              <span class="when">{u.when}</span>
+              <div>
+                <a href={u.href}><TalkTitle title={u.title} /></a>
+                <MetaLine status={{ kind: u.kind === 'talk' ? 'upcoming' : 'new', window: u.window, today }} type={u.type} openAccess={u.openAccess}>
+                  <Fragment slot="context">{u.context && <span class="m">{u.italicContext ? <i>{u.context}</i> : u.context}</span>}</Fragment>
+                </MetaLine>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div></div>
+</SiteLayout>

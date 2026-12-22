@@ -1,34 +1,49 @@
-﻿name: Deploy Astro to GitHub Pages
+# Builds main and publishes dist/ to the gh-pages branch (the GitHub Pages source). Only ever runs for main.
+name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   workflow_dispatch:
+  # Used by data-sync.yml: its commit is pushed with GITHUB_TOKEN, which does not trigger the push event.
+  workflow_call:
+    inputs:
+      ref:
+        description: Commit on main to build and publish
+        required: true
+        type: string
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
 
 jobs:
   build-and-deploy:
+    # A manual run started from another branch is skipped.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
         with:
-          node-version: 20
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build with Astro
-        run: npm run build
-
-      - name: Deploy to gh-pages
-        uses: peaceiris/actions-gh-pages@v4
+          ref: ${{ inputs.ref || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # Includes the build; nothing is published if any check fails.
+      - run: npm run release:check
+      # Owner decisions that must be recorded before anything goes public (privacy statement).
+      - run: node scripts/check-release-approval.mjs
+      # Third-party action with write access: pinned to the commit of v4.1.0.
+      - uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist

@@ -1,0 +1,831 @@
+{
+  "_readme": "Canonical list of talks, maintained by hand (docs/content-guide.md). `date`/`dateEnd` are ISO days; with `dateEnd` the event ran over that range and the day of the talk is not recorded. `status`: held, scheduled (announced, not yet confirmed as held) or cancelled (kept, not shown). `topics` are ids from themes.json. Optional `links`: {slides, video, website}. `title` may mark object language and titles of works with *asterisks* (no other markup); quotations use «…», nested ‹…›. `topics` place a talk in the research lines; `projects` (slugs from src/data/site.ts) only where the talk belongs to that project.",
+  "talks": [
+    {
+      "id": "2027-01-16-dia-hispanico-pronunciacion",
+      "title": "¿Por qué el español suena alemán? Retos de pronunciación y propuestas para el aula",
+      "date": "2027-01-16",
+      "type": "plenary-talk",
+      "status": "scheduled",
+      "event": "Día Hispánico",
+      "institution": "Instituto Cervantes",
+      "location": "Frankfurt am Main",
+      "topics": [
+        "phonetics-phonology",
+        "linguistics-education"
+      ],
+      "projects": [
+        "promat"
+      ]
+    },
+    {
+      "id": "2026-11-11-escuchar-oidos-linguista",
+      "title": "Escuchar con oídos de lingüista: Claves para comprender y enseñar la pronunciación del español",
+      "date": "2026-11-11",
+      "type": "invited-talk",
+      "status": "held",
+      "event": "Spanische Linguistik und Didaktik (SpLinDiD)",
+      "institution": "Georg-August-Universität Göttingen",
+      "topics": [
+        "phonetics-phonology",
+        "linguistics-education"
+      ]
+    },
+    {
+      "id": "2026-09-07-mapping-pluricentric-spanish",
+      "title": "Mapping pluricentric Spanish across borders: variant-share geographies and register-sensitive shifts",
+      "date": "2026-09-07",
+      "type": "conference-talk",
+      "status": "held",
+      "event": "SIDG XI – International Conference of the International Society for Dialectology and Geolinguistics",
+      "institution": "Philipps-Universität Marburg",
+      "topics": [
+        "variation-standardization",
+        "digital-corpus"
+      ],
+      "projects": [
+        "corapan",
+        "dfg-pluricentricity"
+      ]
+    },
+    {
+      "id": "2026-08-12-perfecto-compuesto-alfal",
+      "title": "El pretérito perfecto compuesto en el español estándar contemporáneo: Un estudio comparativo a partir de datos radiofónicos",
+      "date": "2026-08-12",
+      "type": "conference-talk",
+      "status": "held",
+      "event": "XXI Congreso Internacional de la Asociación de Lingüística y Filología de América Latina (ALFAL)",
+      "section": "Proyecto N° 1 «Estudio de la norma culta hispánica ‹Juan Lope Blanch›»",
+      "institution": "Pontificia Universidad Católica del Perú",
+      "location": "Lima",
+      "topics": [
+        "variation-standardization",
+        "digital-corpus"
+      ],
+      "projects": [
+        "corapan"
+      ]
+    },
+    {
+      "id": "2026-06-24-pronunciation-matters-rostock",
+      "title": "Das Projekt Pronunciation Matters – Lernendenaussprache des Spanischen im digitalen Fokus",
+      "date": "2026-06-24",
+      "type": "invited-talk",
+      "status": "held",
+      "event": "Rostocker Linguistisches Kolloquium (RoLiKo)",
+      "institution": "Institut für Romanistik, Universität Rostock",
+      "topics": [
+        "phonetics-phonology",
+        "linguistics-education"
+      ],
+      "projects": [
+        "promat"
+      ]
+    },
+    {
+      "id": "2026-06-17-schoene-neue-welt",
+      "title": "Schöne Neue Welt: Digitale Zugänge zur Variation des Spanischen",
+      "date": "2026-06-17",
+      "type": "invited-talk",
+      "status": "held",
+      "event": "Oberseminar Kolloquium Romanistische Linguistik",
+      "institution": "Institut für Romanistik, Friedrich-Alexander-Universität Erlangen-Nürnberg",
+      "topics": [
+        "variation-standardization",
+        "digital-corpus"
+      ],
+      "projects": [
+        "corapan"
+      ]
+    },
+    {
+      "id": "2026-06-09-listening-emerging-standards",
+      "title": "Listening to Emerging Standard Varieties: Register-Sensitive Evidence on Pluricentric Spanish",
+      "date": "2026-06-09",
+      "type": "keynote",
+      "status": "held",
+      "event": "SFB Project A09 Workshop «Register at the Interface of Socio-Geographic Variation»",
+      "institution": "CRC 1412 Register, Humboldt-Universität zu Berlin",
+      "topics": [
+        "variation-standardization",
+        "digital-corpus"
+      ],
+      "projects": [
+        "corapan",
+        "dfg-pluricentricity"
+      ]
+    },
+    {
+      "id": "2026-05-08-digitale-projekte",
+      "title": "Digitale Projekte eigenständig umsetzen",
+      "date": "2026-05-08",
+      "type": "workshop-talk",
+      "status": "held",
+      "event": "Online-Werkstattgespräch der AG Digitale Romanistik in Kooperation mit Text+",
+      "mode": "online",
+      "topics": [
+        "digital-corpus"
+      ]
+    },
+    {
+      "id": "2025-11-03-digitale-linguistik-heute",
+      "title": "Digitale Linguistik heute",
+      "date": "2025-11-03",
+      "type": "invited-talk",
+      "status": "held",
+      "event": "Kolloquium Romanistische Linguistik",
+      "institution": "Universität Leipzig",
+      "topics": [
+        "digital-corpus"
+      ]
+    },
+    {
+      "id": "2025-10-30-digitale-tools-forschung-lehre",
+      "title": "Wie baue ich digitale Tools für Forschung und Lehre?",
+      "date": "2025-10-30",
+      "type": "talk",
+      "status": "held",
+      "event": "Romanistisches Kolloquium",
+      "institution": "Institut für Romanische Philologie, Philipps-Universität Marburg",
+      "topics": [
+        "digital-corpus",
+        "linguistics-education"
+      ]
+    },
+    {
+      "id": "2024-08-23-corapan-mexico",
+      "title": "El Corpus Radiofónico Panhispánico (CO.RA.PAN): un corpus pluricéntrico para el estudio del habla de los locutores profesionales",
+      "date": "2024-08-23",
+      "type": "conference-talk",
+      "status": "held",
+      "event": "Coloquio Estudio de las hablas cultas de Hispanoamérica y España: nuevas perspectivas",
+      "institution": "Universidad Nacional Autónoma de México",
+      "location": "Mexico City",
+      "topics": [
+        "variation-standardization",
+        "digital-corpus"
+      ],
+      "projects": [
+        "corapan"
+      ]
+    },
+    {
+      "id": "2024-01-29-pluricentrica-estandardologia",
+      "title": "El español como lengua pluricéntrica y los estudios en estandardología",
+      "date": "2024-01-29",
+      "type": "invited-talk",
+      "status": "held",
+      "event": "ALPES 5: Normas lingüísticas en el mundo hispánico y lusófono",
+      "institution": "Universität Zürich / Université de Lausanne",
+      "location": "Kandersteg",
+      "topics": [
+        "variation-standardization"
+      ]
+    },
+    {
+      "id": "2023-11-15-hispanoamerikanische-aussprachenormen",
+      "title": "Die Erforschung hispanoamerikanischer Aussprachenormen. Erste Einblicke in ein Marburger Korpusprojekt",
+      "date": "2023-11-15",
+      "type": "talk",
+      "status": "held",
+      "event": "Linguistisches Kolloquium des Forschungszentrums Deutscher Sprachatlas (DSA) und des Instituts für germanistische Sprachwissenschaft (IGS)",
+      "institution": "Philipps-Universität Marburg",
+      "topics": [
+        "variation-standardization",
+        "phonetics-phonology",
+        "digital-corpus"
+      ],
+      "projects": [
+        "corapan"
+      ]
+    },
+    {
+      "id": "2023-09-29-dinamicas-s-implosiva",
+      "title": "Dinámicas pluricéntricas en las normas de pronunciación hispanoamericanas. El caso de la /s/ implosiva",
+      "date": "2023-09-29",
+      "type": "conference-talk",
+      "status": "held",
+      "event": "IX Congreso Internacional de Lingüística Hispánica",
+      "section": "Fonética y Fonología",
+      "institution": "Universität Leipzig",
+      "topics": [
+        "variation-standardization",
+        "phonetics-phonology"
+      ]
+    },
+    {
+      "id": "2022-04-22-emerging-oral-standards",
+      "title": "A corpus-driven approach to emerging oral standards in Spanish",
+      "date": "2022-04-22",
+      "type": "conference-talk",
+      "status": "held",
+      "event": "Double Standards: Codified norms and norms of usage in European languages (1600–2020)",
+      "institution": "Universität Salzburg",
+      "topics": [
+        "variation-standardization",
+        "digital-corpus"
+      ],
+      "projects": [
+        "corapan"
+      ]
+    },
+    {
+      "id": "2022-01-13-sprachnorm-emotionalitaet",
+      "title": "Sprachnorm und Emotionalität. Wandel in der Sprachpflege und Tendenzen der Restandardisierung",
+      "date": "2022-01-13",
+      "type": "conference-talk",
+      "status": "held",
+      "event": "Romanistisches Kolloquium XXXVI",
+      "mode": "online",
+      "topics": [
+        "variation-standardization",
+        "language-policy-minority"
+      ]
+    },
+    {
+      "id": "2021-11-13-sprachplanung-territorialisierung",
+      "title": "Sprachplanung als Territorialisierung. Zur Einschreibung sprachlicher Praxis in den öffentlichen Raum",
+      "date": "2021-11-13",
+      "type": "keynote",
+      "status": "held",
+      "event": "Neue Ansätze und Perspektiven zur sprachlichen Raumkonzeption und Geolinguistik",
+      "institution": "Universität Regensburg",
+      "topics": [
+        "language-policy-minority",
+        "language-space"
+      ]
+    },
+    {
+      "id": "2021-10-12-wiederholte-rede",
+      "title": "Wiederholte Rede in (früh-)neuzeitlichen Sprachlehrwerken für Deutsche. Zur Vermittlung von it. *ecco* und fr. *voici/voilà*",
+      "date": "2021-10-12",
+      "type": "conference-talk",
+      "status": "held",
+      "event": "Wiederholung und Variation. Repetitive Muster in Gesprächen der Frühen Neuzeit",
+      "institution": "Universität Kassel",
+      "location": "Hofgeismar",
+      "topics": [
+        "historical-linguistics",
+        "grammar-cognition-discourse"
+      ]
+    },
+    {
+      "id": "2021-10-06-es-war-einmal",
+      "title": "*Es war einmal …* außerhalb von Märchen",
+      "date": "2021-10-06",
+      "type": "conference-talk",
+      "status": "held",
+      "event": "Entgrenzte Konstruktionsgrammatik. Von der Grammatik zum «discourse genre» und zurück",
+      "section": "Tagung an der Universität Bonn / Sektion beim XXXVII. Romanistentag",
+      "institution": "Universität Bonn",
+      "topics": [
+        "grammar-cognition-discourse"
+      ]
+    },
+    {
+      "id": "2021-07-13-ja-la-vao",
+      "title": "*Já lá vão seis meses que…* Zur deiktisch-präsentativen Referenz auf Zeiträume im Portugiesischen",
+      "date": "2021-07-13",
+      "type": "invited-talk",
+      "status": "held",
+      "event": "Linguistisches Kolloquium der Romanistik",
+      "institution": "Universität zu Köln",
+      "topics": [
+        "grammar-cognition-discourse"
+      ]
+    },
+    {
+      "id": "2021-06-25-erlernte-expressivitaet",
+      "title": "Erlernte Expressivität. Die Vermittlung von *voici* und *voilà* in (früh-)neuzeitlichen Sprachlehrwerken",
+      "date": "2021-06-25",
+      "type": "workshop-talk",
+      "status": "held",
+      "event": "Internationales Forschungsatelier zur Geschichte der deutschen und französischen Syntax: Produzenten- und rezipientenorientierte Syntax und Semantik in Texten des 8. bis 18. Jahrhunderts",
+      "institution": "Universität Bonn",
+      "topics": [
+        "historical-linguistics",
+        "grammar-cognition-discourse"
+      ]
+    },
+    {
+      "id": "2021-01-13-veraltete-im-gegenwaertigen",
+      "title": "Das Veraltete im Gegenwärtigen. Sprachwandel und Archaismus",
+      "date": "2021-01-13",
+      "type": "invited-talk",
+      "status": "held",
+      "event": "Themen und Probleme der Sprachwissenschaft",
+      "institution": "Universität Tübingen",
+      "topics": [
+        "historical-linguistics",
+        "variation-standardization"
+      ]
+    },
+    {
+      "id": "2020-11-18-grenzenlose-grammatik",
+      "title": "Grenzenlose Grammatik. Zur Sprachtheorie der kognitiven Sprachwissenschaft",
+      "date": "2020-11-18",
+      "type": "lecture",
+      "status": "held",
+      "event": "Ringvorlesung: Neuer Wein in neuen Schläuchen. Romanische und Allgemeine Sprachwissenschaft heute",
+      "institution": "Universität Bonn",
+      "mode": "online",
+      "topics": [
+        "grammar-cognition-discourse"
+      ]
+    },
+    {
+      "id": "2020-02-06-mirative-praesentative",
+      "title": "Mirative Verwendungsweisen romanischer Präsentativkonstruktionen (*ecco*, *voici/voilà*, *he aquí*, *eis aqui*)",
+      "date": "2020-02-06",
+      "type": "conference-talk",
+      "status": "held",
+      "event": "Kolloquium LIMES 2020",
+      "institution": "Universität Mannheim",
+      "topics": [
+        "grammar-cognition-discourse"
+      ]
+    },
+    {
+      "id": "2020-01-24-narrative-muster",
+      "title": "Narrative Muster, Konstruktionen und Diskurstraditionen",
+      "date": "2020-01-24",
+      "type": "workshop-talk",
+      "status": "held",
+      "event": "Workshop Konstruktionsgrammatik II",
+      "institution": "Universität Regensburg",
+      "topics": [
+        "grammar-cognition-discourse"
+      ]
+    },
+    {
+      "id": "2020-01-15-standardisierung-21-jahrhundert",
+      "title": "Die Standardisierung der romanischen Sprachen im 21. Jahrhundert",
+      "date": "2020-01-15",
+      "type": "invited-talk",
+      "status": "held",
+      "event": "Institut für Romanistik",
+      "institution": "Universität Rostock",
+      "topics": [
+        "variation-standardization"
+      ]
+    },
+    {
+      "id": "2019-11-26-aufmerksamkeitslenkung-ueberraschung",
+      "title": "Sprachliche Aufmerksamkeitslenkung und der Ausdruck von Überraschung (nicht nur) in den romanischen Sprachen",
+      "date": "2019-11-26",
+      "type": "talk",
+      "status": "held",
+      "event": "Forum Linguistik",
+      "institution": "Universität Bonn",
+      "topics": [
+        "grammar-cognition-discourse"
+      ]
+    },
+    {
+      "id": "2019-10-01-et-soudain",
+      "title": "*Et soudain, voici que …* – Romanische Präsentative und ihre Funktionalisierung in der temporalen Diskursstruktur narrativer Texte",
+      "date": "2019-10-01",
+      "type": "conference-talk",
+      "status": "held",
+      "event": "XXXVI. Romanistentag",
+      "section": "Tempus, Aspekt und Diskursstruktur",
+      "institution": "Universität Kassel",
+      "topics": [
+        "grammar-cognition-discourse"
+      ]
+    },
+    {
+      "id": "2019-07-03-sintaxis-escenificacion",
+      "title": "La sintaxis de la escenificación. Análisis comparativo de textos narrativos medievales",
+      "date": "2019-07-03",
+      "type": "conference-talk",
+      "status": "held",
+      "event": "XXIXe Congrès international de linguistique et de philologie romanes",
+      "section": "Syntaxe",
+      "institution": "Universität Kopenhagen",
+      "topics": [
+        "historical-linguistics",
+        "grammar-cognition-discourse"
+      ]
+    },
+    {
+      "id": "2019-05-07-chut-voila",
+      "title": "*Chut ! voilà mon père qui arrive !* Über Aufmerksamkeitslenkung und Überraschung im Italienischen, Französischen und Spanischen",
+      "date": "2019-05-07",
+      "type": "invited-talk",
+      "status": "held",
+      "event": "Romanistisches Kolloquium",
+      "institution": "Philipps-Universität Marburg",
+      "topics": [
+        "grammar-cognition-discourse"
+      ]
+    },
+    {
+      "id": "2019-03-30-actos-mostracion",
+      "title": "Actos de mostración lingüísticos. Tipología y uso a través de los siglos",
+      "date": "2019-03-30",
+      "type": "conference-talk",
+      "status": "held",
+      "event": "XXII. Deutscher Hispanistentag",
+      "section": "Construcciones en español: contacto, variación y cambio",
+      "institution": "Freie Universität Berlin",
+      "topics": [
+        "grammar-cognition-discourse",
+        "historical-linguistics"
+      ]
+    },
+    {
+      "id": "2019-01-16-e-ellos-estando",
+      "title": "*E ellos estando en esto, …* Aufmerksamkeitslenkung und narrative Struktur in der romanischen Literatur des Mittelalters",
+      "date": "2019-01-16",
+      "type": "invited-talk",
+      "status": "held",
+      "event": "Romanistisches Kolloquium",
+      "institution": "Universität Würzburg",
+      "topics": [
+        "historical-linguistics",
+        "grammar-cognition-discourse"
+      ]
+    },
+    {
+      "id": "2018-08-28-estudio-construcciones",
+      "title": "El estudio de las construcciones deíctico-presentativas",
+      "date": "2018-08-28",
+      "type": "lecture",
+      "status": "held",
+      "event": "Seminar Metodología",
+      "institution": "Pontificia Universidad Católica del Perú",
+      "topics": [
+        "grammar-cognition-discourse"
+      ]
+    },
+    {
+      "id": "2018-08-23-sexismo-linguistico",
+      "title": "Sexismo lingüístico. La lengua y la sociedad",
+      "date": "2018-08-23",
+      "type": "lecture",
+      "status": "held",
+      "event": "Introducción a la lingüística",
+      "institution": "Pontificia Universidad Católica del Perú",
+      "topics": [
+        "language-policy-minority"
+      ]
+    },
+    {
+      "id": "2018-08-21-correccion-linguistica",
+      "title": "La corrección lingüística",
+      "date": "2018-08-21",
+      "type": "lecture",
+      "status": "held",
+      "event": "Introducción a la lingüística",
+      "institution": "Pontificia Universidad Católica del Perú",
+      "topics": [
+        "variation-standardization",
+        "language-policy-minority"
+      ]
+    },
+    {
+      "id": "2018-08-06-sintaxis-actos-mostracion",
+      "title": "La sintaxis de los actos de mostración y su funcionalización en castellano medieval",
+      "date": "2018-08-06",
+      "type": "conference-talk",
+      "status": "held",
+      "event": "XI Congreso Internacional de Historia de la Lengua Española",
+      "section": "Morfología y sintaxis históricas",
+      "institution": "Pontificia Universidad Católica del Perú",
+      "topics": [
+        "historical-linguistics",
+        "grammar-cognition-discourse"
+      ]
+    },
+    {
+      "id": "2017-11-28-legislacion-territorialidad",
+      "title": "Legislación y territorialidad. Lengua y espacio en las políticas lingüísticas europeas",
+      "date": "2017-11-28",
+      "type": "invited-talk",
+      "status": "held",
+      "event": "Doctoral program: Investigación en política y planificación lingüísticas",
+      "institution": "Universidad de Salamanca",
+      "topics": [
+        "language-policy-minority",
+        "language-space"
+      ]
+    },
+    {
+      "id": "2017-11-10-heos-aqui",
+      "title": "*Heos aquí, reunidos para otra clase metodológica* Estudiar la historia de las construcciones presentativas (en las lenguas románicas)",
+      "date": "2017-11-10",
+      "type": "invited-talk",
+      "status": "held",
+      "event": "Doctoral program: Investigación en sintaxis histórica",
+      "institution": "Universidad de Salamanca",
+      "topics": [
+        "historical-linguistics",
+        "grammar-cognition-discourse"
+      ]
+    },
+    {
+      "id": "2017-11-02-lengua-nacion",
+      "title": "Lengua y nación. La territorialidad lingüística y sus manifestaciones",
+      "date": "2017-11-02",
+      "type": "lecture",
+      "status": "held",
+      "event": "Introducción a la filología románica",
+      "institution": "Universidad de Salamanca",
+      "topics": [
+        "language-policy-minority",
+        "language-space"
+      ]
+    },
+    {
+      "id": "2017-10-24-telefonica-catala",
+      "title": "«Ep! Telefònica, parla’ns en CATALÀ»: Sobre la territorialidad lingüística y sus manifestaciones",
+      "date": "2017-10-24",
+      "type": "invited-talk",
+      "status": "held",
+      "event": "Cátedra de Altos Estudios del Español (Centro Internacional del Español)",
+      "institution": "Universidad de Salamanca",
+      "topics": [
+        "language-policy-minority",
+        "language-space",
+        "multilingualism-migration"
+      ]
+    },
+    {
+      "id": "2017-06-17-linguistique-cognitive",
+      "title": "«La linguistique cognitive, c’est de la linguistique tout court.» Cognitive Linguistics und romanistische Sprachwissenschaft am Beispiel der Untersuchung romanischer Präsentativkonstruktionen",
+      "date": "2017-06-17",
+      "type": "conference-talk",
+      "status": "held",
+      "event": "XXXII. Romanistisches Kolloquium",
+      "institution": "Universität Hannover",
+      "topics": [
+        "grammar-cognition-discourse"
+      ]
+    },
+    {
+      "id": "2017-02-23-ortografia-pronunciaciones",
+      "title": "La ortografía y la(s) pronunciación(es) culta(s) estándar(es)",
+      "date": "2017-02-23",
+      "type": "conference-talk",
+      "status": "held",
+      "event": "FRIAS Junior Researcher Conference «Spanish as a pluricentric language? – Status, prestige and communicative value of regional (standard) varieties of Spanish»",
+      "institution": "Universität Freiburg",
+      "topics": [
+        "variation-standardization",
+        "phonetics-phonology"
+      ]
+    },
+    {
+      "id": "2016-04-30-urbane-sprachkonflikte",
+      "title": "Urbane Sprachkonflikte. Sprachliche Aneignung und Verteidigung des öffentlichen Raums",
+      "date": "2016-04-30",
+      "type": "workshop-talk",
+      "status": "held",
+      "event": "Workshop «Kulturwissenschaftliche Großstadtforschung»",
+      "institution": "Universität Kassel",
+      "topics": [
+        "language-space",
+        "language-policy-minority"
+      ]
+    },
+    {
+      "id": "2016-04-22-territorialite-linguistique",
+      "title": "Qu’est-ce que la «territorialité linguistique»? Sur les rapports entre langue, locuteurs et sol",
+      "date": "2016-04-22",
+      "type": "invited-talk",
+      "status": "held",
+      "event": "Séminaire du Groupe d’études sur le plurilinguisme européen",
+      "institution": "Université de Strasbourg",
+      "topics": [
+        "language-space",
+        "language-policy-minority",
+        "multilingualism-migration"
+      ]
+    },
+    {
+      "id": "2015-10-30-ideologies-linguistiques-el-pais",
+      "title": "Les idéologies linguistiques dans l’edició Catalunya d’*El País*",
+      "date": "2015-10-30",
+      "type": "conference-talk",
+      "status": "held",
+      "event": "ILPE 2 – Les idéologies linguistiques dans la presse écrite : l’exemple des langues romanes",
+      "institution": "Université de Sherbrooke, Campus de Longueuil",
+      "location": "Montréal",
+      "topics": [
+        "language-policy-minority",
+        "multilingualism-migration"
+      ]
+    },
+    {
+      "id": "2015-09-25-sprachkritik-stigmatisierung",
+      "title": "Sprachkritik und Stigmatisierung. Das Kastilische in katalanischen Stilbüchern",
+      "date": "2015-09-25",
+      "type": "conference-talk",
+      "status": "held",
+      "event": "XXX. Romanistisches Kolloquium",
+      "institution": "Universität des Saarlandes",
+      "topics": [
+        "language-policy-minority",
+        "variation-standardization"
+      ]
+    },
+    {
+      "id": "2015-07-10-diachronie-praesentativkonstruktionen",
+      "title": "Zur Diachronie romanischer Präsentativkonstruktionen",
+      "date": "2015-07-10",
+      "type": "conference-talk",
+      "status": "held",
+      "event": "III. Romanistisch-Linguistisches Netzwerktreffen (ROLINE)",
+      "institution": "Universität des Saarlandes",
+      "topics": [
+        "historical-linguistics",
+        "grammar-cognition-discourse"
+      ]
+    },
+    {
+      "id": "2015-02-26-attribution-franzoesisch",
+      "title": "Ausdrucksformen der Attribution im Französischen aus konstruktionsgrammatischer Sicht",
+      "date": "2015-02-26",
+      "type": "conference-talk",
+      "status": "held",
+      "event": "Kolloquium LIMES XI",
+      "institution": "Universität Mainz",
+      "coSpeakers": [
+        "Sebastian Greußlich"
+      ],
+      "topics": [
+        "grammar-cognition-discourse"
+      ]
+    },
+    {
+      "id": "2014-04-22-regularisierung-konservierung",
+      "title": "Regularisierung vs. Konservierung. Eine kognitivistische Perspektive auf Wandel und Variation in der Sprache",
+      "date": "2014-04-22",
+      "type": "invited-talk",
+      "status": "held",
+      "event": "Forschungskolloquium: Vom Besonderen zum Allgemeinen: Regel, Muster und Tradition in linguistischer Sicht",
+      "institution": "Universität Kassel",
+      "topics": [
+        "historical-linguistics",
+        "variation-standardization",
+        "grammar-cognition-discourse"
+      ]
+    },
+    {
+      "id": "2013-11-06-sprachlicher-raumbezug",
+      "title": "Sprachlicher Raumbezug und Territorialität",
+      "date": "2013-11-06",
+      "type": "invited-talk",
+      "status": "held",
+      "event": "Oberseminar Romanistische Linguistik",
+      "institution": "LMU München",
+      "topics": [
+        "language-space"
+      ]
+    },
+    {
+      "id": "2013-07-24-territorialitaet-sprache",
+      "title": "Territorialität und Sprache: Extended Edition",
+      "date": "2013-07-24",
+      "type": "conference-talk",
+      "status": "held",
+      "event": "Romanistisch-Linguistisches Netzwerktreffen (ROLINE)",
+      "institution": "Universität zu Köln",
+      "topics": [
+        "language-space"
+      ]
+    },
+    {
+      "id": "2013-07-10-standardisation-cultural-wealth",
+      "title": "The Standardisation of «Europe’s Cultural Wealth»: The European Charter for Regional or Minority Languages’ Concept and the Controversial Implementation of Rumantsch Grischun",
+      "date": "2013-07-10",
+      "dateEnd": "2013-07-12",
+      "type": "conference-talk",
+      "status": "held",
+      "event": "19. LIPP-Symposium «Gefährdete Sprachen»",
+      "institution": "LMU München / Bayerische Akademie der Wissenschaften",
+      "topics": [
+        "language-policy-minority",
+        "variation-standardization"
+      ]
+    },
+    {
+      "id": "2013-05-29-optimalitaetstheorie",
+      "title": "Die Optimalitätstheorie am Beispiel der Phonologie des Französischen",
+      "date": "2013-05-29",
+      "type": "talk",
+      "status": "held",
+      "event": "Forum Linguistik",
+      "institution": "Universität Bonn",
+      "coSpeakers": [
+        "Thea Göhring"
+      ],
+      "topics": [
+        "phonetics-phonology"
+      ]
+    },
+    {
+      "id": "2012-10-01-sprachenschutz-territorial-application",
+      "title": "Sprachenschutz und das Problem der *territorial application*. Die «Europäische Charta der Regional- oder Minderheitensprachen» im südosteuropäischen Kontext",
+      "date": "2012-10-01",
+      "dateEnd": "2012-10-05",
+      "type": "conference-talk",
+      "status": "held",
+      "event": "51. Internationale Hochschulwoche: Babel Balkan? Politische und soziokulturelle Kontexte von Sprache in Südosteuropa",
+      "institution": "Akademie für politische Bildung",
+      "location": "Tutzing",
+      "topics": [
+        "language-policy-minority",
+        "language-space"
+      ]
+    },
+    {
+      "id": "2012-06-28-plurizentrik-sprachkultur",
+      "title": "Die Plurizentrik der spanischen Sprachkultur",
+      "date": "2012-06-28",
+      "type": "lecture",
+      "status": "held",
+      "event": "Grundlagen der Sprachwissenschaft",
+      "institution": "Universität Kassel",
+      "recurrence": {
+        "frequency": "annual",
+        "untilYear": 2022
+      },
+      "topics": [
+        "variation-standardization"
+      ]
+    },
+    {
+      "id": "2012-06-05-pluricentrismo-nueva-gramatica",
+      "title": "Pluricentrismo y discurso normativo en la *Nueva gramática de la lengua española*",
+      "date": "2012-06-05",
+      "type": "invited-talk",
+      "status": "held",
+      "event": "Grupo de Investigación",
+      "institution": "Universidad de Zaragoza",
+      "topics": [
+        "variation-standardization",
+        "language-policy-minority"
+      ]
+    },
+    {
+      "id": "2011-12-01-conceptualisation-espace",
+      "title": "La conceptualisation de l’espace. Analyse des termes désignant les rapports langue/espace en linguistique",
+      "date": "2011-12-01",
+      "type": "conference-talk",
+      "status": "held",
+      "event": "Espacio y lengua: nuevos enfoques (JEL 2011). Jornada de investigación para doctorandos y recién doctorados",
+      "institution": "Universität Bern",
+      "topics": [
+        "language-space"
+      ]
+    },
+    {
+      "id": "2010-10-10-regionale-einsprachigkeit",
+      "title": "Regionale Einsprachigkeit als Hindernis für Minderheitensprachen. Belgien und die ECRM",
+      "date": "2010-10-10",
+      "type": "conference-talk",
+      "status": "held",
+      "event": "Die Europäische Charta der Regional- oder Minderheitensprachen auf dem Prüfstand. Die Sicht der Linguistik und der Rechtswissenschaft",
+      "institution": "Rheinische Friedrich-Wilhelms-Universität Bonn",
+      "topics": [
+        "language-policy-minority",
+        "language-space",
+        "multilingualism-migration"
+      ]
+    },
+    {
+      "id": "2010-06-07-europaeische-sprachenpolitik",
+      "title": "Europäische Sprachenpolitik",
+      "date": "2010-06-07",
+      "type": "invited-talk",
+      "status": "held",
+      "event": "Ringvorlesung European Culture and Economy (ECUE)",
+      "institution": "Ruhr-Universität Bochum",
+      "recurrence": {
+        "frequency": "annual",
+        "untilYear": 2014
+      },
+      "topics": [
+        "language-policy-minority"
+      ]
+    },
+    {
+      "id": "2009-06-25-ecrm-spanien",
+      "title": "Die Umsetzung der «Europäischen Charta der Regional- oder Minderheitensprachen» in Spanien",
+      "date": "2009-06-25",
+      "type": "talk",
+      "status": "held",
+      "event": "Kolloquium zur Mehrsprachigkeitsforschung",
+      "institution": "Ruhr-Universität Bochum",
+      "coSpeakers": [
+        "Franz Lebsanft"
+      ],
+      "topics": [
+        "language-policy-minority",
+        "multilingualism-migration"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+---
+/**
+ * The one metadata line of the site. The order is fixed here and nowhere else:
+ * status marks (New / Upcoming, Open access, side by side) → date → content type → context → further links.
+ * It is running text: fields wrap naturally and are separated by a middle dot (added by CSS), missing fields are left
+ * out. Every item passed into the slots "context" and "links" is one <span class="m">.
+ */
+import { isCurrent, type Window } from '../lib/recency';
+
+interface Props {
+  /** "New" or "Upcoming", with its date window; `today` is the build day */
+  status?: { kind: 'new' | 'upcoming'; window: Window; today: string } | null;
+  /** tooltip of the "Open access" mark; no mark when undefined */
+  openAccess?: string;
+  /** only in lists that do not show the date elsewhere */
+  date?: string;
+  type?: string;
+}
+const { status, openAccess, date, type } = Astro.props;
+---
+<div class="metaline">
+  {(status || openAccess !== undefined) && (
+    <span class="pills">
+      {status && (
+        // "Upcoming" starts hidden: a static page must never keep announcing a date that has passed
+        <span class={`${status.kind}-pill`} data-while data-from={status.window.from} data-until={status.window.until} hidden={status.kind === 'upcoming' || !isCurrent(status.window, status.today)}>{status.kind === 'new' ? 'New' : 'Upcoming'}</span>
+      )}
+      {openAccess !== undefined && <span class="oa-pill" title={openAccess}>Open access</span>}
+    </span>
+  )}
+  {date && <span class="m">{date}</span>}
+  {type && <span class="m type">{type}</span>}
+  <slot name="context" />
+  <slot name="links" />
+</div>

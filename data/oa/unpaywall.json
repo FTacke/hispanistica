@@ -1,0 +1,798 @@
+{
+ "meta": {
+  "api": "Unpaywall v2",
+  "fetchedAt": "2026-12-22T12:26:46.753Z",
+  "stats": {
+   "ok_open": 8,
+   "ok_no_open_copy": 42,
+   "not_found": 4,
+   "unknown": 0,
+   "no_doi": 12
+  }
+ },
+ "items": {
+  "nd-2026-rezension-zu-sinner-carsten-pla-112967": {
+   "doi": "10.36950/elies.2026.51.2.11",
+   "checkedAt": "2026-12-22T12:26:46.753Z",
+   "status": "not-found",
+   "http": 404
+  },
+  "10.17118/11143/25719": {
+   "doi": "10.17118/11143/25719",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": true,
+   "oa_status": "gold",
+   "journal_is_oa": true,
+   "best": {
+    "landingPage": "https://doi.org/10.17118/11143/25719",
+    "pdf": null,
+    "url": "https://doi.org/10.17118/11143/25719",
+    "license": "cc-by",
+    "version": "publishedVersion",
+    "hostType": "publisher",
+    "host": null,
+    "evidence": "deprecated",
+    "updated": "deprecated"
+   },
+   "locations": [
+    {
+     "landingPage": "https://doi.org/10.17118/11143/25719",
+     "pdf": null,
+     "url": "https://doi.org/10.17118/11143/25719",
+     "license": "cc-by",
+     "version": "publishedVersion",
+     "hostType": "publisher",
+     "host": null,
+     "evidence": "deprecated",
+     "updated": "deprecated"
+    }
+   ]
+  },
+  "10.17192/openumr/598": {
+   "doi": "10.17192/openumr/598",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "not-found",
+   "http": 404
+  },
+  "10.5281/zenodo.15360942": {
+   "doi": "10.5281/zenodo.15360942",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "not-found",
+   "http": 404
+  },
+  "10.4324/9781003629078-9": {
+   "doi": "10.4324/9781003629078-9",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.1515/9783110686593-005": {
+   "doi": "10.1515/9783110686593-005",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.14220/9783737016698.361": {
+   "doi": "10.14220/9783737016698.361",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.14220/9783737016698.125": {
+   "doi": "10.14220/9783737016698.125",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.14220/9783737016698": {
+   "doi": "10.14220/9783737016698",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.5281/zenodo.15373537": {
+   "doi": "10.5281/zenodo.15373537",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "not-found",
+   "http": 404
+  },
+  "10.55245/energeia.2024.001": {
+   "doi": "10.55245/energeia.2024.001",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": true,
+   "oa_status": "gold",
+   "journal_is_oa": true,
+   "best": {
+    "landingPage": "https://doi.org/10.55245/energeia.2024.001",
+    "pdf": "https://energeia-online.org/article/download/8774/7234",
+    "url": "https://energeia-online.org/article/download/8774/7234",
+    "license": "cc-by",
+    "version": "publishedVersion",
+    "hostType": "publisher",
+    "host": null,
+    "evidence": "deprecated",
+    "updated": "deprecated"
+   },
+   "locations": [
+    {
+     "landingPage": "https://doi.org/10.55245/energeia.2024.001",
+     "pdf": "https://energeia-online.org/article/download/8774/7234",
+     "url": "https://energeia-online.org/article/download/8774/7234",
+     "license": "cc-by",
+     "version": "publishedVersion",
+     "hostType": "publisher",
+     "host": null,
+     "evidence": "deprecated",
+     "updated": "deprecated"
+    },
+    {
+     "landingPage": "https://energeia-online.org/article/view/8774",
+     "pdf": null,
+     "url": "https://energeia-online.org/article/view/8774",
+     "license": "cc-by",
+     "version": "publishedVersion",
+     "hostType": "repository",
+     "host": "University of Zurich",
+     "evidence": "deprecated",
+     "updated": "deprecated"
+    }
+   ]
+  },
+  "10.1515/9783111453897-013": {
+   "doi": "10.1515/9783111453897-013",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": true,
+   "oa_status": "hybrid",
+   "journal_is_oa": false,
+   "best": {
+    "landingPage": "https://doi.org/10.1515/9783111453897-013",
+    "pdf": "https://www.degruyterbrill.com/document/doi/10.1515/9783111453897-013/pdf",
+    "url": "https://www.degruyterbrill.com/document/doi/10.1515/9783111453897-013/pdf",
+    "license": "cc-by-nc-nd",
+    "version": "publishedVersion",
+    "hostType": "publisher",
+    "host": null,
+    "evidence": "deprecated",
+    "updated": "deprecated"
+   },
+   "locations": [
+    {
+     "landingPage": "https://doi.org/10.1515/9783111453897-013",
+     "pdf": "https://www.degruyterbrill.com/document/doi/10.1515/9783111453897-013/pdf",
+     "url": "https://www.degruyterbrill.com/document/doi/10.1515/9783111453897-013/pdf",
+     "license": "cc-by-nc-nd",
+     "version": "publishedVersion",
+     "hostType": "publisher",
+     "host": null,
+     "evidence": "deprecated",
+     "updated": "deprecated"
+    }
+   ]
+  },
+  "10.14220/9783737016698.11": {
+   "doi": "10.14220/9783737016698.11",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.1515/9783110668636-012": {
+   "doi": "10.1515/9783110668636-012",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.1075/cal.34.11tac": {
+   "doi": "10.1075/cal.34.11tac",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.3196/003581223836755958": {
+   "doi": "10.3196/003581223836755958",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.3196/003581223837059248": {
+   "doi": "10.3196/003581223837059248",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.4000/cognitextes.2233": {
+   "doi": "10.4000/cognitextes.2233",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": true,
+   "oa_status": "gold",
+   "journal_is_oa": true,
+   "best": {
+    "landingPage": "https://doi.org/10.4000/cognitextes.2233",
+    "pdf": null,
+    "url": "https://doi.org/10.4000/cognitextes.2233",
+    "license": "cc-by-nc-nd",
+    "version": "publishedVersion",
+    "hostType": "publisher",
+    "host": null,
+    "evidence": "deprecated",
+    "updated": "deprecated"
+   },
+   "locations": [
+    {
+     "landingPage": "https://doi.org/10.4000/cognitextes.2233",
+     "pdf": null,
+     "url": "https://doi.org/10.4000/cognitextes.2233",
+     "license": "cc-by-nc-nd",
+     "version": "publishedVersion",
+     "hostType": "publisher",
+     "host": null,
+     "evidence": "deprecated",
+     "updated": "deprecated"
+    },
+    {
+     "landingPage": "https://journals.openedition.org/cognitextes/2233",
+     "pdf": null,
+     "url": "https://journals.openedition.org/cognitextes/2233",
+     "license": "cc-by-nc-nd",
+     "version": "publishedVersion",
+     "hostType": "repository",
+     "host": null,
+     "evidence": "deprecated",
+     "updated": "deprecated"
+    }
+   ]
+  },
+  "10.5771/9783465145790": {
+   "doi": "10.5771/9783465145790",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": true,
+   "oa_status": "hybrid",
+   "journal_is_oa": false,
+   "best": {
+    "landingPage": "https://doi.org/10.5771/9783465145790",
+    "pdf": null,
+    "url": "https://doi.org/10.5771/9783465145790",
+    "license": "cc-by",
+    "version": "publishedVersion",
+    "hostType": "publisher",
+    "host": null,
+    "evidence": "deprecated",
+    "updated": "deprecated"
+   },
+   "locations": [
+    {
+     "landingPage": "https://doi.org/10.5771/9783465145790",
+     "pdf": null,
+     "url": "https://doi.org/10.5771/9783465145790",
+     "license": "cc-by",
+     "version": "publishedVersion",
+     "hostType": "publisher",
+     "host": null,
+     "evidence": "deprecated",
+     "updated": "deprecated"
+    }
+   ]
+  },
+  "10.24201/nrfh.v69i2.3746": {
+   "doi": "10.24201/nrfh.v69i2.3746",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": true,
+   "oa_status": "gold",
+   "journal_is_oa": true,
+   "best": {
+    "landingPage": "https://doi.org/10.24201/nrfh.v69i2.3746",
+    "pdf": "https://nrfh.colmex.mx/index.php/nrfh/article/download/3746/4023",
+    "url": "https://nrfh.colmex.mx/index.php/nrfh/article/download/3746/4023",
+    "license": "cc-by-nc",
+    "version": "publishedVersion",
+    "hostType": "publisher",
+    "host": null,
+    "evidence": "deprecated",
+    "updated": "deprecated"
+   },
+   "locations": [
+    {
+     "landingPage": "https://doi.org/10.24201/nrfh.v69i2.3746",
+     "pdf": "https://nrfh.colmex.mx/index.php/nrfh/article/download/3746/4023",
+     "url": "https://nrfh.colmex.mx/index.php/nrfh/article/download/3746/4023",
+     "license": "cc-by-nc",
+     "version": "publishedVersion",
+     "hostType": "publisher",
+     "host": null,
+     "evidence": "deprecated",
+     "updated": "deprecated"
+    }
+   ]
+  },
+  "10.3196/003581221831922409": {
+   "doi": "10.3196/003581221831922409",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.1515/soci-2021-0017": {
+   "doi": "10.1515/soci-2021-0017",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.3196/003581221833406239": {
+   "doi": "10.3196/003581221833406239",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.1515/zrp-2021-0011": {
+   "doi": "10.1515/zrp-2021-0011",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.1515/roja-2021-0004": {
+   "doi": "10.1515/roja-2021-0004",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.1515/9783110458084-007": {
+   "doi": "10.1515/9783110458084-007",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.1515/9783110458084": {
+   "doi": "10.1515/9783110458084",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.1515/9783110458084-001": {
+   "doi": "10.1515/9783110458084-001",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.1515/9783110458084-025": {
+   "doi": "10.1515/9783110458084-025",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.3196/003581219825678096": {
+   "doi": "10.3196/003581219825678096",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.1515/zrp-2018-0077": {
+   "doi": "10.1515/zrp-2018-0077",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.3196/003581218823377778": {
+   "doi": "10.3196/003581218823377778",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.17118/11143/11927": {
+   "doi": "10.17118/11143/11927",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": true,
+   "oa_status": "gold",
+   "journal_is_oa": true,
+   "best": {
+    "landingPage": "https://doi.org/10.17118/11143/11927",
+    "pdf": "https://savoirs.usherbrooke.ca/bitstream/11143/11927/3/2017_06_Tacke.pdf",
+    "url": "https://savoirs.usherbrooke.ca/bitstream/11143/11927/3/2017_06_Tacke.pdf",
+    "license": "cc-by-nc-nd",
+    "version": "publishedVersion",
+    "hostType": "publisher",
+    "host": null,
+    "evidence": "deprecated",
+    "updated": "deprecated"
+   },
+   "locations": [
+    {
+     "landingPage": "https://doi.org/10.17118/11143/11927",
+     "pdf": "https://savoirs.usherbrooke.ca/bitstream/11143/11927/3/2017_06_Tacke.pdf",
+     "url": "https://savoirs.usherbrooke.ca/bitstream/11143/11927/3/2017_06_Tacke.pdf",
+     "license": "cc-by-nc-nd",
+     "version": "publishedVersion",
+     "hostType": "publisher",
+     "host": null,
+     "evidence": "deprecated",
+     "updated": "deprecated"
+    },
+    {
+     "landingPage": "http://hdl.handle.net/11143/11927",
+     "pdf": "https://usherbrooke.scholaris.ca/bitstreams/62fc5390-ec5d-4936-a20b-f44b6fe263d7/download",
+     "url": "https://usherbrooke.scholaris.ca/bitstreams/62fc5390-ec5d-4936-a20b-f44b6fe263d7/download",
+     "license": "cc-by-nc-nd",
+     "version": "submittedVersion",
+     "hostType": "repository",
+     "host": "Université de Sherbrooke",
+     "evidence": "deprecated",
+     "updated": "deprecated"
+    }
+   ]
+  },
+  "10.3196/003581217821153779": {
+   "doi": "10.3196/003581217821153779",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.3196/003581217822151608": {
+   "doi": "10.3196/003581217822151608",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.57086/cpe.809": {
+   "doi": "10.57086/cpe.809",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": true,
+   "oa_status": "gold",
+   "journal_is_oa": true,
+   "best": {
+    "landingPage": "https://doi.org/10.57086/cpe.809",
+    "pdf": "https://www.ouvroir.fr/cpe/?do=_pdfgen_get&document=809&lang=en",
+    "url": "https://www.ouvroir.fr/cpe/?do=_pdfgen_get&document=809&lang=en",
+    "license": "cc-by-sa",
+    "version": "publishedVersion",
+    "hostType": "publisher",
+    "host": null,
+    "evidence": "deprecated",
+    "updated": "deprecated"
+   },
+   "locations": [
+    {
+     "landingPage": "https://doi.org/10.57086/cpe.809",
+     "pdf": "https://www.ouvroir.fr/cpe/?do=_pdfgen_get&document=809&lang=en",
+     "url": "https://www.ouvroir.fr/cpe/?do=_pdfgen_get&document=809&lang=en",
+     "license": "cc-by-sa",
+     "version": "publishedVersion",
+     "hostType": "publisher",
+     "host": null,
+     "evidence": "deprecated",
+     "updated": "deprecated"
+    }
+   ]
+  },
+  "10.3196/003581216818898769": {
+   "doi": "10.3196/003581216818898769",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.3196/003581216819562157": {
+   "doi": "10.3196/003581216819562157",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.3196/003581216818143225": {
+   "doi": "10.3196/003581216818143225",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.1515/9783110302219-011": {
+   "doi": "10.1515/9783110302219-011",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.1515/9783110407136": {
+   "doi": "10.1515/9783110407136",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.14220/9783737004473.241": {
+   "doi": "10.14220/9783737004473.241",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.3196/003581214814019058": {
+   "doi": "10.3196/003581214814019058",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.3196/003581213808754456": {
+   "doi": "10.3196/003581213808754456",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.3196/003581213807731966": {
+   "doi": "10.3196/003581213807731966",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.1515/9783110276695.87": {
+   "doi": "10.1515/9783110276695.87",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.1515/9783110240849.133": {
+   "doi": "10.1515/9783110240849.133",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.1515/9783110240849.137": {
+   "doi": "10.1515/9783110240849.137",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.3196/003581212802834841": {
+   "doi": "10.3196/003581212802834841",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.1515/9783110240849.265": {
+   "doi": "10.1515/9783110240849.265",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.1515/9783110240849.319": {
+   "doi": "10.1515/9783110240849.319",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.1515/9783110240849.335": {
+   "doi": "10.1515/9783110240849.335",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.3196/003581211796029376": {
+   "doi": "10.3196/003581211796029376",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  },
+  "10.3196/003581211798716993": {
+   "doi": "10.3196/003581211798716993",
+   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": false,
+   "oa_status": "closed",
+   "journal_is_oa": false,
+   "best": null,
+   "locations": []
+  }
+ }
+}

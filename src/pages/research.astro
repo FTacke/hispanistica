@@ -1,0 +1,53 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { areas, projectName, projectHref } from '../data/site';
+import { pubsUrl, byTopic } from '../data/publications';
+import { talksByTopic, talksUrl } from '../data/talks';
+
+const groups = [
+  { id: 'current', title: 'Current research focus' },
+  { id: 'broader', title: 'Broader research interests' }
+] as const;
+---
+<SiteLayout title="Research" description="Research of Felix Tacke: standardization, variation and language dynamics; digital and corpus linguistics; multilingualism and migration; language policy and minority languages; historical and comparative Romance linguistics; construction grammar, cognition and discourse." current="research">
+  <div class="wrap">
+    <div class="page-head" style="padding-bottom:1.25rem">
+      <h1>Research</h1>
+    </div>
+
+    {groups.map((g) => (
+      <section class="research-group" aria-labelledby={`rg-${g.id}`}>
+        <h2 class="group-h" id={`rg-${g.id}`}>{g.title}</h2>
+        <ul class="lines">
+          {areas.filter((a) => a.group === g.id).map((a) => (
+            <li id={a.id}>
+              <div class="line-text">
+                <h3>{a.title}</h3>
+                <p>{a.text}</p>
+              </div>
+              <div class="rel">
+                {a.projects.length > 0 && (
+                  <Fragment>
+                    <h4>Projects</h4>
+                    <ul>
+                      {a.projects.map((s) => <li><a href={projectHref(s)}>{projectName(s)}</a></li>)}
+                    </ul>
+                  </Fragment>
+                )}
+                {(byTopic(a.topics).length > 0 || talksByTopic(a.topics).length > 0) && (
+                  <Fragment>
+                    <h4>Related work</h4>
+                    <ul>
+                      {byTopic(a.topics).length > 0 && <li><a href={pubsUrl({ topic: a.topics })}>Publications →</a></li>}
+                      {talksByTopic(a.topics).length > 0 && <li><a href={talksUrl({ topic: a.topics })}>Talks →</a></li>}
+                    </ul>
+                  </Fragment>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</SiteLayout>

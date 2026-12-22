@@ -1,0 +1,43 @@
+---
+/**
+ * HTML/CSS logos for projects without a logo file, set in the manner of the MARES and Pronunciation Matters logos:
+ * bold two-tone name, optional single-line subtitle, Marburg emblem top right. The two corpus logos share one
+ * system (same sizes, padding and proportions) and differ only in colour. All sizes are relative to the logo
+ * width (container query units), so a logo scales like an image.
+ */
+interface Props { variant: 'dfg' | 'corapan' | 'coprepan' | 'mares' }
+const { variant } = Astro.props;
+const label = {
+  dfg: 'Profiling Spanish Pluricentricity – DFG project 2027–2030',
+  corapan: 'CO.RA.PAN – Corpus Radiofónico Panhispánico',
+  coprepan: 'CO.PRE.PAN – Corpus de Prensa Panhispánico',
+  mares: 'MARES – Archivo de Redes y Experiencias Sociolingüísticas'
+}[variant];
+---
+<div class={`tb tb--${variant}`} role="img" aria-label={label}>
+  {variant === 'dfg' && (
+    <Fragment>
+      <span class="tb-l1">Profiling Spanish<br /><b>Pluricentricity</b></span>
+      <span class="tb-l2">DFG project · 2027–2030</span>
+    </Fragment>
+  )}
+  {variant === 'corapan' && (
+    <Fragment>
+      <span class="tb-l1">CO.<b>RA</b>.PAN</span>
+      <span class="tb-l2">Corpus Radiofónico Panhispánico</span>
+    </Fragment>
+  )}
+  {variant === 'coprepan' && (
+    <Fragment>
+      <span class="tb-l1">CO.<b>PRE</b>.PAN</span>
+      <span class="tb-l2">Corpus de Prensa Panhispánico</span>
+    </Fragment>
+  )}
+  {variant === 'mares' && (
+    <Fragment>
+      <span class="tb-l1">MAR<b>ES</b></span>
+      <span class="tb-l2">Archivo de Redes y<br />Experiencias Sociolingüísticas</span>
+    </Fragment>
+  )}
+  <i class="tb-emblem"></i>
+</div>

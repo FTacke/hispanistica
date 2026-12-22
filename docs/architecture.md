@@ -1,0 +1,76 @@
+# Architecture
+
+Static site built with Astro. All pages are rendered at build time from files in this repository; a build needs no
+network. The browser runs small inline scripts (theme and mobile menu, list filters, date marks). Visit statistics are switched
+off ([privacy.md](privacy.md)).
+
+```
+ORCID Public API ─ orcid:sync ─> data/orcid/works.json ┐
+Unpaywall ──────── oa:sync ────> data/oa/unpaywall.json │
+by hand ───────────────────────> data/editorial/*.json ─┼─> src/data/{publications,oa}.ts ─┐
+by hand ───────────────────────> src/data/site.ts ──────┘                                  ├─> src/pages ─> dist/
+by hand ───────────────────────> src/content/notes/*.md ───────────────────────────────────┘
+```
+
+## Where things are
+
+| Path | Content |
+| --- | --- |
+| `src/pages/` | one file per URL; `projects/<slug>.astro` are the project pages, `404.astro` the error page |
+| `src/layouts/SiteLayout.astro` | head, title pattern (`siteTitle`), structured data, header, navigation, footer, theme and menu scripts |
+| `src/layouts/ProjectLayout.astro` | frame of a project page; adds the project's publications and updates |
+| `src/components/` | `ProjectRow` (overview entry), `ProjectLinks`, `Banner`/`TypoBanner` (logos), `PubEntry`, `PublicationsList` (list and filter) |
+| `src/data/site.ts` | profile, links, biography, steering of "Updates", research lines, project registry |
+| `src/data/publications.ts`, `oa.ts` | joins snapshot, editorial layer and open-access data; no content of its own |
+| `src/content.config.ts` | schema of the notes collection |
+| `src/lib/notes.ts` | note queries; hides drafts and illustrative entries in release builds |
+| `src/lib/recency.ts`, `src/components/RecencyScript.astro` | date windows of "New", "Upcoming" and "Updates": computed at build time, compared with today (Europe/Berlin) in the browser |
+| `data/editorial/talks.json`, `src/data/talks.ts`, `src/lib/talks.ts`, `src/components/TalksList.astro` | talks: the one list, loading, rules (dates, "Upcoming"), page with topic filter |
+| `src/components/MetaLine.astro`, `TalkEntry.astro`, `PubEntry.astro` | the one metadata line (fixes its order) and the two entry renderings used by lists and project pages |
+| `src/lib/context.ts` | bibliographic context by work type, for the home page |
+| `src/lib/bibnote.ts`, `oa-rules.ts`, `scripts/orcid/text.mjs` | what the ORCID note may show, which open-access statement counts, cleaning of markup in imported text |
+| `src/data/privacy.ts`, `src/components/Statistics.astro` | visit statistics and release state of the privacy statement |
+| `src/styles/academic.css` | the whole design system, light and dark |
+| `public/` | files served as they are: fonts, images, `CNAME`, `robots.txt`, favicons (monogram as SVG, ICO, PNG, touch icon). Unreferenced PNG logos and `favicon.png` keep addresses of the previous site |
+| `data/` | synchronised snapshots and editorial layers, see [orcid-sync.md](orcid-sync.md) |
+| `scripts/` | synchronisation and release checks (plain Node, no dependencies) |
+| `tests/` | `node:test`, mock APIs and temporary directories |
+| `.github/workflows/` | `ci.yml`, `deploy.yml`, `data-sync.yml` |
+
+`node_modules/`, `.astro/`, `dist/` and `data/orcid/sync-status.json` are generated and not committed.
+
+## Pages and addresses
+
+`/`, `/research/`, `/teaching/`, `/projects/`, `/publications/`, `/talks/`, `/notes/`, `/impressum/`,
+`/datenschutz/` (`noindex` until released), and the project pages (the former `/approach/` redirects to `/research/`; addresses of earlier versions such as `/toolkit` redirect as listed in
+`astro.config.mjs`):
+
+| Address | Project |
+| --- | --- |
+| `/projects/dfg-pluricentricity/` | DFG project |
+| `/projects/mares/` | MARES |
+| `/projects/corapan-research/` | CO.RA.PAN, current research corpus |
+| `/projects/copre-pan/` | CO.PRE.PAN |
+| `/projects/panhispanic-media-corpora/` | umbrella name of the two corpora (explanatory page, not a project) |
+| `/projects/promat/`, `/linguistik/`, `/games/` | teaching and digital resources |
+| `/projects/corapan/` | CO.RA.PAN – Public Pilot Corpus (address of the previous site, kept) |
+| `/projects/marele/` | MAR.ELE |
+
+Redirects: `/projects/corapan-pilot` → `/projects/corapan/`, `/games` → `/projects/games/`. Other applications link to
+`/projects/marele/`, `/projects/promat/` and `/games`.
+
+`/projects/corapan/` kept its address because published works, Zenodo records and links in circulation describe the pilot
+corpus. To give the plain address to the research corpus instead, swap the two slugs in `site.ts` and `curation.json`,
+rename the two page files and adjust the redirects.
+
+## Checks
+
+`npm run release:check` = `data:check` (references between data and content) → `typecheck` → `test` → `build` →
+`check:links` (internal links and anchors) → `check:dist` (old URLs present, no drafts, no internal content, sitemap and
+indexing consistent). CI runs it on branches and pull requests, and the deploy workflow runs it again before publishing.
+
+## Extension points
+
+Research notes accept HTML figures and inline SVG today (see [content-guide.md](content-guide.md)). Interactive maps or
+statistics would need either an Astro page of their own or the `@astrojs/mdx` integration; neither is set up, and nothing
+in the structure stands in the way. There is no presentation infrastructure.

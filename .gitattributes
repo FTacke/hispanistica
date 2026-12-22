@@ -1,0 +1,8 @@
+# LF in the repository and in every checkout; binary assets are never converted.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.woff2 binary
+*.pdf binary
+# A PNG under an .svg name (legacy public URL).
+public/hispanistica-logo.svg binary

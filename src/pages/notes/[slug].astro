@@ -1,0 +1,58 @@
+---
+/**
+ * Research note / project update. One central text column (title, standfirst, text, figures, footnotes and sources share
+ * the same axis); the table of contents sits outside the column on wide screens and collapses above the article on narrow ones.
+ */
+import { render } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { getNotes, kindLabel, fmtDate, isDemo } from '../../lib/notes';
+import { projectName, projectHref as href } from '../../data/site';
+import { themeLabel } from '../../data/publications';
+
+export async function getStaticPaths() {
+  const notes = await getNotes();
+  return notes.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const toc = headings.filter((h) => h.depth === 2 && h.slug !== 'footnote-label');
+const d = entry.data;
+---
+<SiteLayout title={d.title} description={d.summary} current="notes" noindex={isDemo(entry)}>
+  <article class="note-d">
+    <div class="note-grid">
+      <div class="note-col">
+        <p class="crumbs"><a href="/notes/">All notes</a> / {kindLabel[d.kind]}</p>
+        <header class="article-head">
+          {d.kind === 'note' && <p class="eyebrow" style="margin-bottom:1rem">{[kindLabel[d.kind], ...d.themes.map(themeLabel)].join(' · ')}</p>}
+          <h1>{d.title}</h1>
+          {d.dek && <p class="dek">{d.dek}</p>}
+          <div class="byline">
+            <span><b>Felix Tacke</b></span>
+            <span>{fmtDate(d.date)}</span>
+            {d.updated && <span>Updated {fmtDate(d.updated)}</span>}
+            {d.projects.length > 0 && <span>Project{d.projects.length > 1 ? 's' : ''}: {d.projects.map((s, i) => <Fragment>{i > 0 ? ', ' : ''}<a href={href(s)}>{projectName(s)}</a></Fragment>)}</span>}
+          </div>
+          {isDemo(entry) && (
+            <p class="format-note"><strong>Preview only.</strong> {d.illustrative ? 'This entry demonstrates the layout. All figures, tables and quotations in it are made up and not research results.' : 'Draft: not part of the release build.'}</p>
+          )}
+        </header>
+        {toc.length > 1 && (
+          <details class="toc-m">
+            <summary>Contents</summary>
+            <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+          </details>
+        )}
+        <div class="prose">
+          <Content />
+        </div>
+      </div>
+      {toc.length > 1 && (
+        <nav class="note-toc" aria-label="Contents">
+          <p class="eyebrow">Contents</p>
+          <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+        </nav>
+      )}
+    </div>
+  </article>
+</SiteLayout>

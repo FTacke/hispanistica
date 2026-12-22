@@ -1,0 +1,11 @@
+---
+/** Uniform logo frame (same aspect ratio for every project): logo image or typographic logo. Size is set by the parent. */
+import TypoBanner from './TypoBanner.astro';
+import type { Project } from '../data/site';
+interface Props { project: Pick<Project, 'img' | 'tile' | 'name'>; eager?: boolean }
+const { project, eager = false } = Astro.props;
+---
+<div class="frame">
+  {project.img && <img src={project.img} alt={`${project.name} – logo`} loading={eager ? 'eager' : 'lazy'} width="1000" height="371" />}
+  {project.tile && <TypoBanner variant={project.tile} />}
+</div>

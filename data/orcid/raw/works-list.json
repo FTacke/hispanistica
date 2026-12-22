@@ -1,0 +1,5736 @@
+{
+ "last-modified-date": {
+  "value": 1797942186972
+ },
+ "group": [
+  {
+   "last-modified-date": {
+    "value": 1797942016455
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.36950/elies.2026.51.2.11",
+      "external-id-normalized": {
+       "value": "10.36950/elies.2026.51.2.11",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": {
+       "value": "https://doi.org/10.36950/elies.2026.51.2.11"
+      },
+      "external-id-relationship": "self"
+     },
+     {
+      "external-id-type": "uri",
+      "external-id-value": "https://infoling.org/informacion/Review582.html",
+      "external-id-normalized": {
+       "value": "https://infoling.org/informacion/Review582.html",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449761,
+     "created-date": {
+      "value": 1797848377453
+     },
+     "last-modified-date": {
+      "value": 1797942016455
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Rezension zu Sinner, Carsten/Pla Colomer, Francisco Pedro/Valman, Giselle (eds.): Contradicciones, incoherencias y paradojas en la fonética y fonología del español. Madrid/Frankfurt am Main: Iberoamericana/Vervuert, 2026."
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.36950/elies.2026.51.2.11",
+        "external-id-normalized": {
+         "value": "10.36950/elies.2026.51.2.11",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.36950/elies.2026.51.2.11"
+        },
+        "external-id-relationship": "self"
+       },
+       {
+        "external-id-type": "uri",
+        "external-id-value": "https://infoling.org/informacion/Review582.html",
+        "external-id-normalized": {
+         "value": "https://infoling.org/informacion/Review582.html",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://infoling.org/informacion/Review582.html"
+     },
+     "type": "book-review",
+     "publication-date": {
+      "year": {
+       "value": "2026"
+      },
+      "month": {
+       "value": "12"
+      },
+      "day": {
+       "value": "22"
+      }
+     },
+     "journal-title": {
+      "value": "Estudios de Lingüística del Español"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449761",
+     "display-index": "10"
+    },
+    {
+     "put-code": 237590021,
+     "created-date": {
+      "value": 1797938162560
+     },
+     "last-modified-date": {
+      "value": 1797941619725
+     },
+     "source": {
+      "source-orcid": null,
+      "source-client-id": {
+       "uri": "https://orcid.org/client/0000-0001-9884-1913",
+       "path": "0000-0001-9884-1913",
+       "host": "orcid.org"
+      },
+      "source-name": {
+       "value": "Crossref"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Reseña de Sinner, Carsten; Pla Colomer, Francisco Pedro y Valman, Giselle (eds.). 2026. <i>Contradicciones, incoherencias y paradojas en</i> <i>la fonética y fonología del español</i>. Madrid: Iberoamericana Vervuert."
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.36950/elies.2026.51.2.11",
+        "external-id-normalized": {
+         "value": "10.36950/elies.2026.51.2.11",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.36950/elies.2026.51.2.11"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.36950/elies.2026.51.2.11"
+     },
+     "type": "journal-article",
+     "publication-date": {
+      "year": {
+       "value": "2026"
+      },
+      "month": {
+       "value": "12"
+      },
+      "day": {
+       "value": "22"
+      }
+     },
+     "journal-title": {
+      "value": "Estudios de Lingüística del Español"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237590021",
+     "display-index": "9"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797925244024
+   },
+   "external-ids": {
+    "external-id": []
+   },
+   "work-summary": [
+    {
+     "put-code": 237449910,
+     "created-date": {
+      "value": 1797848547620
+     },
+     "last-modified-date": {
+      "value": 1797925244024
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Einleitung"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": []
+     },
+     "url": {
+      "value": "https://linguistik.hispanistica.com"
+     },
+     "type": "book-chapter",
+     "publication-date": {
+      "year": {
+       "value": "2026"
+      },
+      "month": {
+       "value": "04"
+      },
+      "day": {
+       "value": "28"
+      }
+     },
+     "journal-title": {
+      "value": "Linguistik im Spanischunterricht. Ein digitales Lehrbuch für (angehende) Lehrkräfte"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449910",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797928821699
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.17192/openumr/598",
+      "external-id-normalized": {
+       "value": "10.17192/openumr/598",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": {
+       "value": "https://doi.org/10.17192/openumr/598"
+      },
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449762,
+     "created-date": {
+      "value": 1797848377453
+     },
+     "last-modified-date": {
+      "value": 1797928821699
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Linguistik im Spanischunterricht. Ein digitales Lehrbuch für (angehende) Lehrkräfte"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.17192/openumr/598",
+        "external-id-normalized": {
+         "value": "10.17192/openumr/598",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.17192/openumr/598"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://linguistik.hispanistica.com/"
+     },
+     "type": "book",
+     "publication-date": {
+      "year": {
+       "value": "2026"
+      },
+      "month": {
+       "value": "04"
+      },
+      "day": {
+       "value": "28"
+      }
+     },
+     "journal-title": null,
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449762",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797849794396
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.5281/zenodo.15360942",
+      "external-id-normalized": {
+       "value": "10.5281/zenodo.15360942",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": {
+       "value": "https://doi.org/10.5281/zenodo.15360942"
+      },
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449763,
+     "created-date": {
+      "value": 1797848377460
+     },
+     "last-modified-date": {
+      "value": 1797849794396
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Corpus Radiofónico Panhispánico (CO.RA.PAN)"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.5281/zenodo.15360942",
+        "external-id-normalized": {
+         "value": "10.5281/zenodo.15360942",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.5281/zenodo.15360942"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://corapan.hispanistica.com/"
+     },
+     "type": "data-set",
+     "publication-date": {
+      "year": {
+       "value": "2026"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": null,
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449763",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848681433
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.4324/9781003629078-9",
+      "external-id-normalized": {
+       "value": "10.4324/9781003629078-9",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237450009,
+     "created-date": {
+      "value": 1797848595257
+     },
+     "last-modified-date": {
+      "value": 1797848681433
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Minority languages and democracy in Germany and Spain. Current trends in applying the European Charter for Regional or Minority Languages"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.4324/9781003629078-9",
+        "external-id-normalized": {
+         "value": "10.4324/9781003629078-9",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.4324/9781003629078-9"
+     },
+     "type": "book-chapter",
+     "publication-date": {
+      "year": {
+       "value": "2026"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "The Language of Democratization: Roles, Social Positions, and Discourse"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237450009",
+     "display-index": "3"
+    },
+    {
+     "put-code": 192079809,
+     "created-date": {
+      "value": 1758108497049
+     },
+     "last-modified-date": {
+      "value": 1758108497049
+     },
+     "source": {
+      "source-orcid": null,
+      "source-client-id": {
+       "uri": "https://orcid.org/client/0000-0001-9884-1913",
+       "path": "0000-0001-9884-1913",
+       "host": "orcid.org"
+      },
+      "source-name": {
+       "value": "Crossref"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Minority languages and democracy in Germany and Spain"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.4324/9781003629078-9",
+        "external-id-normalized": {
+         "value": "10.4324/9781003629078-9",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.4324/9781003629078-9"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.4324/9781003629078-9"
+     },
+     "type": "book-chapter",
+     "publication-date": {
+      "year": {
+       "value": "2025"
+      },
+      "month": {
+       "value": "09"
+      },
+      "day": {
+       "value": "17"
+      }
+     },
+     "journal-title": null,
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/192079809",
+     "display-index": "1"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797942186972
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.17118/11143/25719",
+      "external-id-normalized": {
+       "value": "10.17118/11143/25719",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": {
+       "value": "https://doi.org/10.17118/11143/25719"
+      },
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237450006,
+     "created-date": {
+      "value": 1797848595256
+     },
+     "last-modified-date": {
+      "value": 1797942186972
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Rezension zu Große, Sybille (2026): Sprachnorm und Sprachnormierung im Französischen. Berlin/Boston: De Gruyter (Romanistische Arbeitshefte 69)."
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.17118/11143/25719",
+        "external-id-normalized": {
+         "value": "10.17118/11143/25719",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.17118/11143/25719"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.17118/11143/25719"
+     },
+     "type": "book-review",
+     "publication-date": {
+      "year": {
+       "value": "2026"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Circula. Revue d’idéologies linguistiques"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237450006",
+     "display-index": "2"
+    },
+    {
+     "put-code": 237260458,
+     "created-date": {
+      "value": 1797625848057
+     },
+     "last-modified-date": {
+      "value": 1797625848057
+     },
+     "source": {
+      "source-orcid": null,
+      "source-client-id": {
+       "uri": "https://orcid.org/client/0000-0001-9884-1913",
+       "path": "0000-0001-9884-1913",
+       "host": "orcid.org"
+      },
+      "source-name": {
+       "value": "Crossref"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Große, Sybille (2026), Sprachnorm und Sprachnormierung im Französischen, Berlin/Boston, De Gruyter, coll. « Romanistische Arbeitshefte », vol. 69, X + 285 p. [ISBN : 978-3-11-059512-3]"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.17118/11143/25719",
+        "external-id-normalized": {
+         "value": "10.17118/11143/25719",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.17118/11143/25719"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.17118/11143/25719"
+     },
+     "type": "journal-article",
+     "publication-date": {
+      "year": {
+       "value": "2026"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Circula"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237260458",
+     "display-index": "1"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848377453
+   },
+   "external-ids": {
+    "external-id": []
+   },
+   "work-summary": [
+    {
+     "put-code": 237449760,
+     "created-date": {
+      "value": 1797848377453
+     },
+     "last-modified-date": {
+      "value": 1797848377453
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "A corpus-driven approach to emerging national standard varieties in Spanish: The Corpus Radiofónico Panhispánico (CO.RA.PAN)"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": []
+     },
+     "url": null,
+     "type": "book-chapter",
+     "publication-date": {
+      "year": {
+       "value": "2025"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Double Standards. Codified Norms and Norms of Usage in European Languages (1600–2020)"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449760",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848547620
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.1515/9783110686593-005",
+      "external-id-normalized": {
+       "value": "10.1515/9783110686593-005",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449909,
+     "created-date": {
+      "value": 1797848547620
+     },
+     "last-modified-date": {
+      "value": 1797848547620
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Language and Space"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.1515/9783110686593-005",
+        "external-id-normalized": {
+         "value": "10.1515/9783110686593-005",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.1515/9783110686593-005"
+     },
+     "type": "book-chapter",
+     "publication-date": {
+      "year": {
+       "value": "2025"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Manual of Applied Romance Linguistics"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449909",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848547642
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.14220/9783737016698.361",
+      "external-id-normalized": {
+       "value": "10.14220/9783737016698.361",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449918,
+     "created-date": {
+      "value": 1797848547642
+     },
+     "last-modified-date": {
+      "value": 1797848547642
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Constructions and discourse traditions across languages. The case of stage directions"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.14220/9783737016698.361",
+        "external-id-normalized": {
+         "value": "10.14220/9783737016698.361",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.14220/9783737016698.361"
+     },
+     "type": "book-chapter",
+     "publication-date": {
+      "year": {
+       "value": "2024"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Konstruktionen, Kontexte, Gattungen. Constructions, Contexts, Genres"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449918",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848547636
+   },
+   "external-ids": {
+    "external-id": []
+   },
+   "work-summary": [
+    {
+     "put-code": 237449912,
+     "created-date": {
+      "value": 1797848547636
+     },
+     "last-modified-date": {
+      "value": 1797848547636
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Die Rekonfiguration und Modernisierung romanischer Standardsprachen: Zu einem doppelten Paradigmenwechsel im Italienischen, Spanischen und Katalanischen"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": []
+     },
+     "url": null,
+     "type": "book-chapter",
+     "publication-date": {
+      "year": {
+       "value": "2024"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Zwischen Pluralität und Präskription. Sprachnormen in der Romania in Geschichte und Gegenwart"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449912",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797849902481
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "uri",
+      "external-id-value": "https://energeia-online.org/issue/view/801",
+      "external-id-normalized": {
+       "value": "https://energeia-online.org/issue/view/801",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449905,
+     "created-date": {
+      "value": 1797848547612
+     },
+     "last-modified-date": {
+      "value": 1797849902481
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Informal Standardization and the Regionalization of Language Norms"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "uri",
+        "external-id-value": "https://energeia-online.org/issue/view/801",
+        "external-id-normalized": {
+         "value": "https://energeia-online.org/issue/view/801",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://energeia-online.org/issue/view/801"
+     },
+     "type": "journal-issue",
+     "publication-date": {
+      "year": {
+       "value": "2024"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Energeia. Online Journal for Linguistics, Language Philosophy and History of Linguistics"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449905",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848547635
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.14220/9783737016698.125",
+      "external-id-normalized": {
+       "value": "10.14220/9783737016698.125",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449911,
+     "created-date": {
+      "value": 1797848547635
+     },
+     "last-modified-date": {
+      "value": 1797848547635
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Konstruktion und Kontext. Zum Begriff der Konstruktion und zur Rolle der Pragmatik"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.14220/9783737016698.125",
+        "external-id-normalized": {
+         "value": "10.14220/9783737016698.125",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.14220/9783737016698.125"
+     },
+     "type": "book-chapter",
+     "publication-date": {
+      "year": {
+       "value": "2024"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Konstruktionen, Kontexte, Gattungen. Constructions, Contexts, Genres"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449911",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848547612
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.14220/9783737016698",
+      "external-id-normalized": {
+       "value": "10.14220/9783737016698",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449906,
+     "created-date": {
+      "value": 1797848547612
+     },
+     "last-modified-date": {
+      "value": 1797848547612
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Konstruktionen, Kontexte, Gattungen. Constructions, Contexts, Genres"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.14220/9783737016698",
+        "external-id-normalized": {
+         "value": "10.14220/9783737016698",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.14220/9783737016698"
+     },
+     "type": "book",
+     "publication-date": {
+      "year": {
+       "value": "2024"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": null,
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449906",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797849822559
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.5281/zenodo.15373537",
+      "external-id-normalized": {
+       "value": "10.5281/zenodo.15373537",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": {
+       "value": "https://doi.org/10.5281/zenodo.15373537"
+      },
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449908,
+     "created-date": {
+      "value": 1797848547614
+     },
+     "last-modified-date": {
+      "value": 1797849822559
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "MAR.ELE – Corpus sobre la pronunciación del español por aprendientes de ELE en Marburg"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.5281/zenodo.15373537",
+        "external-id-normalized": {
+         "value": "10.5281/zenodo.15373537",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.5281/zenodo.15373537"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://marele.hispanistica.com/"
+     },
+     "type": "data-set",
+     "publication-date": {
+      "year": {
+       "value": "2024"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": null,
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449908",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848697956
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.55245/energeia.2024.001",
+      "external-id-normalized": {
+       "value": "10.55245/energeia.2024.001",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237450007,
+     "created-date": {
+      "value": 1797848595256
+     },
+     "last-modified-date": {
+      "value": 1797848697956
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Rethinking Standard Languages: On the Dynamics of Informal Standardization and Regionalization"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.55245/energeia.2024.001",
+        "external-id-normalized": {
+         "value": "10.55245/energeia.2024.001",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.55245/energeia.2024.001"
+     },
+     "type": "journal-article",
+     "publication-date": {
+      "year": {
+       "value": "2024"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Energeia. Online Journal for Linguistics, Language Philosophy and History of Linguistics"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237450007",
+     "display-index": "4"
+    },
+    {
+     "put-code": 170721818,
+     "created-date": {
+      "value": 1730397644141
+     },
+     "last-modified-date": {
+      "value": 1730397644141
+     },
+     "source": {
+      "source-orcid": null,
+      "source-client-id": {
+       "uri": "https://orcid.org/client/0000-0001-9884-1913",
+       "path": "0000-0001-9884-1913",
+       "host": "orcid.org"
+      },
+      "source-name": {
+       "value": "Crossref"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Rethinking Standard Languages: On the Dynamics of Informal Standardization and Regionalization"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.55245/energeia.2024.001",
+        "external-id-normalized": {
+         "value": "10.55245/energeia.2024.001",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.55245/energeia.2024.001"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.55245/energeia.2024.001"
+     },
+     "type": "journal-article",
+     "publication-date": {
+      "year": {
+       "value": "2024"
+      },
+      "month": {
+       "value": "10"
+      },
+      "day": {
+       "value": "31"
+      }
+     },
+     "journal-title": {
+      "value": "ENERGEIA. ONLINE JOURNAL FOR LINGUISTICS, LANGUAGE PHILOSOPHY AND HISTORY OF LINGUISTICS"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/170721818",
+     "display-index": "1"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848547639
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.1515/9783111453897-013",
+      "external-id-normalized": {
+       "value": "10.1515/9783111453897-013",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449913,
+     "created-date": {
+      "value": 1797848547639
+     },
+     "last-modified-date": {
+      "value": 1797848547639
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Voilà in the temporal discourse structure of narrative texts"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.1515/9783111453897-013",
+        "external-id-normalized": {
+         "value": "10.1515/9783111453897-013",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.1515/9783111453897-013"
+     },
+     "type": "book-chapter",
+     "publication-date": {
+      "year": {
+       "value": "2024"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Tense, Aspect and Discourse Structure"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449913",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848547639
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.14220/9783737016698.11",
+      "external-id-normalized": {
+       "value": "10.14220/9783737016698.11",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449914,
+     "created-date": {
+      "value": 1797848547639
+     },
+     "last-modified-date": {
+      "value": 1797848547639
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Von der Morphologie über die Syntax bis zum Diskurs: Konstruktionen, Kontexte und Gattungen"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.14220/9783737016698.11",
+        "external-id-normalized": {
+         "value": "10.14220/9783737016698.11",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.14220/9783737016698.11"
+     },
+     "type": "book-chapter",
+     "publication-date": {
+      "year": {
+       "value": "2024"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Konstruktionen, Kontexte, Gattungen. Constructions, Contexts, Genres"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449914",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848547642
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.1515/9783110668636-012",
+      "external-id-normalized": {
+       "value": "10.1515/9783110668636-012",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449916,
+     "created-date": {
+      "value": 1797848547642
+     },
+     "last-modified-date": {
+      "value": 1797848547642
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Discourse traditions, functional and cognitive linguistics"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.1515/9783110668636-012",
+        "external-id-normalized": {
+         "value": "10.1515/9783110668636-012",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.1515/9783110668636-012"
+     },
+     "type": "book-chapter",
+     "publication-date": {
+      "year": {
+       "value": "2023"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Manual of Discourse Traditions in Romance"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449916",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848704118
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.1075/cal.34.11tac",
+      "external-id-normalized": {
+       "value": "10.1075/cal.34.11tac",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237450008,
+     "created-date": {
+      "value": 1797848595256
+     },
+     "last-modified-date": {
+      "value": 1797848704118
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "From he aquí to aquí está. A case of constructional substitution and syntactic regularization"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.1075/cal.34.11tac",
+        "external-id-normalized": {
+         "value": "10.1075/cal.34.11tac",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.1075/cal.34.11tac"
+     },
+     "type": "book-chapter",
+     "publication-date": {
+      "year": {
+       "value": "2023"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Constructions in Spanish"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237450008",
+     "display-index": "5"
+    },
+    {
+     "put-code": 138951209,
+     "created-date": {
+      "value": 1689772649641
+     },
+     "last-modified-date": {
+      "value": 1751480133619
+     },
+     "source": {
+      "source-orcid": null,
+      "source-client-id": {
+       "uri": "https://orcid.org/client/0000-0001-9884-1913",
+       "path": "0000-0001-9884-1913",
+       "host": "orcid.org"
+      },
+      "source-name": {
+       "value": "Crossref"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "From he aquí to aquí está"
+      },
+      "subtitle": {
+       "value": "A case of constructional substitution and syntactic regularization"
+      },
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.1075/cal.34.11tac",
+        "external-id-normalized": {
+         "value": "10.1075/cal.34.11tac",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.1075/cal.34.11tac"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.1075/cal.34.11tac"
+     },
+     "type": "book-chapter",
+     "publication-date": {
+      "year": {
+       "value": "2023"
+      },
+      "month": {
+       "value": "07"
+      },
+      "day": {
+       "value": "18"
+      }
+     },
+     "journal-title": null,
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/138951209",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797849834791
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.3196/003581223836755958",
+      "external-id-normalized": {
+       "value": "10.3196/003581223836755958",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": {
+       "value": "https://doi.org/10.3196/003581223836755958"
+      },
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449957,
+     "created-date": {
+      "value": 1797848563982
+     },
+     "last-modified-date": {
+      "value": 1797849834791
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Rezension zu Gilles Col/Charlotte Danino/Stéphane Bikialo (Hg.): Polysémie, usages et fonctions de »voilà« (Beihefte zur Zeitschrift für romanische Philologie, 427). Berlin/Boston: De Gruyter 2020."
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.3196/003581223836755958",
+        "external-id-normalized": {
+         "value": "10.3196/003581223836755958",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.3196/003581223836755958"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.3196/003581223836755958"
+     },
+     "type": "book-review",
+     "publication-date": {
+      "year": {
+       "value": "2023"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Romanische Forschungen"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449957",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797849841967
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.3196/003581223837059248",
+      "external-id-normalized": {
+       "value": "10.3196/003581223837059248",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": {
+       "value": "https://doi.org/10.3196/003581223837059248"
+      },
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449970,
+     "created-date": {
+      "value": 1797848564004
+     },
+     "last-modified-date": {
+      "value": 1797849841967
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Rezension zu Marc Chalier: Les normes de prononciation du français. Une étude perceptive panfrancophone (Beihefte zur Zeitschrift für romanische Philologie, 454). Berlin/Boston: De Gruyter 2021."
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.3196/003581223837059248",
+        "external-id-normalized": {
+         "value": "10.3196/003581223837059248",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.3196/003581223837059248"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.3196/003581223837059248"
+     },
+     "type": "book-review",
+     "publication-date": {
+      "year": {
+       "value": "2023"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Romanische Forschungen"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449970",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848547642
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.4000/cognitextes.2233",
+      "external-id-normalized": {
+       "value": "10.4000/cognitextes.2233",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449920,
+     "created-date": {
+      "value": 1797848547642
+     },
+     "last-modified-date": {
+      "value": 1797848547642
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Reference, Deixis and Perspective. Aspectual Readings of Italian Ecco- and French Voilà-Constructions"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.4000/cognitextes.2233",
+        "external-id-normalized": {
+         "value": "10.4000/cognitextes.2233",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.4000/cognitextes.2233"
+     },
+     "type": "journal-article",
+     "publication-date": {
+      "year": {
+       "value": "2022"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "CogniTextes"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449920",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848377447
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.5771/9783465145790",
+      "external-id-normalized": {
+       "value": "10.5771/9783465145790",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449758,
+     "created-date": {
+      "value": 1797848377447
+     },
+     "last-modified-date": {
+      "value": 1797848377447
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Sprachliche Aufmerksamkeitslenkung. Historische Syntax und Pragmatik romanischer Zeigeaktkonstruktionen"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.5771/9783465145790",
+        "external-id-normalized": {
+         "value": "10.5771/9783465145790",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.5771/9783465145790"
+     },
+     "type": "book",
+     "publication-date": {
+      "year": {
+       "value": "2022"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": null,
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449758",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848377453
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.24201/nrfh.v69i2.3746",
+      "external-id-normalized": {
+       "value": "10.24201/nrfh.v69i2.3746",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449759,
+     "created-date": {
+      "value": 1797848377453
+     },
+     "last-modified-date": {
+      "value": 1797848377453
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Ahé en castellano medieval y su funcionalización narrativa en el Cantar de mio Cid"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.24201/nrfh.v69i2.3746",
+        "external-id-normalized": {
+         "value": "10.24201/nrfh.v69i2.3746",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.24201/nrfh.v69i2.3746"
+     },
+     "type": "journal-article",
+     "publication-date": {
+      "year": {
+       "value": "2021"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Nueva Revista de Filología Hispánica"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449759",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848547641
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.3196/003581221831922409",
+      "external-id-normalized": {
+       "value": "10.3196/003581221831922409",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449915,
+     "created-date": {
+      "value": 1797848547641
+     },
+     "last-modified-date": {
+      "value": 1797848547641
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Die historische Betrachtung der romanischen Sprachen. Zur Zukunft der Sprachgeschichte in der universitären Lehre"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.3196/003581221831922409",
+        "external-id-normalized": {
+         "value": "10.3196/003581221831922409",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.3196/003581221831922409"
+     },
+     "type": "journal-article",
+     "publication-date": {
+      "year": {
+       "value": "2021"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Romanische Forschungen"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449915",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848547844
+   },
+   "external-ids": {
+    "external-id": []
+   },
+   "work-summary": [
+    {
+     "put-code": 237449927,
+     "created-date": {
+      "value": 1797848547844
+     },
+     "last-modified-date": {
+      "value": 1797848547844
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Já lá vão seis meses que… Zur deiktisch-präsentativen Referenz auf Zeiträume im Portugiesischen"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": []
+     },
+     "url": null,
+     "type": "book-chapter",
+     "publication-date": {
+      "year": {
+       "value": "2021"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Konstruktionsgrammatische Zugänge zu romanischen Sprachen"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449927",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797849854078
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.1515/soci-2021-0017",
+      "external-id-normalized": {
+       "value": "10.1515/soci-2021-0017",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": {
+       "value": "https://doi.org/10.1515/soci-2021-0017"
+      },
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449959,
+     "created-date": {
+      "value": 1797848563987
+     },
+     "last-modified-date": {
+      "value": 1797849854078
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Rezension zu Benjamin Peter: L’Andalú – Sprache, Dialekt oder lokale Mundart? Zur diskursiven Konstruktion des Andalusischen (Beihefte zur Zeitschrift für romanische Philologie, 444). Berlin/Boston: De Gruyter."
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.1515/soci-2021-0017",
+        "external-id-normalized": {
+         "value": "10.1515/soci-2021-0017",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.1515/soci-2021-0017"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.1515/soci-2021-0017"
+     },
+     "type": "book-review",
+     "publication-date": {
+      "year": {
+       "value": "2021"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Sociolinguistica"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449959",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797849779516
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.3196/003581221833406239",
+      "external-id-normalized": {
+       "value": "10.3196/003581221833406239",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": {
+       "value": "https://doi.org/10.3196/003581221833406239"
+      },
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449956,
+     "created-date": {
+      "value": 1797848563981
+     },
+     "last-modified-date": {
+      "value": 1797849779516
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Rezension zu Luis Andrade Ciudad/Álvaro Ezcurra Rivero/Carlos Garatea Grau (Hg.): Léxico y contacto de lenguas en los Andes (Historia y contacto en textos indorrománicos, 1). Berlin et al.: Peter Lang 2019."
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.3196/003581221833406239",
+        "external-id-normalized": {
+         "value": "10.3196/003581221833406239",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.3196/003581221833406239"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.3196/003581221833406239"
+     },
+     "type": "book-review",
+     "publication-date": {
+      "year": {
+       "value": "2021"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Romanische Forschungen"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449956",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797849864142
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.1515/zrp-2021-0011",
+      "external-id-normalized": {
+       "value": "10.1515/zrp-2021-0011",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": {
+       "value": "https://doi.org/10.1515/zrp-2021-0011"
+      },
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449965,
+     "created-date": {
+      "value": 1797848563996
+     },
+     "last-modified-date": {
+      "value": 1797849864142
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Rezension zu Ursula Reutner (Hg.): Manuel des francophonies (Manuals of Romance Linguistics, 22). Berlin/Boston: De Gruyter 2017."
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.1515/zrp-2021-0011",
+        "external-id-normalized": {
+         "value": "10.1515/zrp-2021-0011",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.1515/zrp-2021-0011"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.1515/zrp-2021-0011"
+     },
+     "type": "book-review",
+     "publication-date": {
+      "year": {
+       "value": "2021"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Zeitschrift für romanische Philologie"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449965",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848547643
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.1515/roja-2021-0004",
+      "external-id-normalized": {
+       "value": "10.1515/roja-2021-0004",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449921,
+     "created-date": {
+      "value": 1797848547643
+     },
+     "last-modified-date": {
+      "value": 1797848547643
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Sprache, Genres und Diskurstraditionen. Kognitionslinguistische Modelle im Lichte der romanistischen Theoriebildung"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.1515/roja-2021-0004",
+        "external-id-normalized": {
+         "value": "10.1515/roja-2021-0004",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.1515/roja-2021-0004"
+     },
+     "type": "journal-article",
+     "publication-date": {
+      "year": {
+       "value": "2021"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Romanistisches Jahrbuch"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449921",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848547843
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "uri",
+      "external-id-value": "http://www.kit.gwi.uni-muenchen.de/?p=74970&v=1",
+      "external-id-normalized": {
+       "value": "http://www.kit.gwi.uni-muenchen.de/?p=74970&v=1",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449925,
+     "created-date": {
+      "value": 1797848547843
+     },
+     "last-modified-date": {
+      "value": 1797848547843
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Alpenromanische Sommercamps. Ein temporärer ‚kommunikativer Raum‘ als sprachplanerisches Kuriosum"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "uri",
+        "external-id-value": "http://www.kit.gwi.uni-muenchen.de/?p=74970&v=1",
+        "external-id-normalized": {
+         "value": "http://www.kit.gwi.uni-muenchen.de/?p=74970&v=1",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "http://www.kit.gwi.uni-muenchen.de/?p=74970&v=1"
+     },
+     "type": "book-chapter",
+     "publication-date": {
+      "year": {
+       "value": "2020"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Prof. Alpinista dal 1955. Festschrift für Thomas Krefeld zum 65. Geburtstag"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449925",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848547642
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.1515/9783110458084-007",
+      "external-id-normalized": {
+       "value": "10.1515/9783110458084-007",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449919,
+     "created-date": {
+      "value": 1797848547642
+     },
+     "last-modified-date": {
+      "value": 1797848547642
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Linguistic Norm in Cognitive Linguistics"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.1515/9783110458084-007",
+        "external-id-normalized": {
+         "value": "10.1515/9783110458084-007",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.1515/9783110458084-007"
+     },
+     "type": "book-chapter",
+     "publication-date": {
+      "year": {
+       "value": "2020"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Manual of Standardization in the Romance Languages"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449919",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848547613
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.1515/9783110458084",
+      "external-id-normalized": {
+       "value": "10.1515/9783110458084",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449907,
+     "created-date": {
+      "value": 1797848547613
+     },
+     "last-modified-date": {
+      "value": 1797848547613
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Manual of Standardization in the Romance Languages"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.1515/9783110458084",
+        "external-id-normalized": {
+         "value": "10.1515/9783110458084",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.1515/9783110458084"
+     },
+     "type": "book",
+     "publication-date": {
+      "year": {
+       "value": "2020"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": null,
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449907",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848547642
+   },
+   "external-ids": {
+    "external-id": []
+   },
+   "work-summary": [
+    {
+     "put-code": 237449917,
+     "created-date": {
+      "value": 1797848547642
+     },
+     "last-modified-date": {
+      "value": 1797848547642
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Notizen zu einer historisch-vergleichenden kognitiven Grammatik"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": []
+     },
+     "url": null,
+     "type": "book-chapter",
+     "publication-date": {
+      "year": {
+       "value": "2020"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Fachbewusstsein der Romanistik"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449917",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848547848
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.1515/9783110458084-001",
+      "external-id-normalized": {
+       "value": "10.1515/9783110458084-001",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449928,
+     "created-date": {
+      "value": 1797848547848
+     },
+     "last-modified-date": {
+      "value": 1797848547848
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Romance Standardology: Roots and Traditions"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.1515/9783110458084-001",
+        "external-id-normalized": {
+         "value": "10.1515/9783110458084-001",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.1515/9783110458084-001"
+     },
+     "type": "book-chapter",
+     "publication-date": {
+      "year": {
+       "value": "2020"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Manual of Standardization in the Romance Languages"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449928",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848547848
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.1515/9783110458084-025",
+      "external-id-normalized": {
+       "value": "10.1515/9783110458084-025",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449929,
+     "created-date": {
+      "value": 1797848547848
+     },
+     "last-modified-date": {
+      "value": 1797848547848
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Spanish: Orthography and Orthoepy"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.1515/9783110458084-025",
+        "external-id-normalized": {
+         "value": "10.1515/9783110458084-025",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.1515/9783110458084-025"
+     },
+     "type": "book-chapter",
+     "publication-date": {
+      "year": {
+       "value": "2020"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Manual of Standardization in the Romance Languages"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449929",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797849687152
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.3196/003581219825678096",
+      "external-id-normalized": {
+       "value": "10.3196/003581219825678096",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": {
+       "value": "https://doi.org/10.3196/003581219825678096"
+      },
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449960,
+     "created-date": {
+      "value": 1797848563992
+     },
+     "last-modified-date": {
+      "value": 1797849687152
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Rezension zu Johannes Kramer: Romanisch und Germanisch in Belgien und Luxemburg (Romanistik in Geschichte und Gegenwart, 22). Hamburg: Buske 2016."
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.3196/003581219825678096",
+        "external-id-normalized": {
+         "value": "10.3196/003581219825678096",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.3196/003581219825678096"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.3196/003581219825678096"
+     },
+     "type": "book-review",
+     "publication-date": {
+      "year": {
+       "value": "2019"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Romanische Forschungen"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449960",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797849700046
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.1515/zrp-2018-0077",
+      "external-id-normalized": {
+       "value": "10.1515/zrp-2018-0077",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": {
+       "value": "https://doi.org/10.1515/zrp-2018-0077"
+      },
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449962,
+     "created-date": {
+      "value": 1797848563991
+     },
+     "last-modified-date": {
+      "value": 1797849700046
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Rezension zu Lidia Becker: Sprachnationalistische Bewegungen in der Romania (Romanistik in Geschichte und Gegenwart, 21). Hamburg: Buske 2016."
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.1515/zrp-2018-0077",
+        "external-id-normalized": {
+         "value": "10.1515/zrp-2018-0077",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.1515/zrp-2018-0077"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.1515/zrp-2018-0077"
+     },
+     "type": "book-review",
+     "publication-date": {
+      "year": {
+       "value": "2018"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Zeitschrift für romanische Philologie"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449962",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848547840
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.3196/003581218823377778",
+      "external-id-normalized": {
+       "value": "10.3196/003581218823377778",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449922,
+     "created-date": {
+      "value": 1797848547840
+     },
+     "last-modified-date": {
+      "value": 1797848547840
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Romanische Sprachen und Romanische Sprachwissenschaft"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.3196/003581218823377778",
+        "external-id-normalized": {
+         "value": "10.3196/003581218823377778",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.3196/003581218823377778"
+     },
+     "type": "journal-article",
+     "publication-date": {
+      "year": {
+       "value": "2018"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Romanische Forschungen"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449922",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848547842
+   },
+   "external-ids": {
+    "external-id": []
+   },
+   "work-summary": [
+    {
+     "put-code": 237449924,
+     "created-date": {
+      "value": 1797848547842
+     },
+     "last-modified-date": {
+      "value": 1797848547842
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Die katalanische Sprachkultur am Beginn des 21. Jahrhunderts. Abgrenzungsdiskurs und moderne Sprachkritik"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": []
+     },
+     "url": null,
+     "type": "book-chapter",
+     "publication-date": {
+      "year": {
+       "value": "2017"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Sprachkritik und Sprachberatung in der Romania"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449924",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848547845
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.17118/11143/11927",
+      "external-id-normalized": {
+       "value": "10.17118/11143/11927",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449926,
+     "created-date": {
+      "value": 1797848547845
+     },
+     "last-modified-date": {
+      "value": 1797848547845
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "El discurso sobre las lenguas en El País: un análisis de las ideologías lingüísticas en la columna semanal Brou de llengua"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.17118/11143/11927",
+        "external-id-normalized": {
+         "value": "10.17118/11143/11927",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.17118/11143/11927"
+     },
+     "type": "journal-article",
+     "publication-date": {
+      "year": {
+       "value": "2017"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Circula. Revue d’idéologies linguistiques"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449926",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848547852
+   },
+   "external-ids": {
+    "external-id": []
+   },
+   "work-summary": [
+    {
+     "put-code": 237449931,
+     "created-date": {
+      "value": 1797848547852
+     },
+     "last-modified-date": {
+      "value": 1797848547852
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Minderheitensprachen und Öffentlichkeit"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": []
+     },
+     "url": null,
+     "type": "journal-article",
+     "publication-date": {
+      "year": {
+       "value": "2017"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Europäisches Journal für Minderheitenfragen"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449931",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797849720674
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.3196/003581217821153779",
+      "external-id-normalized": {
+       "value": "10.3196/003581217821153779",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": {
+       "value": "https://doi.org/10.3196/003581217821153779"
+      },
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449971,
+     "created-date": {
+      "value": 1797848564005
+     },
+     "last-modified-date": {
+      "value": 1797849720674
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Rezension zu Christina Ossenkop: Spanisch-portugiesischer Sprachkontakt in der Extremadura am Beispiel der Gemeinden Cedillo, Valencia de Alcántara und La Codosera (Pro Lingua, 48). Wilhelmsfeld: Egert 2013."
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.3196/003581217821153779",
+        "external-id-normalized": {
+         "value": "10.3196/003581217821153779",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.3196/003581217821153779"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.3196/003581217821153779"
+     },
+     "type": "book-review",
+     "publication-date": {
+      "year": {
+       "value": "2017"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Romanische Forschungen"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449971",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797849728676
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.3196/003581217822151608",
+      "external-id-normalized": {
+       "value": "10.3196/003581217822151608",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": {
+       "value": "https://doi.org/10.3196/003581217822151608"
+      },
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449961,
+     "created-date": {
+      "value": 1797848563991
+     },
+     "last-modified-date": {
+      "value": 1797849728676
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Rezension zu Elissa Pustka: Expressivität. Eine kognitive Theorie angewandt auf romanische Quantitätsausdrücke. Berlin: Erich Schmidt 2015."
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.3196/003581217822151608",
+        "external-id-normalized": {
+         "value": "10.3196/003581217822151608",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.3196/003581217822151608"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.3196/003581217822151608"
+     },
+     "type": "book-review",
+     "publication-date": {
+      "year": {
+       "value": "2017"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Romanische Forschungen"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449961",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848547840
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.57086/cpe.809",
+      "external-id-normalized": {
+       "value": "10.57086/cpe.809",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449923,
+     "created-date": {
+      "value": 1797848547840
+     },
+     "last-modified-date": {
+      "value": 1797848547840
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "La dimension éthologique de la «territorialité linguistique»"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.57086/cpe.809",
+        "external-id-normalized": {
+         "value": "10.57086/cpe.809",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.57086/cpe.809"
+     },
+     "type": "journal-article",
+     "publication-date": {
+      "year": {
+       "value": "2016"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Les Cahiers du GEPE"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449923",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797849740986
+   },
+   "external-ids": {
+    "external-id": []
+   },
+   "work-summary": [
+    {
+     "put-code": 237449963,
+     "created-date": {
+      "value": 1797848563995
+     },
+     "last-modified-date": {
+      "value": 1797849740986
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Rezension zu Jorge Cagiao y Conde/Juan Jiménez-Salcedo (Hg.), Políticas lingüísticas en democracias multilingües: ¿es evitable el conflicto? (Colección Investigación y Debate, 159). Madrid: Catarata 2015."
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": []
+     },
+     "url": null,
+     "type": "book-review",
+     "publication-date": {
+      "year": {
+       "value": "2016"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Revista Internacional de Lingüística Iberoamericana"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449963",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797849747535
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.3196/003581216818898769",
+      "external-id-normalized": {
+       "value": "10.3196/003581216818898769",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": {
+       "value": "https://doi.org/10.3196/003581216818898769"
+      },
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449968,
+     "created-date": {
+      "value": 1797848564003
+     },
+     "last-modified-date": {
+      "value": 1797849747535
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Rezension zu Karl Riedel: Die Vitalität des Okzitanischen an der französisch-okzitanischen Sprachgrenze am Beispiel Nyons (Pro Lingua, 47). Wilhelmsfeld: Egert 2013."
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.3196/003581216818898769",
+        "external-id-normalized": {
+         "value": "10.3196/003581216818898769",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.3196/003581216818898769"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.3196/003581216818898769"
+     },
+     "type": "book-review",
+     "publication-date": {
+      "year": {
+       "value": "2016"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Romanische Forschungen"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449968",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797849753238
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.3196/003581216819562157",
+      "external-id-normalized": {
+       "value": "10.3196/003581216819562157",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": {
+       "value": "https://doi.org/10.3196/003581216819562157"
+      },
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449966,
+     "created-date": {
+      "value": 1797848563998
+     },
+     "last-modified-date": {
+      "value": 1797849753238
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Rezension zu María Dolores Gordón Peral (Hg.): Lengua, espacio y sociedad. Investigaciones sobre normalización toponímica en Europa (Patronymica Romanica, 25). Berlin/Boston: De Gruyter 2013."
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.3196/003581216819562157",
+        "external-id-normalized": {
+         "value": "10.3196/003581216819562157",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.3196/003581216819562157"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.3196/003581216819562157"
+     },
+     "type": "book-review",
+     "publication-date": {
+      "year": {
+       "value": "2016"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Romanische Forschungen"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449966",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797849763093
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.3196/003581216818143225",
+      "external-id-normalized": {
+       "value": "10.3196/003581216818143225",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": {
+       "value": "https://doi.org/10.3196/003581216818143225"
+      },
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449972,
+     "created-date": {
+      "value": 1797848564004
+     },
+     "last-modified-date": {
+      "value": 1797849763093
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Rezension zu Peter Koch/Wulf Oesterreicher, Gesprochene Sprache in der Romania. Französisch, Italienisch, Spanisch (Romanistische Arbeitshefte, 31). Berlin/New York: De Gruyter, 2., aktualisierte und erweiterte Auflage 2011."
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.3196/003581216818143225",
+        "external-id-normalized": {
+         "value": "10.3196/003581216818143225",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.3196/003581216818143225"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.3196/003581216818143225"
+     },
+     "type": "book-review",
+     "publication-date": {
+      "year": {
+       "value": "2016"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Romanische Forschungen"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449972",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848547849
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.1515/9783110302219-011",
+      "external-id-normalized": {
+       "value": "10.1515/9783110302219-011",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449930,
+     "created-date": {
+      "value": 1797848547849
+     },
+     "last-modified-date": {
+      "value": 1797848547849
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Aménagement linguistique et défense institutionnalisée de la langue : les français régionaux et les langues des minorités"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.1515/9783110302219-011",
+        "external-id-normalized": {
+         "value": "10.1515/9783110302219-011",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.1515/9783110302219-011"
+     },
+     "type": "book-chapter",
+     "publication-date": {
+      "year": {
+       "value": "2015"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Manuel de linguistique française"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449930",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848563978
+   },
+   "external-ids": {
+    "external-id": []
+   },
+   "work-summary": [
+    {
+     "put-code": 237449953,
+     "created-date": {
+      "value": 1797848563978
+     },
+     "last-modified-date": {
+      "value": 1797848563978
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "La syntaxe"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": []
+     },
+     "url": null,
+     "type": "book-chapter",
+     "publication-date": {
+      "year": {
+       "value": "2015"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "‚De diz comandemenz en la lei‘. Le décalogue anglo-normand selon le manuscrit BL Cotton Nero A.III: texte, langue et traditions"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449953",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848547612
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.1515/9783110407136",
+      "external-id-normalized": {
+       "value": "10.1515/9783110407136",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449904,
+     "created-date": {
+      "value": 1797848547612
+     },
+     "last-modified-date": {
+      "value": 1797848547612
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Sprache und Raum in der Romania. Fallstudien zu Belgien, Frankreich, der Schweiz und Spanien"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.1515/9783110407136",
+        "external-id-normalized": {
+         "value": "10.1515/9783110407136",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.1515/9783110407136"
+     },
+     "type": "book",
+     "publication-date": {
+      "year": {
+       "value": "2015"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": null,
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449904",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848563981
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.14220/9783737004473.241",
+      "external-id-normalized": {
+       "value": "10.14220/9783737004473.241",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449954,
+     "created-date": {
+      "value": 1797848563981
+     },
+     "last-modified-date": {
+      "value": 1797848563981
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Substituyendo el ‘frac’ o el ‘smoking’ por la democrática chaqueta – Zur Kultivierung der Aussprache im Spanischen"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.14220/9783737004473.241",
+        "external-id-normalized": {
+         "value": "10.14220/9783737004473.241",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.14220/9783737004473.241"
+     },
+     "type": "book-chapter",
+     "publication-date": {
+      "year": {
+       "value": "2015"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Historische Sprachwissenschaft als philologische Kulturwissenschaft in der Romanistik. Festschrift für Franz Lebsanft zum 60. Geburtstag"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449954",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848563963
+   },
+   "external-ids": {
+    "external-id": []
+   },
+   "work-summary": [
+    {
+     "put-code": 237449948,
+     "created-date": {
+      "value": 1797848563963
+     },
+     "last-modified-date": {
+      "value": 1797848563963
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Die Europäische Charta der Regional- oder Minderheitensprachen im südosteuropäischen Kontext. Sprachenschutz und das Problem der territorial application"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": []
+     },
+     "url": null,
+     "type": "book-chapter",
+     "publication-date": {
+      "year": {
+       "value": "2014"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Babel Balkan? Politische und soziokulturelle Kontexte von Sprache in Südosteuropa"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449948",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797850172698
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.3196/003581214814019058",
+      "external-id-normalized": {
+       "value": "10.3196/003581214814019058",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": {
+       "value": "https://doi.org/10.3196/003581214814019058"
+      },
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449967,
+     "created-date": {
+      "value": 1797848563999
+     },
+     "last-modified-date": {
+      "value": 1797850172698
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Rezension zu Olivier Moliner: Frankreichs Regionalsprachen im Parlament. Von der „Petition pour les langues provinciales“ 1870 zur „Loi Deixonne“ 1951 (Beihefte zu Quo vadis, Romania, 36). Wien: Praesens 2010."
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.3196/003581214814019058",
+        "external-id-normalized": {
+         "value": "10.3196/003581214814019058",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.3196/003581214814019058"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.3196/003581214814019058"
+     },
+     "type": "book-review",
+     "publication-date": {
+      "year": {
+       "value": "2014"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Romanische Forschungen"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449967",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797850249910
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.3196/003581213808754456",
+      "external-id-normalized": {
+       "value": "10.3196/003581213808754456",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": {
+       "value": "https://doi.org/10.3196/003581213808754456"
+      },
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449969,
+     "created-date": {
+      "value": 1797848564004
+     },
+     "last-modified-date": {
+      "value": 1797850249910
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Rezension zu Bruno Moretti/Elena Maria Pandolfi/Matteo Casoni (Hg.): Vitalità di una lingua minoritaria. Aspetti e proposte metodologiche. Vitality of a Minority Language. Aspects and Methodological Issues. Atti del convegno di Bellinzona, 15–16 ottobre 2010 (Il Cannocchiale, 14). Bellinzona: Osservatorio linguistico della Svizzera italiana 2011."
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.3196/003581213808754456",
+        "external-id-normalized": {
+         "value": "10.3196/003581213808754456",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.3196/003581213808754456"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.3196/003581213808754456"
+     },
+     "type": "book-review",
+     "publication-date": {
+      "year": {
+       "value": "2013"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Romanische Forschungen"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449969",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797850135266
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.3196/003581213807731966",
+      "external-id-normalized": {
+       "value": "10.3196/003581213807731966",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": {
+       "value": "https://doi.org/10.3196/003581213807731966"
+      },
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449973,
+     "created-date": {
+      "value": 1797848564012
+     },
+     "last-modified-date": {
+      "value": 1797850135266
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Rezension zu Sebastian Postlep: Zwischen Huesca und Lérida. Perzeptive Profilierung eines diatopischen Kontinuums. Frankfurt a.M.: Lang 2010 (Spazi comunicativi/Kommunikative Räume, 9)."
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.3196/003581213807731966",
+        "external-id-normalized": {
+         "value": "10.3196/003581213807731966",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.3196/003581213807731966"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.3196/003581213807731966"
+     },
+     "type": "book-review",
+     "publication-date": {
+      "year": {
+       "value": "2013"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Romanische Forschungen"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449973",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848563985
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.1515/9783110276695.87",
+      "external-id-normalized": {
+       "value": "10.1515/9783110276695.87",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449958,
+     "created-date": {
+      "value": 1797848563985
+     },
+     "last-modified-date": {
+      "value": 1797848563985
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Belgien. Territorialitätsprinzip und Minderheitenproblematik vor dem Hintergrund der ECRM"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.1515/9783110276695.87",
+        "external-id-normalized": {
+         "value": "10.1515/9783110276695.87",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.1515/9783110276695.87"
+     },
+     "type": "book-chapter",
+     "publication-date": {
+      "year": {
+       "value": "2012"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Die Sprachpolitik des Europarats. Die ‚Europäische Charta der Regional- oder Minderheitensprachen‘ aus linguistischer und juristischer Sicht"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449958",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848563975
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.1515/9783110240849.133",
+      "external-id-normalized": {
+       "value": "10.1515/9783110240849.133",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449952,
+     "created-date": {
+      "value": 1797848563975
+     },
+     "last-modified-date": {
+      "value": 1797848563975
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Liechtenstein (Fürstentum Liechtenstein)"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.1515/9783110240849.133",
+        "external-id-normalized": {
+         "value": "10.1515/9783110240849.133",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.1515/9783110240849.133"
+     },
+     "type": "book-chapter",
+     "publication-date": {
+      "year": {
+       "value": "2012"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Europäische Charta der Regional- oder Minderheitensprachen. Ein Handbuch zur Sprachpolitik des Europarats"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449952",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848563981
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.1515/9783110240849.137",
+      "external-id-normalized": {
+       "value": "10.1515/9783110240849.137",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449955,
+     "created-date": {
+      "value": 1797848563981
+     },
+     "last-modified-date": {
+      "value": 1797848563981
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Luxemburg (Grand-Duché de Luxembourg)"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.1515/9783110240849.137",
+        "external-id-normalized": {
+         "value": "10.1515/9783110240849.137",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.1515/9783110240849.137"
+     },
+     "type": "book-chapter",
+     "publication-date": {
+      "year": {
+       "value": "2012"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Europäische Charta der Regional- oder Minderheitensprachen. Ein Handbuch zur Sprachpolitik des Europarats"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449955",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797850273786
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.3196/003581212802834841",
+      "external-id-normalized": {
+       "value": "10.3196/003581212802834841",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": {
+       "value": "https://doi.org/10.3196/003581212802834841"
+      },
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449974,
+     "created-date": {
+      "value": 1797848564017
+     },
+     "last-modified-date": {
+      "value": 1797850273786
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Rezension zu Alain Viaut/Joël Pailhé (Hg.): Langue et espace. Pessac: Maison des Sciences de l’Homme d’Aquitaine 2010."
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.3196/003581212802834841",
+        "external-id-normalized": {
+         "value": "10.3196/003581212802834841",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.3196/003581212802834841"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.3196/003581212802834841"
+     },
+     "type": "book-review",
+     "publication-date": {
+      "year": {
+       "value": "2012"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Romanische Forschungen"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449974",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848563971
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.1515/9783110240849.265",
+      "external-id-normalized": {
+       "value": "10.1515/9783110240849.265",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449951,
+     "created-date": {
+      "value": 1797848563971
+     },
+     "last-modified-date": {
+      "value": 1797848563971
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Schweiz (Schweizerische Eidgenossenschaft)"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.1515/9783110240849.265",
+        "external-id-normalized": {
+         "value": "10.1515/9783110240849.265",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.1515/9783110240849.265"
+     },
+     "type": "book-chapter",
+     "publication-date": {
+      "year": {
+       "value": "2012"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Europäische Charta der Regional- oder Minderheitensprachen. Ein Handbuch zur Sprachpolitik des Europarats"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449951",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848563968
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.1515/9783110240849.319",
+      "external-id-normalized": {
+       "value": "10.1515/9783110240849.319",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449950,
+     "created-date": {
+      "value": 1797848563968
+     },
+     "last-modified-date": {
+      "value": 1797848563968
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Slowenien (Republika Slovenija)"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.1515/9783110240849.319",
+        "external-id-normalized": {
+         "value": "10.1515/9783110240849.319",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.1515/9783110240849.319"
+     },
+     "type": "book-chapter",
+     "publication-date": {
+      "year": {
+       "value": "2012"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Europäische Charta der Regional- oder Minderheitensprachen. Ein Handbuch zur Sprachpolitik des Europarats"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449950",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848563966
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.1515/9783110240849.335",
+      "external-id-normalized": {
+       "value": "10.1515/9783110240849.335",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449949,
+     "created-date": {
+      "value": 1797848563966
+     },
+     "last-modified-date": {
+      "value": 1797848563966
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Spanien (Reino de España)"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.1515/9783110240849.335",
+        "external-id-normalized": {
+         "value": "10.1515/9783110240849.335",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.1515/9783110240849.335"
+     },
+     "type": "book-chapter",
+     "publication-date": {
+      "year": {
+       "value": "2012"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Europäische Charta der Regional- oder Minderheitensprachen. Ein Handbuch zur Sprachpolitik des Europarats"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449949",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797848563996
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.3196/003581211796029376",
+      "external-id-normalized": {
+       "value": "10.3196/003581211796029376",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": null,
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449964,
+     "created-date": {
+      "value": 1797848563996
+     },
+     "last-modified-date": {
+      "value": 1797848563996
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Plurizentrik und normativer Diskurs in der Nueva gramática de la lengua española"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.3196/003581211796029376",
+        "external-id-normalized": {
+         "value": "10.3196/003581211796029376",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.3196/003581211796029376"
+     },
+     "type": "journal-article",
+     "publication-date": {
+      "year": {
+       "value": "2011"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Romanische Forschungen"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449964",
+     "display-index": "0"
+    }
+   ]
+  },
+  {
+   "last-modified-date": {
+    "value": 1797850290883
+   },
+   "external-ids": {
+    "external-id": [
+     {
+      "external-id-type": "doi",
+      "external-id-value": "10.3196/003581211798716993",
+      "external-id-normalized": {
+       "value": "10.3196/003581211798716993",
+       "transient": true
+      },
+      "external-id-normalized-error": null,
+      "external-id-url": {
+       "value": "https://doi.org/10.3196/003581211798716993"
+      },
+      "external-id-relationship": "self"
+     }
+    ]
+   },
+   "work-summary": [
+    {
+     "put-code": 237449975,
+     "created-date": {
+      "value": 1797848564190
+     },
+     "last-modified-date": {
+      "value": 1797850290883
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Rezension zu Clara Curell Aguilà: Diccionario de galicismos del español peninsular contemporáneo (Bibliothèque de Linguistique Romane, 5). Strasbourg: Editions de linguistique et de philologie 2009."
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.3196/003581211798716993",
+        "external-id-normalized": {
+         "value": "10.3196/003581211798716993",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.3196/003581211798716993"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "url": {
+      "value": "https://doi.org/10.3196/003581211798716993"
+     },
+     "type": "book-review",
+     "publication-date": {
+      "year": {
+       "value": "2011"
+      },
+      "month": null,
+      "day": null
+     },
+     "journal-title": {
+      "value": "Romanische Forschungen"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449975",
+     "display-index": "0"
+    }
+   ]
+  }
+ ],
+ "path": "/0000-0002-6716-7839/works"
+}

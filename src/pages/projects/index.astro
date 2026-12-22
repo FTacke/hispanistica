@@ -1,0 +1,21 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ProjectRow from '../../components/ProjectRow.astro';
+import { projects, projectGroups } from '../../data/site';
+---
+<SiteLayout title="Projects" description="Research projects, corpus infrastructures and teaching projects of Felix Tacke." current="projects">
+  <div class="wrap">
+    <div class="page-head" style="padding-bottom:1.25rem">
+      <h1>Projects</h1>
+    </div>
+
+    {projectGroups.map((g) => (
+      <section class="pd-section" aria-labelledby={`g-${g.id}`}>
+        <h2 class="group-h" id={`g-${g.id}`}>{g.href ? <a href={g.href}>{g.title}</a> : g.title}</h2>
+        <div class="prows">
+          {projects.filter((p) => p.group === g.id).map((p) => <ProjectRow project={p} />)}
+        </div>
+      </section>
+    ))}
+  </div>
+</SiteLayout>

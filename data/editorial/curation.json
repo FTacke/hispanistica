@@ -1,0 +1,444 @@
+{
+ "_readme": "Editorial layer, kept separate from the synchronised ORCID snapshot and never overwritten by the sync. Key = stable work id (DOI, or nd-… for works without DOI). `themes`: ids from themes.json (multiple only where it adds substantive value). `projects`: related project slugs. Optional per item: `links` [{label, href}], `featured` true. `_label` is only a reading aid. Status: first editorial draft, not yet scientifically reviewed.",
+ "status": "draft",
+ "items": {
+  "10.5281/zenodo.15360942": {
+   "_label": "2026 · Corpus Radiofónico Panhispánico (CO.RA.PAN)",
+   "themes": [
+    "digital-corpus",
+    "variation-standardization"
+   ],
+   "projects": [
+    "corapan"
+   ]
+  },
+  "nd-2026-einleitung-6ffb3d": {
+   "_label": "2026 · Einleitung",
+   "themes": [
+    "linguistics-education"
+   ],
+   "projects": [
+    "linguistik"
+   ]
+  },
+  "10.17192/openumr/598": {
+   "_label": "2026 · Linguistik im Spanischunterricht. Ein digitales Lehrbuch für (angehend",
+   "themes": [
+    "linguistics-education"
+   ],
+   "projects": [
+    "linguistik"
+   ]
+  },
+  "10.4324/9781003629078-9": {
+   "_label": "2026 · Minority languages and democracy in Germany and Spain. Current trends ",
+   "themes": [
+    "language-policy-minority"
+   ]
+  },
+  "10.17118/11143/25719": {
+   "_label": "2026 · Rezension zu Große, Sybille (2026): Sprachnorm und Sprachnormierung im",
+   "themes": [
+    "variation-standardization"
+   ]
+  },
+  "nd-2026-rezension-zu-sinner-carsten-pla-112967": {
+   "_label": "2026 · Rezension zu Sinner, Carsten/Pla Colomer, Francisco Pedro/Valman, Gise",
+   "themes": [
+    "variation-standardization",
+    "phonetics-phonology"
+   ]
+  },
+  "nd-2025-a-corpus-driven-approach-to-8639d5": {
+   "_label": "2025 · A corpus-driven approach to emerging national standard varieties in Sp",
+   "themes": [
+    "variation-standardization",
+    "digital-corpus"
+   ],
+   "projects": [
+    "corapan",
+    "dfg-pluricentricity"
+   ]
+  },
+  "10.1515/9783110686593-005": {
+   "_label": "2025 · Language and Space",
+   "themes": [
+    "language-space"
+   ]
+  },
+  "10.14220/9783737016698.361": {
+   "_label": "2024 · Constructions and discourse traditions across languages. The case of s",
+   "themes": [
+    "grammar-cognition-discourse"
+   ]
+  },
+  "nd-2024-die-rekonfiguration-und-modernisierung-romanischer-52fcf4": {
+   "_label": "2024 · Die Rekonfiguration und Modernisierung romanischer Standardsprachen: Z",
+   "themes": [
+    "variation-standardization",
+    "historical-linguistics"
+   ]
+  },
+  "nd-2024-informal-standardization-and-the-regionalization-73dac2": {
+   "_label": "2024 · Informal Standardization and the Regionalization of Language Norms",
+   "themes": [
+    "variation-standardization"
+   ]
+  },
+  "10.14220/9783737016698.125": {
+   "_label": "2024 · Konstruktion und Kontext. Zum Begriff der Konstruktion und zur Rolle d",
+   "themes": [
+    "grammar-cognition-discourse"
+   ]
+  },
+  "10.14220/9783737016698": {
+   "_label": "2024 · Konstruktionen, Kontexte, Gattungen. Constructions, Contexts, Genres",
+   "themes": [
+    "grammar-cognition-discourse"
+   ]
+  },
+  "10.5281/zenodo.15373537": {
+   "_label": "2024 · MAR.ELE – Corpus sobre la pronunciación del español por aprendientes d",
+   "themes": [
+    "digital-corpus",
+    "linguistics-education",
+    "phonetics-phonology"
+   ],
+   "projects": [
+    "marele"
+   ]
+  },
+  "10.55245/energeia.2024.001": {
+   "_label": "2024 · Rethinking Standard Languages: On the Dynamics of Informal Standardiza",
+   "themes": [
+    "variation-standardization"
+   ],
+   "projects": [
+    "dfg-pluricentricity"
+   ]
+  },
+  "10.1515/9783111453897-013": {
+   "_label": "2024 · Voilà in the temporal discourse structure of narrative texts",
+   "themes": [
+    "grammar-cognition-discourse"
+   ]
+  },
+  "10.14220/9783737016698.11": {
+   "_label": "2024 · Von der Morphologie über die Syntax bis zum Diskurs: Konstruktionen, K",
+   "themes": [
+    "grammar-cognition-discourse"
+   ]
+  },
+  "10.1515/9783110668636-012": {
+   "_label": "2023 · Discourse traditions, functional and cognitive linguistics",
+   "themes": [
+    "grammar-cognition-discourse"
+   ]
+  },
+  "10.1075/cal.34.11tac": {
+   "_label": "2023 · From he aquí to aquí está. A case of constructional substitution and s",
+   "themes": [
+    "grammar-cognition-discourse",
+    "historical-linguistics"
+   ]
+  },
+  "10.3196/003581223836755958": {
+   "_label": "2023 · Rezension zu Gilles Col/Charlotte Danino/Stéphane Bikialo (Hg.): Polys",
+   "themes": [
+    "grammar-cognition-discourse"
+   ]
+  },
+  "10.3196/003581223837059248": {
+   "_label": "2023 · Rezension zu Marc Chalier: Les normes de prononciation du français. Un",
+   "themes": [
+    "variation-standardization",
+    "phonetics-phonology"
+   ]
+  },
+  "10.4000/cognitextes.2233": {
+   "_label": "2022 · Reference, Deixis and Perspective. Aspectual Readings of Italian Ecco-",
+   "themes": [
+    "grammar-cognition-discourse"
+   ]
+  },
+  "10.5771/9783465145790": {
+   "_label": "2022 · Sprachliche Aufmerksamkeitslenkung. Historische Syntax und Pragmatik r",
+   "themes": [
+    "grammar-cognition-discourse",
+    "historical-linguistics"
+   ]
+  },
+  "10.24201/nrfh.v69i2.3746": {
+   "_label": "2021 · Ahé en castellano medieval y su funcionalización narrativa en el Canta",
+   "themes": [
+    "historical-linguistics",
+    "grammar-cognition-discourse"
+   ]
+  },
+  "10.3196/003581221831922409": {
+   "_label": "2021 · Die historische Betrachtung der romanischen Sprachen. Zur Zukunft der ",
+   "themes": [
+    "historical-linguistics",
+    "linguistics-education"
+   ]
+  },
+  "nd-2021-ja-la-vao-seis-meses-41e28f": {
+   "_label": "2021 · Já lá vão seis meses que… Zur deiktisch-präsentativen Referenz auf Zei",
+   "themes": [
+    "grammar-cognition-discourse"
+   ]
+  },
+  "10.1515/soci-2021-0017": {
+   "_label": "2021 · Rezension zu Benjamin Peter: L’Andalú – Sprache, Dialekt oder lokale M",
+   "themes": [
+    "variation-standardization"
+   ]
+  },
+  "10.3196/003581221833406239": {
+   "_label": "2021 · Rezension zu Luis Andrade Ciudad/Álvaro Ezcurra Rivero/Carlos Garatea ",
+   "themes": [
+    "multilingualism-migration"
+   ]
+  },
+  "10.1515/zrp-2021-0011": {
+   "_label": "2021 · Rezension zu Ursula Reutner (Hg.): Manuel des francophonies (Manuals o",
+   "themes": [
+    "variation-standardization"
+   ]
+  },
+  "10.1515/roja-2021-0004": {
+   "_label": "2021 · Sprache, Genres und Diskurstraditionen. Kognitionslinguistische Modell",
+   "themes": [
+    "grammar-cognition-discourse"
+   ]
+  },
+  "nd-2020-alpenromanische-sommercamps-ein-temporarer-kommunikativer-61c648": {
+   "_label": "2020 · Alpenromanische Sommercamps. Ein temporärer ‚kommunikativer Raum‘ als ",
+   "themes": [
+    "language-policy-minority",
+    "language-space"
+   ]
+  },
+  "10.1515/9783110458084-007": {
+   "_label": "2020 · Linguistic Norm in Cognitive Linguistics",
+   "themes": [
+    "variation-standardization",
+    "grammar-cognition-discourse"
+   ]
+  },
+  "10.1515/9783110458084": {
+   "_label": "2020 · Manual of Standardization in the Romance Languages",
+   "themes": [
+    "variation-standardization"
+   ]
+  },
+  "nd-2020-notizen-zu-einer-historisch-vergleichenden-ab7d34": {
+   "_label": "2020 · Notizen zu einer historisch-vergleichenden kognitiven Grammatik",
+   "themes": [
+    "historical-linguistics",
+    "grammar-cognition-discourse"
+   ]
+  },
+  "10.1515/9783110458084-001": {
+   "_label": "2020 · Romance Standardology: Roots and Traditions",
+   "themes": [
+    "variation-standardization",
+    "historical-linguistics"
+   ]
+  },
+  "10.1515/9783110458084-025": {
+   "_label": "2020 · Spanish: Orthography and Orthoepy",
+   "themes": [
+    "variation-standardization",
+    "phonetics-phonology"
+   ]
+  },
+  "10.3196/003581219825678096": {
+   "_label": "2019 · Rezension zu Johannes Kramer: Romanisch und Germanisch in Belgien und ",
+   "themes": [
+    "language-space",
+    "multilingualism-migration"
+   ]
+  },
+  "10.1515/zrp-2018-0077": {
+   "_label": "2018 · Rezension zu Lidia Becker: Sprachnationalistische Bewegungen in der Ro",
+   "themes": [
+    "language-policy-minority"
+   ]
+  },
+  "10.3196/003581218823377778": {
+   "_label": "2018 · Romanische Sprachen und Romanische Sprachwissenschaft",
+   "themes": [
+    "historical-linguistics"
+   ]
+  },
+  "nd-2017-die-katalanische-sprachkultur-am-beginn-6ec1e9": {
+   "_label": "2017 · Die katalanische Sprachkultur am Beginn des 21. Jahrhunderts. Abgrenzu",
+   "themes": [
+    "variation-standardization",
+    "language-policy-minority"
+   ]
+  },
+  "10.17118/11143/11927": {
+   "_label": "2017 · El discurso sobre las lenguas en El País: un análisis de las ideología",
+   "themes": [
+    "language-policy-minority"
+   ]
+  },
+  "nd-2017-minderheitensprachen-und-offentlichkeit-6d26cd": {
+   "_label": "2017 · Minderheitensprachen und Öffentlichkeit",
+   "themes": [
+    "language-policy-minority"
+   ]
+  },
+  "10.3196/003581217821153779": {
+   "_label": "2017 · Rezension zu Christina Ossenkop: Spanisch-portugiesischer Sprachkontak",
+   "themes": [
+    "language-space",
+    "multilingualism-migration"
+   ]
+  },
+  "10.3196/003581217822151608": {
+   "_label": "2017 · Rezension zu Elissa Pustka: Expressivität. Eine kognitive Theorie ange",
+   "themes": [
+    "grammar-cognition-discourse"
+   ]
+  },
+  "10.57086/cpe.809": {
+   "_label": "2016 · La dimension éthologique de la «territorialité linguistique»",
+   "themes": [
+    "language-space",
+    "language-policy-minority"
+   ]
+  },
+  "nd-2016-rezension-zu-jorge-cagiao-y-c73bc9": {
+   "_label": "2016 · Rezension zu Jorge Cagiao y Conde/Juan Jiménez-Salcedo (Hg.), Política",
+   "themes": [
+    "language-policy-minority"
+   ]
+  },
+  "10.3196/003581216818898769": {
+   "_label": "2016 · Rezension zu Karl Riedel: Die Vitalität des Okzitanischen an der franz",
+   "themes": [
+    "language-policy-minority"
+   ]
+  },
+  "10.3196/003581216819562157": {
+   "_label": "2016 · Rezension zu María Dolores Gordón Peral (Hg.): Lengua, espacio y socie",
+   "themes": [
+    "language-space"
+   ]
+  },
+  "10.3196/003581216818143225": {
+   "_label": "2016 · Rezension zu Peter Koch/Wulf Oesterreicher, Gesprochene Sprache in der",
+   "themes": [
+    "variation-standardization"
+   ]
+  },
+  "10.1515/9783110302219-011": {
+   "_label": "2015 · Aménagement linguistique et défense institutionnalisée de la langue : ",
+   "themes": [
+    "language-policy-minority"
+   ]
+  },
+  "nd-2015-la-syntaxe-58546b": {
+   "_label": "2015 · La syntaxe",
+   "themes": [
+    "historical-linguistics"
+   ]
+  },
+  "10.1515/9783110407136": {
+   "_label": "2015 · Sprache und Raum in der Romania. Fallstudien zu Belgien, Frankreich, d",
+   "themes": [
+    "language-space",
+    "language-policy-minority"
+   ]
+  },
+  "10.14220/9783737004473.241": {
+   "_label": "2015 · Substituyendo el ‘frac’ o el ‘smoking’ por la democrática chaqueta – Z",
+   "themes": [
+    "variation-standardization",
+    "historical-linguistics",
+    "phonetics-phonology"
+   ]
+  },
+  "nd-2014-die-europaische-charta-der-regional-25e967": {
+   "_label": "2014 · Die Europäische Charta der Regional- oder Minderheitensprachen im südo",
+   "themes": [
+    "language-policy-minority"
+   ]
+  },
+  "10.3196/003581214814019058": {
+   "_label": "2014 · Rezension zu Olivier Moliner: Frankreichs Regionalsprachen im Parlamen",
+   "themes": [
+    "language-policy-minority"
+   ]
+  },
+  "10.3196/003581213808754456": {
+   "_label": "2013 · Rezension zu Bruno Moretti/Elena Maria Pandolfi/Matteo Casoni (Hg.): V",
+   "themes": [
+    "language-policy-minority"
+   ]
+  },
+  "10.3196/003581213807731966": {
+   "_label": "2013 · Rezension zu Sebastian Postlep: Zwischen Huesca und Lérida. Perzeptive",
+   "themes": [
+    "language-space"
+   ]
+  },
+  "10.1515/9783110276695.87": {
+   "_label": "2012 · Belgien. Territorialitätsprinzip und Minderheitenproblematik vor dem H",
+   "themes": [
+    "language-policy-minority"
+   ]
+  },
+  "10.1515/9783110240849.133": {
+   "_label": "2012 · Liechtenstein (Fürstentum Liechtenstein)",
+   "themes": [
+    "language-policy-minority"
+   ]
+  },
+  "10.1515/9783110240849.137": {
+   "_label": "2012 · Luxemburg (Grand-Duché de Luxembourg)",
+   "themes": [
+    "language-policy-minority"
+   ]
+  },
+  "10.3196/003581212802834841": {
+   "_label": "2012 · Rezension zu Alain Viaut/Joël Pailhé (Hg.): Langue et espace. Pessac: ",
+   "themes": [
+    "language-space"
+   ]
+  },
+  "10.1515/9783110240849.265": {
+   "_label": "2012 · Schweiz (Schweizerische Eidgenossenschaft)",
+   "themes": [
+    "language-policy-minority"
+   ]
+  },
+  "10.1515/9783110240849.319": {
+   "_label": "2012 · Slowenien (Republika Slovenija)",
+   "themes": [
+    "language-policy-minority"
+   ]
+  },
+  "10.1515/9783110240849.335": {
+   "_label": "2012 · Spanien (Reino de España)",
+   "themes": [
+    "language-policy-minority"
+   ]
+  },
+  "10.3196/003581211796029376": {
+   "_label": "2011 · Plurizentrik und normativer Diskurs in der Nueva gramática de la lengu",
+   "themes": [
+    "variation-standardization"
+   ]
+  },
+  "10.3196/003581211798716993": {
+   "_label": "2011 · Rezension zu Clara Curell Aguilà: Diccionario de galicismos del españo",
+   "themes": [
+    "historical-linguistics"
+   ]
+  }
+ }
+}

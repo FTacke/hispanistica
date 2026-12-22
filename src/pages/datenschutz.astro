@@ -1,0 +1,110 @@
+---
+/**
+ * Privacy statement (German). Text structure and wording given by the owner; technical statements follow
+ * src/components/Statistics.astro and the sources listed in docs/privacy.md. Released by the owner as controller on
+ * 2026-12-22; this is not a legal review. A change in substance needs a new release (`privacyReviewed`).
+ */
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { statistics, privacyReviewed } from '../data/privacy';
+import { profile } from '../data/site';
+---
+<SiteLayout title="Datenschutz" lang="de" description="Datenschutzerklärung zu hispanistica.com" noindex={!privacyReviewed}>
+  <div class="wrap" lang="de">
+    <div class="page-head" style="padding-bottom:1.25rem">
+      <h1>Datenschutz</h1>
+    </div>
+    <div class="detail legal">
+      {import.meta.env.DEV && !privacyReviewed && (
+        <p class="format-note"><strong>Entwurf.</strong> Dieser Text ist noch nicht rechtlich geprüft. Der Hinweis erscheint nur in der Entwicklung; bis zur Freigabe wird die Website nicht veröffentlicht.</p>
+      )}
+
+      <h2>Verantwortlicher</h2>
+      <p>
+        Prof. Dr. {profile.name}<br />
+        Anschrift: siehe <a href="/impressum/">Impressum</a><br />
+        E-Mail: <a href={`mailto:${profile.email}`}>{profile.email}</a>
+      </p>
+      <p>
+        Diese persönliche wissenschaftliche Website wird von Prof. Dr. {profile.name} eigenständig betrieben. Die
+        Philipps-Universität Marburg ist als institutionelle Zugehörigkeit genannt und nicht Verantwortliche für diese
+        Website.
+      </p>
+
+      <h2>Bereitstellung der Website</h2>
+      <p>
+        Diese Website wird über GitHub Pages bereitgestellt (GitHub, Inc., USA, bzw. GitHub B.V., Niederlande). Beim Aufruf
+        verarbeitet der Hosting-Anbieter technisch erforderliche Verbindungsdaten, insbesondere die IP-Adresse. Nach
+        Angaben von GitHub wird die IP-Adresse der Besucherinnen und Besucher von GitHub-Pages-Seiten zu
+        Sicherheitszwecken protokolliert und gespeichert.
+      </p>
+      <p>
+        Die Verarbeitung dient der Bereitstellung, Sicherheit und Funktionsfähigkeit der Website. Rechtsgrundlage ist
+        Art. 6 Abs. 1 lit. f DSGVO. Eine Übermittlung von Daten in die
+        USA ist möglich. GitHub gibt an, am EU-US Data Privacy Framework teilzunehmen.
+      </p>
+      <p>
+        Weitere Informationen zur Verarbeitung und Speicherdauer finden sich in der
+        <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.
+      </p>
+
+      <h2>Zugriffsstatistik</h2>
+      {statistics.mode === 'off' ? (
+        <p>Auf dieser Website findet derzeit keine Zugriffsstatistik statt. Es werden keine Analyse- oder Trackingdienste eingebunden.</p>
+      ) : (
+        <Fragment>
+          <p>Zur statistischen Auswertung der Nutzung dieser Website wird der datensparsame Analysedienst GoatCounter eingesetzt.</p>
+          <p>
+            Erfasst werden insbesondere die aufgerufenen Seiten, die Anzahl der Besuche, das Herkunftsland und verweisende
+            Websites. Die Auswertung dient dazu, die Nutzung der wissenschaftlichen und didaktischen Angebote besser
+            einschätzen zu können. Beim Aufruf einer Seite werden der Seitenpfad (ohne Adressparameter) und gegebenenfalls
+            der Domainname der verweisenden Website übermittelt; technisch bedingt erhält der Dienst außerdem IP-Adresse und
+            Browserkennung. Seitentitel und Bildschirmgröße werden nicht übermittelt.
+          </p>
+          <p>
+            GoatCounter verwendet keine Tracking-Cookies und erstellt bei der vorgesehenen Konfiguration keine individuellen
+            Nutzungsprofile. Zur Erkennung wiederholter Besuche werden IP-Adresse und Browserkennung vorübergehend für bis zu
+            acht Stunden verarbeitet. Die dauerhafte statistische Auswertung erfolgt in aggregierter Form.
+          </p>
+          <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer Reichweitenmessung).</p>
+          <p>
+            Der Dienst wird von Martin Tournoij in Irland betrieben; die Daten werden auf Servern der Hetzner Online GmbH in
+            Deutschland und Finnland verarbeitet. Weitere Informationen:
+            <a href="https://www.goatcounter.com/privacy">Datenschutzerklärung von GoatCounter</a>.
+          </p>
+        </Fragment>
+      )}
+
+      <h2>Lokale Einstellungen und externe Inhalte</h2>
+      <p>
+        Schriftarten werden lokal bereitgestellt. Die gewählte helle oder dunkle Darstellung der Website wird im Browser
+        gespeichert und nicht an einen Server übertragen.
+      </p>
+      <p>
+        Publikationsdaten werden vorab aus ORCID bezogen und als Bestandteil der Website bereitgestellt. Beim Aufruf der
+        Publikationsliste erfolgt keine direkte Verbindung zu ORCID.
+      </p>
+      <p>Bei der Nutzung externer Links gelten die Datenschutzbestimmungen der jeweiligen Anbieter.</p>
+
+      <h2>Kontaktaufnahme</h2>
+      <p>
+        Bei einer Kontaktaufnahme per E-Mail werden die übermittelten Daten zur Bearbeitung der Anfrage verarbeitet. Die
+        Verarbeitung erfolgt, soweit einschlägig, auf Grundlage von Art. 6 Abs. 1 lit. b oder lit. f DSGVO.
+      </p>
+      <p>
+        Die Daten werden gelöscht, sobald sie für die Bearbeitung nicht mehr erforderlich sind und keine gesetzlichen
+        Aufbewahrungspflichten entgegenstehen.
+      </p>
+
+      <h2>Ihre Rechte</h2>
+      <p>
+        Sie haben nach Maßgabe der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und
+        Datenübertragbarkeit. Sie können einer Verarbeitung auf Grundlage berechtigter Interessen widersprechen und erteilte
+        Einwilligungen jederzeit widerrufen.
+      </p>
+      <p>
+        Zudem haben Sie das Recht, sich bei einer Datenschutzaufsichtsbehörde zu beschweren. Zuständig ist in Hessen der
+        <a href="https://datenschutz.hessen.de/">Hessische Beauftragte für Datenschutz und Informationsfreiheit</a>.
+      </p>
+    </div>
+  </div>
+</SiteLayout>
