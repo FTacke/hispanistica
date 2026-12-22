@@ -6,46 +6,40 @@
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
 import ProjectLinks from '../../components/ProjectLinks.astro';
 
-const releases = {
-  full: '10.5281/zenodo.15360942',
-  sample: '10.5281/zenodo.15378479',
-  metadata: '10.5281/zenodo.17843469'
-};
+const releases = [
+  { label: 'Full corpus', doi: '10.5281/zenodo.15360942', open: false },
+  { label: 'Sample corpus', doi: '10.5281/zenodo.15378479', open: true },
+  { label: 'Metadata & documentation', doi: '10.5281/zenodo.17843469', open: true }
+];
 ---
-<ProjectLayout slug="corapan" title="CO.RA.PAN – Public Pilot Corpus" description="CO.RA.PAN – Public Pilot Corpus: the original, publicly searchable corpus of Spanish-language radio speech with web application and data releases.">
+<ProjectLayout slug="corapan" title="CO.RA.PAN – Public Pilot Corpus" subtitle="Public Pilot Corpus" hideData description="CO.RA.PAN – Public Pilot Corpus: the original implementation of CO.RA.PAN, about 1.5 million words of transcribed radio speech, with web application and data releases.">
   <p class="lede">
-    The Public Pilot Corpus is the original CO.RA.PAN: a time-aligned and linguistically annotated corpus of about 1.5
-    million words of radio news from nearly all Spanish-speaking countries. A public web application makes it searchable,
-    with short synchronised audio excerpts; access to full transcripts and recordings is restricted.
+    The Public Pilot Corpus represents the original implementation of CO.RA.PAN, initiated in 2021 to provide comparable
+    empirical data on spoken standard usage across the Spanish-speaking world. It comprises approximately 1.5 million words
+    of transcribed radio speech from twenty countries.
   </p>
 
   <ProjectLinks slug="corapan" />
 
   <p>
-    The corpus was built on automatic speech recognition and extensive manual processing. Audio, revised transcripts,
-    linguistic annotation (part of speech, lemma, dependency, morphology) and metadata are brought together in time-aligned
-    JSON transcripts, which the web application makes searchable.
+    Combining automatic speech recognition with manual selection, classification and annotation, the project established a
+    first corpus of professional broadcast speech. Its web application enables users to explore linguistically annotated
+    transcripts through systematic searches and synchronised audio excerpts.
   </p>
 
   <p>
-    This pilot is not the current research corpus. The fundamentally redeveloped
-    <a href="/projects/corapan-research/">CO.RA.PAN</a>, which underlies the DFG project, is documented on its own page.
-    The 2025 chapter listed below describes this original project, not the new corpus.
+    The experience gained through this pilot project provided the starting point for the methodological redesign of
+    <a href="/projects/corapan-research/">CO.RA.PAN</a>.
   </p>
 
   <h2>Data releases</h2>
-  <ul>
-    <li>
-      <strong>Full corpus</strong> (restricted access: the broadcasts are copyrighted; metadata are open, access requests are
-      assessed individually): <a href={`https://doi.org/${releases.full}`} target="_blank" rel="noopener noreferrer">doi:{releases.full}</a>
-    </li>
-    <li>
-      <strong>Sample corpus</strong> (open, one fully annotated transcript in the format of the full corpus):
-      <a href={`https://doi.org/${releases.sample}`} target="_blank" rel="noopener noreferrer">doi:{releases.sample}</a>
-    </li>
-    <li>
-      <strong>Metadata and documentation</strong> (open; variable definitions, TEI/XML headers):
-      <a href={`https://doi.org/${releases.metadata}`} target="_blank" rel="noopener noreferrer">doi:{releases.metadata}</a>
-    </li>
+  <ul class="releases">
+    {releases.map((r) => (
+      <li>
+        <a href={`https://doi.org/${r.doi}`} target="_blank" rel="noopener noreferrer">{r.label}</a>
+        <span><span class={r.open ? 'oa-pill' : 'access-pill'}>{r.open ? 'Open access' : 'Restricted access'}</span></span>
+      </li>
+    ))}
   </ul>
+  <p class="note-line">Access requests for the full corpus are handled through Zenodo.</p>
 </ProjectLayout>

@@ -497,3 +497,11 @@ figure.fig svg { display: block; width: 100%; height: auto; overflow: visible; }
 
 /* the last entry of a list adds no inner space of its own: the distance to what follows is set once */
 .ed .prow:last-child, .ed .lines > li:last-child, .ed .recognition li:last-child, .ed .notes li:last-child, .ed .updates li:last-child { padding-bottom: 0; }
+
+/* project detail: stage heading under the logo, data releases with access marks */
+.detail h1.detail-kicker { font-family: var(--sans); font-size: .78rem; font-weight: 600; letter-spacing: .11em; text-transform: uppercase; color: var(--muted); margin: -.75rem 0 1.25rem; }
+.detail ul.releases { list-style: none; padding: 0; margin: 0 0 .9rem; font-family: var(--sans); font-size: .95rem; }
+.releases li { display: grid; grid-template-columns: minmax(0, 15rem) auto; justify-content: start; align-items: center; gap: 0 1rem; padding-block: .6rem; margin: 0; }
+.releases li > a { font-weight: 500; }
+.releases li ~ li { border-top: 1px solid var(--rule); }
+.access-pill { display: inline-block; font-size: .78rem; line-height: 1.4; padding: .05rem .6rem; border-radius: 999px; color: var(--text-2); background: var(--bg-soft); box-shadow: inset 0 0 0 1px var(--rule); }

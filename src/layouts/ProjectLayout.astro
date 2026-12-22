@@ -18,10 +18,14 @@ interface Props {
   /** slugs of further logos shown next to each other instead of the page's own logo (umbrella page) */
   logos?: string[];
   pubHeading?: string;
+  /** small visible heading under the logo, where the logo alone does not say which stage is shown */
+  subtitle?: string;
+  /** leave research data out of the publications: the page links the records itself */
+  hideData?: boolean;
 }
-const { slug, title, description, logos, pubHeading = 'Publications' } = Astro.props;
+const { slug, title, description, logos, pubHeading = 'Publications', subtitle, hideData = false } = Astro.props;
 const shown = (logos ?? [slug]).map((s) => projectBySlug(s)).filter((x): x is NonNullable<typeof x> => Boolean(x));
-const pubs = byProject(slug).sort(newestFirst);
+const pubs = byProject(slug).filter((p) => !hideData || p.type !== 'dataset').sort(newestFirst);
 const updates = await getNotes({ project: slug });
 ---
 <SiteLayout title={`${title} – Projects – Hispanistica`} description={description} current="projects">
@@ -33,7 +37,9 @@ const updates = await getNotes({ project: slug });
           {shown.map((x) => <a class="detail-logo" href={x.href} tabindex="-1" aria-hidden="true"><Banner project={x} eager /></a>)}
         </div>
       )}
-      <h1 class="sr-only">{title}</h1>
+      {subtitle
+        ? <h1 class="detail-kicker"><span class="sr-only">{title.replace(subtitle, '')}</span>{subtitle}</h1>
+        : <h1 class="sr-only">{title}</h1>}
       <slot />
 
       {pubs.length > 0 && (

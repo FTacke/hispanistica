@@ -129,6 +129,8 @@ export interface Project {
   href: string;
   /** external resources shown under the introduction of the project page; the first one is the main entry point */
   links?: ProjectLink[];
+  /** presentations and videos, a text line at the end of the project page */
+  media?: ProjectLink[];
 }
 const p = (slug: string) => `/projects/${slug}/`;
 const doi = (id: string) => `https://doi.org/${id}`;
@@ -164,8 +166,11 @@ export const projects: Project[] = [
   { slug: 'promat', name: 'Pronunciation Matters', card: 'Authentic learner speech in English, French, Spanish and German for research, university teaching and schools.', img: '/img/projects/promat.jpg', group: 'teaching', href: p('promat'),
     links: [
       { label: 'pronunciation-matters.de', href: 'https://pronunciation-matters.de/' },
-      { label: 'Video (German)', href: 'https://youtu.be/ucvpPAONGoY' },
       { label: 'GitHub', href: 'https://github.com/FTacke/promat-webapp' }
+    ],
+    media: [
+      { label: 'Project presentation (German)', href: 'https://youtu.be/ucvpPAONGoY' },
+      { label: 'Project follow-up (German)', href: 'https://youtu.be/32Ws06xpVPY' }
     ] },
   { slug: 'corapan', name: 'CO.RA.PAN – Public Pilot Corpus', card: 'The publicly searchable pilot corpus of about 1.5 million words, with web application and data releases.', img: '/img/projects/corapan.jpg', group: 'earlier', href: p('corapan'),
     links: [

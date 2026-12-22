@@ -10,35 +10,49 @@ const team = {
   german: { name: 'Kathrin Siebold', url: `${staff}09/igs/arbeitsgruppen/dafz/mitarbeiter-innen/siebold` }
 };
 ---
-<ProjectLayout slug="promat" title="Pronunciation Matters" description="Pronunciation Matters – Fremdsprachen digital erforschen und lehren. Multilingual learner-pronunciation platform for research, university teaching and schools.">
+<ProjectLayout slug="promat" title="Pronunciation Matters" description="Pronunciation Matters – multilingual research and teaching platform for pronunciation in English, French, Spanish and German as foreign or second languages.">
   <p class="lede">
-    Pronunciation Matters is a multilingual platform for learner pronunciation corpora in English, French, Spanish and
-    German as a foreign or second language. It integrates audio, aligned transcriptions and metadata for research,
-    teaching and school transfer.
+    Pronunciation Matters is a multilingual research and teaching platform dedicated to pronunciation in English, French,
+    Spanish and German as foreign or second languages. The project draws on the systematic analysis of authentic learner
+    speech to better understand pronunciation patterns and difficulties and develop research-informed approaches to
+    pronunciation teaching.
   </p>
 
   <ProjectLinks slug="promat" />
 
   <p>
-    The project builds on the workflows of <a href="/projects/marele/">MAR.ELE</a> (data collection, AI-supported
-    transcription with timestamps, publication via web application) and scales them into one ecosystem with consistent
-    pipelines and a central page that bundles the language modules. Authentic learner pronunciation becomes
-    systematically explorable and directly usable in university seminars and in school pronunciation teaching, including
-    the comparison of learner speech and model speakers.
+    The four language corpora combine recordings of controlled pronunciation tasks with interviews and relevant speaker
+    metadata. A common digital research environment enables researchers and students to explore pronunciation phenomena
+    systematically, compare learner and reference recordings and investigate learners’ own perceptions of pronunciation.
+    The individual corpus designs reflect the linguistic and didactic characteristics of each language.
+  </p>
+
+  <p>
+    A central objective is to connect empirical research with university teaching and school practice. Students
+    participate in data collection, analysis and the development of educational materials. The platform’s openly
+    accessible teaching resources combine linguistic explanations, authentic audio examples and suggestions for short
+    pronunciation activities that can readily be integrated into foreign language lessons.
+  </p>
+
+  <p>
+    Originating in the Spanish pilot project <a href="/projects/marele/">MAR.ELE</a>, Pronunciation Matters has been
+    developed into a new multilingual research infrastructure with dedicated tools for audio exploration and comparative
+    analysis. Detailed research data are accessible within a protected research environment.
   </p>
 
   <p>
     Pronunciation Matters is a collaborative project at Marburg University, coordinated by
     <a href={profileUrls.university} target="_blank" rel="noopener noreferrer">Felix Tacke</a>, who is responsible for the
-    Spanish corpus and the digital infrastructure. The other language corpora are the responsibility of
+    Spanish corpus and the digital infrastructure. The other language corpora are led by
     <a href={team.english.url} target="_blank" rel="noopener noreferrer">{team.english.name}</a> (English),
     <a href={team.french.url} target="_blank" rel="noopener noreferrer">{team.french.name}</a> (French) and
-    <a href={team.german.url} target="_blank" rel="noopener noreferrer">{team.german.name}</a> (German as a foreign / second language).
+    <a href={team.german.url} target="_blank" rel="noopener noreferrer">{team.german.name}</a> (German).
   </p>
 
   <p>
-    The project was recognized in the <em>Lehre@Philipp</em> award programme of Marburg University and received targeted
-    funding for student research assistants, transcription and time-alignment workflows and the technical realization and
-    hosting of the platform.
+    The project received funding through Marburg University’s <em>Lehre@Philipp</em> teaching innovation competition in
+    2025.
   </p>
+
+  <ProjectLinks slug="promat" media />
 </ProjectLayout>

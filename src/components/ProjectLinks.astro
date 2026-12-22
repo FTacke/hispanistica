@@ -1,11 +1,15 @@
 ---
-/** External links of a project page, taken from the project registry. */
+/**
+ * External links of a project page, taken from the project registry: the resources under the introduction (the first
+ * one marked with an arrow) or, with `media`, the line of videos at the end of the page.
+ */
 import { projectBySlug } from '../data/site';
-interface Props { slug: string }
-const links = projectBySlug(Astro.props.slug)?.links ?? [];
+interface Props { slug: string; media?: boolean }
+const { slug, media = false } = Astro.props;
+const links = projectBySlug(slug)?.[media ? 'media' : 'links'] ?? [];
 ---
 {links.length > 0 && (
   <p class="links">
-    {links.map((l, i) => <a href={l.href} target="_blank" rel="noopener noreferrer">{i === 0 ? `${l.label} →` : l.label}</a>)}
+    {links.map((l, i) => <a href={l.href} target="_blank" rel="noopener noreferrer">{i === 0 && !media ? `${l.label} →` : l.label}</a>)}
   </p>
 )}

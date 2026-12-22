@@ -34,6 +34,8 @@ Documentation describes these; if the two disagree, the file in this table wins 
   into this repository. No exact size figures for the new CO.RA.PAN and CO.PRE.PAN corpora until the owner releases them.
 * `CO.RA.PAN` (current research corpus, `/projects/corapan-research/`) and `CO.RA.PAN – Public Pilot Corpus`
   (`/projects/corapan/`) are different corpora. Do not mix their descriptions.
+* Do not call the new media corpora "not yet" public or announce a public release: their source data are copyrighted
+  and open publication is not planned.
 * No personal interview data (MARES). No application not yet funded is presented as funded. A shortlisting is not an award.
 * Illustrative or made-up material carries `draft: true` and `illustrative: true` and never reaches a release build.
 * The bibliography is not maintained by hand. Wrong title, year or type: correct it in ORCID, then synchronise.
