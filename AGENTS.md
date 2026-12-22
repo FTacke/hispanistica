@@ -81,9 +81,9 @@ Documentation describes these; if the two disagree, the file in this table wins 
 
 ## Privacy and security
 
-* Visit statistics send the page path and the referring host only, on the live site only, in the mode set in
-  `src/data/privacy.ts`. Changing what is sent means changing the privacy statement and [docs/privacy.md](docs/privacy.md)
-  with it. `privacyReviewed` is set by the owner's decision only.
+* Visit statistics are **off** (`src/data/privacy.ts`) until it is established that they need no consent; see
+  [docs/privacy.md](docs/privacy.md). No consent banner. Changing what is sent means changing the privacy statement and
+  that document with it. `privacyReviewed` is set by the owner's decision only.
 * No secrets, tokens, local machine paths, private data or unpublished material in tracked files **or in the history**.
   Check what a push would publish, including all its commits.
 * The only e-mail addresses allowed in the built site are listed in `scripts/check-dist.mjs`.

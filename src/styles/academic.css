@@ -450,14 +450,7 @@ figure.fig svg { display: block; width: 100%; height: auto; overflow: visible; }
 /* legal pages: the reading frame of the project pages */
 .legal h2:first-of-type { margin-top: 0; }
 .legal .format-note { margin-bottom: 2rem; }
-.text-button { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
 
-/* question before visits are counted (mode "consent") */
-.consent { position: fixed; z-index: 20; left: var(--gutter); right: var(--gutter); bottom: 1rem; max-width: 34rem; margin-inline: auto; background: var(--surface); border: 1px solid var(--rule-strong); border-radius: 6px; padding: .9rem 1.1rem; font-family: var(--sans); font-size: .9rem; line-height: 1.5; color: var(--text-2); box-shadow: 0 6px 24px rgb(0 0 0 / .14); }
-.consent p { margin: 0; }
-.consent .consent-actions { display: flex; gap: .75rem; margin-top: .7rem; }
-.consent button { font: inherit; font-weight: 600; color: var(--text); background: none; border: 1px solid var(--rule-strong); border-radius: 999px; padding: .2rem 1rem; cursor: pointer; }
-.consent button:hover { border-color: var(--accent); }
 
 /* project pages: rubrics inside "Related work" */
 .ed .detail h3.rubric { font-family: var(--sans); font-size: .78rem; font-weight: 600; letter-spacing: .11em; text-transform: uppercase; color: var(--muted); margin: 1.5rem 0 .75rem; }

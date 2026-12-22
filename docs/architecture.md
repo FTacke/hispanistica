@@ -1,8 +1,8 @@
 # Architecture
 
 Static site built with Astro. All pages are rendered at build time from files in this repository; a build needs no
-network. The browser runs small inline scripts (theme and mobile menu, list filters, date marks) and, on the live domain only and
-after consent, one count request to GoatCounter ([privacy.md](privacy.md)).
+network. The browser runs small inline scripts (theme and mobile menu, list filters, date marks). Visit statistics are switched
+off ([privacy.md](privacy.md)).
 
 ```
 ORCID Public API ─ orcid:sync ─> data/orcid/works.json ┐

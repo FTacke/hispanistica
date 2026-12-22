@@ -45,7 +45,7 @@ import { profile } from '../data/site';
 
       <h2>Zugriffsstatistik</h2>
       {statistics.mode === 'off' ? (
-        <p>Auf dieser Website findet derzeit keine Zugriffsstatistik statt.</p>
+        <p>Auf dieser Website findet derzeit keine Zugriffsstatistik statt. Es werden keine Analyse- oder Trackingdienste eingebunden.</p>
       ) : (
         <Fragment>
           <p>Zur statistischen Auswertung der Nutzung dieser Website wird der datensparsame Analysedienst GoatCounter eingesetzt.</p>
@@ -61,15 +61,7 @@ import { profile } from '../data/site';
             Nutzungsprofile. Zur Erkennung wiederholter Besuche werden IP-Adresse und Browserkennung vorübergehend für bis zu
             acht Stunden verarbeitet. Die dauerhafte statistische Auswertung erfolgt in aggregierter Form.
           </p>
-          {statistics.mode === 'consent' ? (
-            <p>
-              Die Zugriffsstatistik läuft nur, wenn Sie eingewilligt haben (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG).
-              Ihre Entscheidung wird in Ihrem Browser gespeichert. Sie können die Einwilligung jederzeit mit Wirkung für die
-              Zukunft widerrufen: <button type="button" class="text-button" data-consent-reset>Auswahl ändern</button>
-            </p>
-          ) : (
-            <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer Reichweitenmessung).</p>
-          )}
+          <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer Reichweitenmessung).</p>
           <p>
             Der Dienst wird von Martin Tournoij in Irland betrieben; die Daten werden auf Servern der Hetzner Online GmbH in
             Deutschland und Finnland verarbeitet. Weitere Informationen:

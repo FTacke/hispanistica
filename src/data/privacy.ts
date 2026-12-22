@@ -1,17 +1,18 @@
 /**
- * Visit statistics and the release state of the privacy statement. Details and backend settings: docs/privacy.md.
+ * Visit statistics (switched off) and the release state of the privacy statement. Details and backend settings: docs/privacy.md.
  */
 export const statistics: {
   /**
-   * 'consent': counted only after the visitor allows it (the cautious default until the legal question is settled).
-   * 'direct': counted without asking; needs that legal assessment first. 'off': nothing is sent.
+   * 'off' (current): nothing is counted and nothing is sent. 'direct': one count request per page view, without asking;
+   * only after it has been established that this needs no consent (docs/privacy.md). There is no consent banner: the
+   * owner does not want one.
    */
-  mode: 'consent' | 'direct' | 'off';
+  mode: 'off' | 'direct';
   endpoint: string;
   /** the only host names on which anything is ever sent */
   hosts: string[];
 } = {
-  mode: 'consent',
+  mode: 'off',
   endpoint: 'https://hispanistica.goatcounter.com/count',
   hosts: ['hispanistica.com', 'www.hispanistica.com']
 };
