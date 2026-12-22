@@ -1,8 +1,72 @@
 {
  "last-modified-date": {
-  "value": 1797850290883
+  "value": 1797925244024
  },
  "group": [
+  {
+   "last-modified-date": {
+    "value": 1797925244024
+   },
+   "external-ids": {
+    "external-id": []
+   },
+   "work-summary": [
+    {
+     "put-code": 237449910,
+     "created-date": {
+      "value": 1797848547620
+     },
+     "last-modified-date": {
+      "value": 1797925244024
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-6716-7839",
+       "path": "0000-0002-6716-7839",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Felix Tacke"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "title": {
+      "title": {
+       "value": "Einleitung"
+      },
+      "subtitle": null,
+      "translated-title": null
+     },
+     "external-ids": {
+      "external-id": []
+     },
+     "url": {
+      "value": "https://linguistik.hispanistica.com"
+     },
+     "type": "book-chapter",
+     "publication-date": {
+      "year": {
+       "value": "2026"
+      },
+      "month": {
+       "value": "04"
+      },
+      "day": {
+       "value": "28"
+      }
+     },
+     "journal-title": {
+      "value": "Linguistik im Spanischunterricht. Ein digitales Lehrbuch für (angehende) Lehrkräfte"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-6716-7839/work/237449910",
+     "display-index": "0"
+    }
+   ]
+  },
   {
    "last-modified-date": {
     "value": 1797849794396
@@ -85,64 +149,6 @@
      "journal-title": null,
      "visibility": "public",
      "path": "/0000-0002-6716-7839/work/237449763",
-     "display-index": "0"
-    }
-   ]
-  },
-  {
-   "last-modified-date": {
-    "value": 1797848547620
-   },
-   "external-ids": {
-    "external-id": []
-   },
-   "work-summary": [
-    {
-     "put-code": 237449910,
-     "created-date": {
-      "value": 1797848547620
-     },
-     "last-modified-date": {
-      "value": 1797848547620
-     },
-     "source": {
-      "source-orcid": {
-       "uri": "https://orcid.org/0000-0002-6716-7839",
-       "path": "0000-0002-6716-7839",
-       "host": "orcid.org"
-      },
-      "source-client-id": null,
-      "source-name": {
-       "value": "Felix Tacke"
-      },
-      "assertion-origin-orcid": null,
-      "assertion-origin-client-id": null,
-      "assertion-origin-name": null
-     },
-     "title": {
-      "title": {
-       "value": "Einleitung"
-      },
-      "subtitle": null,
-      "translated-title": null
-     },
-     "external-ids": {
-      "external-id": []
-     },
-     "url": null,
-     "type": "book-chapter",
-     "publication-date": {
-      "year": {
-       "value": "2026"
-      },
-      "month": null,
-      "day": null
-     },
-     "journal-title": {
-      "value": "Linguistik im Spanischunterricht. Ein digitales Lehrbuch für (angehende) Lehrkräfte"
-     },
-     "visibility": "public",
-     "path": "/0000-0002-6716-7839/work/237449910",
      "display-index": "0"
     }
    ]

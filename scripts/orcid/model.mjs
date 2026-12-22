@@ -124,6 +124,7 @@ export function normalizeWork({ full, summary, others = [], groupIds = [] }) {
   const pubDate = full?.['publication-date'] ?? summary['publication-date'] ?? {};
   const year = Number(pubDate?.year?.value) || Number(f.year) || null;
   const month = Number(pubDate?.month?.value) || null;
+  const day = month ? Number(pubDate?.day?.value) || null : null;
   if (f.year && year && Number(f.year) !== year) issues.push(`year-mismatch:orcid=${year};bibtex=${f.year}`);
 
   const names = (role) => contributors.filter((c) => roleOf(c) === role).map((c) => clean(c['credit-name']?.value)).filter(Boolean);
@@ -147,6 +148,7 @@ export function normalizeWork({ full, summary, others = [], groupIds = [] }) {
     editors,
     year,
     ...(month ? { month } : {}),
+    ...(day ? { day } : {}),
     container,
     volume: clean(f.volume) || null,
     number: clean(f.number) || null,
