@@ -1,9 +1,9 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import MetaLine from '../../components/MetaLine.astro';
-import { getNotes, kindLabel, fmtDate, isDemo, noteWindow } from '../../lib/notes';
+import ProjectPills from '../../components/ProjectPills.astro';
+import { getNotes, kindLabel, fmtDate, isDemo, noteWindow, draftPreview } from '../../lib/notes';
 import { berlinDay } from '../../lib/recency';
-import { projectName, projectHref as href } from '../../data/site';
 const notes = await getNotes();
 // while nothing is published the page is not offered to search engines
 const empty = (await getNotes({ publishedOnly: true })).length === 0;
@@ -27,8 +27,8 @@ const today = berlinDay(new Date());
               <p>{n.data.summary}</p>
               <MetaLine status={{ kind: 'new', window: noteWindow(n), today }} type={kindLabel[n.data.kind]}>
                 <Fragment slot="context">
-                  {n.data.projects.map((s) => <span class="m"><a href={href(s)}>{projectName(s)}</a></span>)}
-                  {isDemo(n) && <span class="m">preview only, not published</span>}
+                  {n.data.projects.length > 0 && <span class="m"><ProjectPills slugs={n.data.projects} /></span>}
+                  {isDemo(n) && !draftPreview && <span class="m">preview only, not published</span>}
                 </Fragment>
               </MetaLine>
             </div>

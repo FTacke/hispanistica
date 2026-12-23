@@ -3,9 +3,19 @@ import { parseDate, recencyWindow, type Window } from './recency';
 
 export type Note = CollectionEntry<'notes'>;
 
+/**
+ * `--mode drafts` (npm run dev:drafts, build:drafts) shows drafts exactly as they will look when published, menu and
+ * home page included. A release build never uses it, and check-dist fails on a build that contains a draft.
+ */
+export const draftPreview = import.meta.env.MODE === 'drafts';
+
 /** Published entries (all entries in development, so drafts and the format demo can be previewed), newest first. */
 export async function getNotes(filter: { project?: string; kind?: 'note' | 'update'; publishedOnly?: boolean } = {}): Promise<Note[]> {
-  const all = await getCollection('notes', ({ data }) => (import.meta.env.DEV && !filter.publishedOnly) || (!data.draft && !data.illustrative));
+  const all = await getCollection('notes', ({ data }) => {
+    if (!data.illustrative && (!data.draft || draftPreview)) return true;
+    // plain development lists drafts and the format demo, except where only published entries count
+    return import.meta.env.DEV && !draftPreview && !filter.publishedOnly;
+  });
   return all
     .filter((n) => (!filter.project || n.data.projects.includes(filter.project)) && (!filter.kind || n.data.kind === filter.kind))
     .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());

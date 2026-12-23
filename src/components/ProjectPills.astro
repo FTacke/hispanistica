@@ -1,0 +1,6 @@
+---
+/** Projects a research note belongs to: outlined labels linking to the project pages (not status marks). */
+import { projectHref, projectPill } from '../data/site';
+interface Props { slugs: string[] }
+---
+<span class="project-pills">{Astro.props.slugs.map((s) => <a class="project-pill" href={projectHref(s)}>{projectPill(s)}</a>)}</span>

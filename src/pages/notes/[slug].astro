@@ -5,8 +5,8 @@
  */
 import { render } from 'astro:content';
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import { getNotes, kindLabel, fmtDate, isDemo } from '../../lib/notes';
-import { projectName, projectHref as href } from '../../data/site';
+import ProjectPills from '../../components/ProjectPills.astro';
+import { getNotes, kindLabel, fmtDate, isDemo, draftPreview } from '../../lib/notes';
 import { themeLabel } from '../../data/publications';
 
 export async function getStaticPaths() {
@@ -31,9 +31,9 @@ const d = entry.data;
             <span><b>Felix Tacke</b></span>
             <span>{fmtDate(d.date)}</span>
             {d.updated && <span>Updated {fmtDate(d.updated)}</span>}
-            {d.projects.length > 0 && <span>Project{d.projects.length > 1 ? 's' : ''}: {d.projects.map((s, i) => <Fragment>{i > 0 ? ', ' : ''}<a href={href(s)}>{projectName(s)}</a></Fragment>)}</span>}
+            {d.projects.length > 0 && <ProjectPills slugs={d.projects} />}
           </div>
-          {isDemo(entry) && (
+          {isDemo(entry) && !draftPreview && (
             <p class="format-note"><strong>Preview only.</strong> {d.illustrative ? 'This entry demonstrates the layout. All figures, tables and quotations in it are made up and not research results.' : 'Draft: not part of the release build.'}</p>
           )}
         </header>

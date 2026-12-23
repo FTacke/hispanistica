@@ -22,6 +22,7 @@ Start with [docs/architecture.md](docs/architecture.md). It is enough to find yo
 | Page prose | `src/pages/` |
 | Date rules for "New", "Upcoming" and "Updates" | `src/lib/recency.ts` |
 | Research notes and project updates | `src/content/notes/` |
+| Figures and key figures of a research note | the STUDIES publication package, imported into `src/data/research-notes/` by `note:import` only; see [docs/research-notes.md](docs/research-notes.md) |
 | Design | `src/styles/academic.css` and the components in `src/components/`, `src/layouts/` |
 | Behaviour, checks, deployment | the code, `package.json` and `.github/workflows/` |
 
@@ -38,6 +39,8 @@ Documentation describes these; if the two disagree, the file in this table wins 
 * Do not call the new media corpora "not yet" public or announce a public release: their source data are copyrighted
   and open publication is not planned.
 * No personal interview data (MARES). No application not yet funded is presented as funded. A shortlisting is not an award.
+* Data of a corpus release are public once they are in this repository, draft or not. A branch that holds them is not
+  pushed before the owner has released the figures. Never edit an imported package by hand.
 * Illustrative or made-up material carries `draft: true` and `illustrative: true` and never reaches a release build.
 * The bibliography is not maintained by hand. Wrong title, year or type: correct it in ORCID, then synchronise.
 
@@ -105,6 +108,7 @@ Node 24 (`.nvmrc`).
 ```
 npm ci
 npm run dev             # local preview, drafts visible
+npm run dev:drafts      # drafts as they will look when published
 npm run release:check   # must pass before any commit that is meant to be released
 ```
 

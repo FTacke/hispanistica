@@ -129,6 +129,8 @@ export interface ProjectLink { label: string; href: string }
 export interface Project {
   slug: string;
   name: string;
+  /** label of the project pill on research notes, where the name alone does not say enough */
+  pill?: string;
   /** one short sentence for the overview (the logo already carries the name) */
   card: string;
   img?: string;
@@ -166,7 +168,7 @@ export const dfg = {
  * records and links in circulation describe that corpus); the current research corpus lives at `corapan-research`.
  */
 export const projects: Project[] = [
-  { slug: 'dfg-pluricentricity', name: 'Profiling Spanish Pluricentricity', card: `DFG project on national standard varieties of Spanish as configurations of standard usage, ${dfg.years}.`, tile: 'dfg', group: 'research', href: p('dfg-pluricentricity') },
+  { slug: 'dfg-pluricentricity', name: 'Profiling Spanish Pluricentricity', pill: 'Profiling Spanish Pluricentricity (DFG)', card: `DFG project on national standard varieties of Spanish as configurations of standard usage, ${dfg.years}.`, tile: 'dfg', group: 'research', href: p('dfg-pluricentricity') },
   { slug: 'mares', name: 'MARES', card: 'Networks, multilingualism and everyday language experience of Latin American migrants in Marburg.', tile: 'mares', group: 'research', href: p('mares') },
   { slug: 'corapan-research', name: 'CO.RA.PAN', card: 'A large corpus of professional radio speech from the Spanish-speaking world, built with AI-assisted, quality-controlled procedures.', tile: 'corapan', group: 'corpora', href: p('corapan-research') },
   { slug: 'copre-pan', name: 'CO.PRE.PAN', card: 'A continuously growing corpus of Spanish-language online press, methodologically aligned with CO.RA.PAN.', tile: 'coprepan', group: 'corpora', href: p('copre-pan') },
@@ -219,4 +221,5 @@ export const umbrella = { slug: 'panhispanic-media-corpora', name: 'Panhispanic 
 /** Slugs that may carry publications and updates (projects plus the umbrella name). */
 export const projectSlugs = [...projects.map((x) => x.slug), umbrella.slug];
 export const projectName = (slug: string) => projectBySlug(slug)?.name ?? (slug === umbrella.slug ? umbrella.name : slug);
+export const projectPill = (slug: string) => projectBySlug(slug)?.pill ?? projectName(slug);
 export const projectHref = (slug: string) => projectBySlug(slug)?.href ?? (slug === umbrella.slug ? umbrella.href : p(slug));

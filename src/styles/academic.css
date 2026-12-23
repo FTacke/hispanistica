@@ -460,3 +460,44 @@ figure.fig svg { display: block; width: 100%; height: auto; overflow: visible; }
 .ed .pubs .bibnote a { color: var(--muted); text-decoration-color: var(--rule-strong); }
 .ed .pubs .bibnote a:hover { color: var(--accent-ink); }
 .pubs .cite i.t i { font-style: normal; }
+
+/* projects of a research note: outlined, so that they do not read as status marks */
+.project-pills { display: inline-flex; flex-wrap: wrap; gap: .35rem .45rem; vertical-align: middle; }
+.ed .project-pill { display: inline-block; font-family: var(--sans); font-size: .78rem; line-height: 1.4; padding: .02rem .6rem; border: 1px solid var(--rule-strong); border-radius: 999px; color: var(--text-2); text-decoration: none; }
+.ed .project-pill:hover { color: var(--accent-ink); border-color: var(--accent); }
+
+/* research notes: key figures without boxes, the word count in the middle */
+.key-figures { margin: 2.5rem 0; padding-block: 1.75rem; border-block: 1px solid var(--rule); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 0; font-family: var(--sans); text-align: center; }
+.key-figures .key-group { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .75rem; align-content: start; }
+.key-figures .key-group + .key-group:not(.key-lead) { }
+.key-figures .key-lead { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); }
+.key-figures .key-lead ~ .key-group + .key-group { border-left: 1px solid var(--rule); padding-left: .75rem; }
+.key-figures .key-lead + .key-group { padding-right: .75rem; }
+.key-figures .key-fact { display: flex; flex-direction: column; }
+.key-figures dd { order: -1; margin: 0; font-size: 1.6rem; font-weight: 600; line-height: 1.2; color: var(--text); font-variant-numeric: tabular-nums; }
+.key-figures dt { font-size: .8125rem; line-height: 1.35; color: var(--muted); margin-top: .2rem; }
+.key-figures .key-lead dd { font-size: clamp(2.6rem, 10vw, 3.75rem); line-height: 1.05; color: var(--accent-ink); }
+.key-figures .key-lead dt { font-size: 1rem; color: var(--text-2); margin-top: .35rem; }
+@media (max-width: 34rem) {
+  .key-figures { grid-template-columns: minmax(0, 1fr); }
+  .key-figures .key-lead ~ .key-group + .key-group { border-left: 0; padding-left: 0; }
+  .key-figures .key-lead + .key-group { padding-right: 0; }
+}
+
+/* research notes: figures sit in the text, without a box; the loader's surface is the page itself */
+.research-figure { margin: 2rem 0; max-width: 100%; --surface: var(--bg); }
+.research-figure .plate { position: relative; }
+.research-figure .ftitle { font-family: var(--sans); font-size: .98rem; font-weight: 600; color: var(--text); margin: 0 0 .5rem; }
+.research-figure figcaption { font-family: var(--sans); font-size: .88rem; line-height: 1.5; color: var(--text-2); margin-top: .7rem; }
+.research-figure .data-table td, .research-figure .data-table th { font-size: .8rem; }
+.note-d .prose code { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: .86em; overflow-wrap: anywhere; }
+.note-d .prose hr { border: 0; border-top: 1px solid var(--rule); margin: 2.75rem 0 1.25rem; }
+/* data source and tools: smaller and quiet, still readable */
+.note-colophon p { font-family: var(--sans); font-size: .85rem; line-height: 1.55; color: var(--muted); margin: 0 0 .35rem; }
+.note-colophon code { font-size: .95em; }
+/* on wide screens the figures may use a little more than the text column */
+@media (min-width: 74rem) { .note-d .research-figure { margin-inline: -2.75rem; max-width: none; } }
+
+/* without JavaScript the page has no data-theme and stays light: so do the static graphics, whatever the system says */
+:root:not([data-theme]) .research-figure.phs-figure .phs-static img.phs-dark { display: none; }
+:root:not([data-theme]) .research-figure.phs-figure .phs-static img.phs-light { display: block; }

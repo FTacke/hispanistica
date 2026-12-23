@@ -24,3 +24,5 @@ npm-debug.log*
 # ORCID/OA sync: operational status and interrupted writes (the snapshots themselves are committed)
 data/orcid/sync-status.json
 data/**/*.tmp
+# local preview of drafts
+dist-drafts/

@@ -1,0 +1,30 @@
+---
+/**
+ * The key figures of a Research Note, from the imported facts.json: <KeyFigures note="<package id>" />.
+ * The group "lead" is the central figure; facts of one group stand together. Values are shown as delivered.
+ */
+import { packageFacts } from '../../lib/research-packages';
+
+interface Props { note: string; label?: string }
+const { note, label = 'Corpus overview' } = Astro.props;
+
+const groups: { name: string; facts: ReturnType<typeof packageFacts> }[] = [];
+for (const fact of packageFacts(note)) {
+  const name = fact.group ?? '';
+  const last = groups[groups.length - 1];
+  if (last && last.name === name) last.facts.push(fact);
+  else groups.push({ name, facts: [fact] });
+}
+---
+<div class="key-figures" role="group" aria-label={label}>
+  {groups.map((g) => (
+    <dl class:list={['key-group', { 'key-lead': g.name === 'lead' }]}>
+      {g.facts.map((f) => (
+        <div class="key-fact">
+          <dt>{f.label}</dt>
+          <dd>{f.value}</dd>
+        </div>
+      ))}
+    </dl>
+  ))}
+</div>

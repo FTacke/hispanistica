@@ -104,7 +104,7 @@ Do not rename a published address without a redirect (see [architecture.md](arch
 
 ## 5. Publish a research note or project update
 
-Create `src/content/notes/<name>.md`; the file name becomes the address `/notes/<name>/`.
+Create `src/content/notes/<name>.md` (`.mdx` if it uses components); the file name becomes the address `/notes/<name>/`.
 
 ```yaml
 ---
@@ -116,16 +116,21 @@ dek: "Italic standfirst (notes only)"
 projects: [dfg-pluricentricity]     # slugs from src/data/site.ts
 themes: [variation-standardization] # ids from data/editorial/themes.json
 featured: false         # true: may appear in "Updates" on the home page
-draft: false            # true: visible in npm run dev only
+draft: false            # true: visible in npm run dev and npm run dev:drafts only
+# package: <id>         # research package of the note's figures
 ---
 ```
 
-The Research Notes index and every named project page list it; nothing is entered twice. Use `##` for sections (they
+The Research Notes index and every named project page list it; nothing is entered twice. Each project is shown as a
+pill that links to its page. Use `##` for sections (they
 form the table of contents), footnotes as `[^1]`, and a final `## Sources` section.
 
 The menu entry "Research Notes" appears as soon as one entry is published; drafts and illustrative entries do not count.
 
 ## 6. Maps, charts, tables and other visualisations in a note
+
+Figures made from corpus data come from the STUDIES repository and are imported, not written by hand:
+[research-notes.md](research-notes.md). The following is for a simple figure without such a package.
 
 [`format-demo.md`](../src/content/notes/format-demo.md) shows a table, a bar chart, a schematic map, footnotes and
 sources with made-up data (`npm run dev`, `/notes/format-demo/`).
