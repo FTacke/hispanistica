@@ -105,6 +105,17 @@ for (const note of await readNotes(ROOT)) {
   const title = note.data?.title;
   if (title) for (const [file, html] of plain) if (html.includes(title)) errors.push(`${file}: shows the title of the unpublished note ${note.file}`);
 }
+/* research packages: nothing of a package may be in the build unless a published note uses it */
+const notes = await readNotes(ROOT);
+const shown = new Set(notes.filter((n) => n.data?.package && !n.data.draft && !n.data.illustrative).map((n) => n.data.package));
+for (const id of new Set(notes.map((n) => n.data?.package).filter((x) => x && !shown.has(x)))) {
+  for (const f of files) if (rel(f).startsWith(`research-notes/${id}/`)) errors.push(`${rel(f)}: file of the unpublished research package "${id}"`);
+  const facts = (await readJson(`${ROOT}/src/data/research-notes/${id}/facts.json`).catch(() => null))?.facts ?? [];
+  for (const [file, html] of plain) for (const fact of facts) if (html.includes(fact.label) && html.includes(fact.value)) errors.push(`${file}: shows a key figure of the unpublished research package "${id}" (${fact.label})`);
+}
+for (const n of notes.filter((x) => x.data?.draft || x.data?.illustrative))
+  for (const f of files) if (rel(f).toLowerCase().includes(n.slug)) errors.push(`${rel(f)}: file name names the unpublished note ${n.file}`);
+if (!shown.size) for (const [file, text] of texts) if (/phs-figure\/v1|"manifest_sha256"/.test(text)) errors.push(`${file}: contains a research figure although no published note uses one`);
 for (const [file, text] of texts) {
   if (/Illustrative data|Preview only\.|preview only, not published|format-demo/.test(text)) errors.push(`${file}: contains demo/preview content`);
 }

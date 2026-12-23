@@ -1,13 +1,18 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import MetaLine from '../../components/MetaLine.astro';
-import { getNotes, kindLabel, fmtDate, isDemo, noteWindow } from '../../lib/notes';
+import ProjectPills from '../../components/ProjectPills.astro';
+import { getNotes, kindLabel, fmtDate, isDemo, noteWindow, draftPreview } from '../../lib/notes';
+import { themes } from '../../data/publications';
+import { projectName, projectSlugs } from '../../data/site';
 import { berlinDay } from '../../lib/recency';
-import { projectName, projectHref as href } from '../../data/site';
 const notes = await getNotes();
 // while nothing is published the page is not offered to search engines
 const empty = (await getNotes({ publishedOnly: true })).length === 0;
 const today = berlinDay(new Date());
+// names of the topics and projects a link may filter by (only those of a listed entry)
+const labels = Object.fromEntries(themes.filter((t) => notes.some((n) => n.data.themes.includes(t.id))).map((t) => [t.id, t.label]));
+const names = Object.fromEntries(projectSlugs.filter((p) => notes.some((n) => n.data.projects.includes(p))).map((p) => [p, projectName(p)]));
 ---
 <SiteLayout title="Research Notes" noindex={empty} description="Research notes and project updates by Felix Tacke." current="notes">
   <div class="wrap">
@@ -18,23 +23,74 @@ const today = berlinDay(new Date());
     {notes.length === 0 ? (
       <p class="empty">No research notes or project updates have been published yet.</p>
     ) : (
-      <ul class="notes notes--idx">
+      <Fragment>
+      <div class="filters" id="note-filters" role="group" aria-label="Active filters" hidden>
+        <div class="facet facet--chip" id="note-topic-chip" hidden>
+          <span class="facet-label">Topic</span>
+          <span class="chip"><span id="note-topic-name"></span> <button type="button" id="note-topic-clear" aria-label="Remove topic filter">×</button></span>
+        </div>
+        <div class="facet facet--chip" id="note-project-chip" hidden>
+          <span class="facet-label">Project</span>
+          <span class="chip"><span id="note-project-name"></span> <button type="button" id="note-project-clear" aria-label="Remove project filter">×</button></span>
+        </div>
+      </div>
+      <p class="empty" id="note-none" hidden>No entry matches this filter.</p>
+      <ul class="notes notes--idx" id="note-list" data-topics={JSON.stringify(labels)} data-projects={JSON.stringify(names)}>
         {notes.map((n) => (
-          <li>
+          <li data-themes={n.data.themes.join(' ')} data-projects={n.data.projects.join(' ')}>
             <span class="when">{fmtDate(n.data.date)}</span>
             <div>
               <h3><a href={`/notes/${n.id}/`}>{n.data.title}</a></h3>
               <p>{n.data.summary}</p>
               <MetaLine status={{ kind: 'new', window: noteWindow(n), today }} type={kindLabel[n.data.kind]}>
                 <Fragment slot="context">
-                  {n.data.projects.map((s) => <span class="m"><a href={href(s)}>{projectName(s)}</a></span>)}
-                  {isDemo(n) && <span class="m">preview only, not published</span>}
+                  {n.data.projects.length > 0 && <span class="m"><ProjectPills slugs={n.data.projects} /></span>}
+                  {isDemo(n) && !draftPreview && <span class="m">preview only, not published</span>}
                 </Fragment>
               </MetaLine>
             </div>
           </li>
         ))}
       </ul>
+      </Fragment>
     )}
   </div>
 </SiteLayout>
+
+<script is:inline>
+  /* ?topic=a,b and ?project=slug, as on the Talks page: all entries are in the HTML, the script only hides */
+  (function () {
+    var list = document.getElementById('note-list');
+    if (!list) return;
+    var labels = JSON.parse(list.getAttribute('data-topics') || '{}');
+    var names = JSON.parse(list.getAttribute('data-projects') || '{}');
+    var q = new URLSearchParams(location.search);
+    var topic = (q.get('topic') || '').split(',').filter(function (t) { return labels[t]; });
+    var project = names[q.get('project')] ? q.get('project') : '';
+    var has = function (li, attr, value) { return (' ' + li.getAttribute(attr) + ' ').indexOf(' ' + value + ' ') > -1; };
+
+    function apply() {
+      var shown = 0;
+      list.querySelectorAll(':scope > li').forEach(function (li) {
+        li.hidden = !((!topic.length || topic.some(function (t) { return has(li, 'data-themes', t); })) && (!project || has(li, 'data-projects', project)));
+        if (!li.hidden) shown++;
+      });
+      document.getElementById('note-none').hidden = shown > 0;
+      document.getElementById('note-filters').hidden = !topic.length && !project;
+      document.getElementById('note-topic-chip').hidden = !topic.length;
+      document.getElementById('note-topic-name').textContent = topic.map(function (t) { return labels[t]; }).join(' · ');
+      document.getElementById('note-project-chip').hidden = !project;
+      document.getElementById('note-project-name').textContent = project ? names[project] : '';
+    }
+    function change() {
+      var p = [];
+      if (topic.length) p.push('topic=' + topic.map(encodeURIComponent).join(','));
+      if (project) p.push('project=' + encodeURIComponent(project));
+      history.replaceState(null, '', location.pathname + (p.length ? '?' + p.join('&') : ''));
+      apply();
+    }
+    document.getElementById('note-topic-clear').addEventListener('click', function () { topic = []; change(); });
+    document.getElementById('note-project-clear').addEventListener('click', function () { project = ''; change(); });
+    apply();
+  })();
+</script>

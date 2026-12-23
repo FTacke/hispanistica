@@ -9,6 +9,9 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "dev:drafts": "astro dev --mode drafts",
+    "build:drafts": "astro build --mode drafts --outDir dist-drafts",
+    "note:import": "node scripts/research-notes/import.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "typecheck": "astro check",
@@ -30,8 +33,12 @@
   "author": "Felix Tacke",
   "license": "MIT",
   "dependencies": {
+    "@astrojs/mdx": "^8.2.1",
     "@astrojs/sitemap": "^3.7.8",
-    "astro": "^7.5.3"
+    "astro": "^7.5.3",
+    "vega": "6.4.3",
+    "vega-embed": "7.5.0",
+    "vega-lite": "6.5.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

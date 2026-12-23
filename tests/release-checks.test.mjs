@@ -48,6 +48,9 @@ test('a clean build passes both release checks', async (t) => {
 
 const violations = {
   'draft note page': [{ [file('notes/demo')]: html('notes/demo') }, /draft or illustrative note demo\.md is in the build/],
+  'file of a draft package': [{ 'src/content/notes/n.mdx': '---\ntitle: "Unreleased"\npackage: pkg\ndraft: true\n---\n', 'dist/research-notes/pkg/figures/a.svg': '<svg/>' }, /file of the unpublished research package "pkg"/],
+  'key figure of a draft package': [{ 'src/content/notes/n.mdx': '---\ntitle: "Unreleased"\npackage: pkg\ndraft: true\n---\n', 'src/data/research-notes/pkg/facts.json': '{"facts":[{"label":"Words of speech","value":"9.9 million"}]}', [file('teaching')]: html('teaching', 'Words of speech: 9.9 million') }, /shows a key figure of the unpublished research package/],
+  'figure document without a published note': [{ [file('teaching')]: html('teaching', '<script type="application/json">{"schema":"phs-figure/v1"}</script>') }, /contains a research figure/],
   'draft note listed': [{ [file('notes')]: html('notes', 'A made-up demonstration') }, /shows the title of the unpublished note/],
   'demo marker': [{ [file('notes')]: html('notes', '<span>Illustrative data</span>') }, /demo\/preview content/],
   'Windows path': [{ [file('teaching')]: html('teaching', 'C:\\example\\project') }, /local Windows path/],

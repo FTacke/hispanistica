@@ -1,0 +1,70 @@
+---
+/**
+ * One figure of a Research Note (phs-figure/v1, made by the STUDIES repository), used from an .mdx note:
+ *   <ResearchFigure note="<package id>" figure="<figure id>" title="…">Caption.</ResearchFigure>
+ * Title and caption are optional and belong to the article. At build time: static light and dark graphic and the data
+ * table (both work without JavaScript). In the browser: the shared loader draws the interactive view with vega-embed,
+ * bundled with the site. All numbers come from the imported files. Guide: docs/research-notes.md.
+ */
+import '../../lib/research-figures/phs-figure.css';
+import { packageManifest, figureDocument } from '../../lib/research-packages';
+
+interface Props {
+  note: string;
+  figure: string;
+  title?: string;
+  id?: string;
+}
+const { note, figure, title, id = `fig-${figure}` } = Astro.props;
+
+const manifest = packageManifest(note);
+const entry = manifest.figures.find((f) => f.id === figure);
+const doc = figureDocument(note, figure);
+if (!entry || !doc) throw new Error(`Research figure "${figure}" of note "${note}" is not in src/data/research-notes.`);
+// the sea of a map is the page itself, not a white box (a matter of presentation, the data stay as delivered)
+const tokens = { ...doc.tokens, css_variables: { ...doc.tokens?.css_variables, map_sea: '--bg' } };
+
+const still = entry.static.default;
+const src = (path: string) => `${manifest.public_base}${path}`;
+const isMap = entry.type === 'choropleth' || entry.type === 'symbol_map';
+const columns: { field: string; label: string; numeric: boolean }[] = doc.table.columns;
+// "<" is escaped so that no value can end the script element
+const json = JSON.stringify({ ...doc, tokens }).replace(/</g, '\\u003c');
+---
+
+<figure class="research-figure phs-figure" id={id} data-phs-figure="">
+  <div class="plate">
+    {title && <p class="ftitle">{title}</p>}
+    <div class="phs-controls"></div>
+    <div class="phs-view" role="group" aria-label={doc.alt}></div>
+    <div class="phs-static">
+      <img class:list={['phs-light', { 'phs-map': isMap }]} src={src(still.light)} alt={doc.alt} width={still.width} height={still.height} loading="lazy" />
+      <img class:list={['phs-dark', { 'phs-map': isMap }]} src={src(still.dark)} alt={doc.alt} width={still.width} height={still.height} loading="lazy" />
+    </div>
+    <div class="phs-legend"></div>
+    <p class="phs-readout"></p>
+    <details class="phs-table">
+      <summary>Data table</summary>
+      <div class="phs-scroll" tabindex="0" role="group" aria-label={`Data table: ${doc.alt}`}>
+        <table class="data-table">
+          <thead>
+            <tr>{columns.map((c) => <th scope="col" class={c.numeric ? 'num' : undefined}>{c.label}</th>)}</tr>
+          </thead>
+          <tbody>
+            {doc.table.rows.map((row: Record<string, string>) => <tr>{columns.map((c) => <td class={c.numeric ? 'num' : undefined}>{row[c.field]}</td>)}</tr>)}
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <script is:inline type="application/json" class="phs-doc" set:html={json} />
+  </div>
+  {Astro.slots.has('default') && <figcaption><slot /></figcaption>}
+</figure>
+
+<script>
+  // bundled once per page by Astro, however many figures the page has
+  import embed from 'vega-embed';
+  import '../../lib/research-figures/phs-figure.js';
+
+  (globalThis as any).PhsFigure.auto(embed);
+</script>

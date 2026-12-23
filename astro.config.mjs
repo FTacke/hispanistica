@@ -1,3 +1,4 @@
+import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 import { privacyReviewed } from './src/data/privacy.ts';
@@ -33,9 +34,14 @@ export default defineConfig({
     '/projects/school': '/projects/linguistik/'
   },
   // Pages that carry noindex stay out of the sitemap (the privacy page until it is released, the empty notes index).
-  integrations: [sitemap({ filter: (page) => (privacyReviewed || !page.endsWith('/datenschutz/')) && (hasNotes || !page.endsWith('/notes/')) })],
+  integrations: [mdx(), sitemap({ filter: (page) => (privacyReviewed || !page.endsWith('/datenschutz/')) && (hasNotes || !page.endsWith('/notes/')) })],
   build: {
     assets: 'assets'
+  },
+  // Files are named by content hash only: a module of a draft note is compiled too, and its file name must not
+  // announce an unpublished note.
+  vite: {
+    environments: Object.fromEntries(['client', 'ssr', 'prerender'].map((name) => [name, { build: { rollupOptions: { output: { assetFileNames: 'assets/[hash][extname]' } } } }]))
   },
   // Whitespace handling of Astro 4-6. The newer default ('jsx') drops spaces between inline elements.
   compressHTML: true,

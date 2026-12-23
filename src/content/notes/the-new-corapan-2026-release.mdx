@@ -1,0 +1,61 @@
+---
+title: "The new CO.RA.PAN: a first look at the 2026 release"
+date: 2026-12-23
+kind: note
+summary: "After several months of developing and evaluating a new AI-assisted approach to spoken corpus construction, the first major release of the redesigned Corpus Radiofónico Panhispánico (CO.RA.PAN) is now complete."
+projects: [corapan-research, dfg-pluricentricity]
+themes: [variation-standardization, digital-corpus]
+featured: true
+package: corapan-research-corpus
+draft: false
+---
+import KeyFigures from '../../components/research/KeyFigures.astro';
+import ResearchFigure from '../../components/research/ResearchFigure.astro';
+
+After several months of developing and evaluating a new AI-assisted approach to spoken corpus construction, the first major release of the redesigned [Corpus Radiofónico Panhispánico (CO.RA.PAN)](/projects/corapan-research/) is now complete. Within just a few weeks of automated data processing, a substantial empirical basis has been established for the study of standard language use.
+
+While the [publicly accessible CO.RA.PAN](/projects/corapan/) was conceived as a pilot corpus, the new Research Corpus opens up new possibilities for the systematic comparative study of standard usage across the Spanish-speaking world. It forms the empirical foundation of the DFG-funded project [*Profiling Spanish Pluricentricity: National Standard Varieties as Configurations of Standard Usage*](/projects/dfg-pluricentricity/).
+
+<KeyFigures note="corapan-research-corpus" />
+
+## Geographical coverage
+
+The corpus currently comprises professional broadcast speech from radio stations across 20 countries. Rather than simply collecting complete radio broadcasts, CO.RA.PAN selectively identifies and processes the speech material relevant to its research objectives. The map provides an overview of the geographical coverage and size of the national subcorpora.
+
+<ResearchFigure note="corapan-research-corpus" figure="fig1_coverage" />
+
+## A diverse empirical basis
+
+Building a corpus for the study of national standard varieties is not simply a matter of collecting large amounts of data. Equally important is the diversity of the sources and speakers represented within each national subcorpus.
+
+By drawing on different radio stations, programme formats and professional broadcasters, CO.RA.PAN seeks to capture the diversity of standard language use within individual countries. The current distribution of data across radio stations and the number of identified speakers provide a first indication of the breadth of this empirical basis and help identify priorities for its further expansion.
+
+<ResearchFigure note="corapan-research-corpus" figure="fig2_diversity" />
+
+*Speaker counts are based on speaker identities established within individual radio stations.*
+
+## Exploring linguistic variation
+
+The corpus data are linguistically annotated using the Spanish spaCy transformer model (`es_dep_news_trf`). In addition, passages are automatically classified according to their degree of communicative distance, distinguishing between more elaborated and communicatively autonomous discourse (HIGH), intermediate conditions (MID) and more interaction-oriented discourse (LOW).
+
+Within a sociolinguistically defined group of model speakers, CO.RA.PAN thus makes it possible to investigate lexical, grammatical and phonetic variation across national varieties and communicative conditions, to examine variation within individual speakers, and to explore the role of speaker characteristics such as gender.
+
+A simple illustration is provided by the distribution of *aquí* and *acá* (‘here’). The contrast between Uruguay and Mexico shows how geographical and situational patterns of variation can be explored within the same corpus.
+
+<ResearchFigure note="corapan-research-corpus" figure="fig3_aqui_aca" />
+
+## What comes next
+
+CO.RA.PAN is designed as a continuously growing research corpus. From 2027 onwards, substantial quarterly expansions are planned, with data collection increasingly guided by the need to diversify the empirical basis of individual national subcorpora.
+
+The comparative analyses conducted within the DFG project will in turn help identify specific needs for further data collection. In this way, corpus construction itself becomes an integral part of the linguistic research process.
+
+---
+
+<div class="note-colophon">
+
+*Data source: CO.RA.PAN Research Corpus, release `corapan-csd-2026-12-23.001`.*
+
+*Data analysis: R (Panhispanic Studies). Interactive visualizations: Vega-Lite.*
+
+</div>

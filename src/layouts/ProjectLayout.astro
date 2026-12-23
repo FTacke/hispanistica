@@ -1,18 +1,19 @@
 ---
 /**
  * Frame of every project page: breadcrumb, small logo, the page's own content (slot), then the project's related work
- * (publications and talks) and updates, all taken from shared data (curation.json, talks.json, content collection).
+ * (research notes, publications and talks) and project updates, all taken from shared data (curation.json, talks.json,
+ * content collection).
  * The visible name is the logo; the page title is kept as a visually hidden h1.
  */
 import SiteLayout from './SiteLayout.astro';
 import Banner from '../components/Banner.astro';
 import PubEntry from '../components/PubEntry.astro';
 import TalkEntry from '../components/TalkEntry.astro';
+import NoteEntry from '../components/NoteEntry.astro';
 import { talksByProject, talksUrl } from '../data/talks';
 import { projectBySlug } from '../data/site';
 import { byProject, newestFirst, pubsUrl } from '../data/publications';
-import MetaLine from '../components/MetaLine.astro';
-import { getNotes, kindLabel, fmtDate, noteWindow } from '../lib/notes';
+import { getNotes, notesUrl } from '../lib/notes';
 import { berlinDay } from '../lib/recency';
 
 interface Props {
@@ -31,11 +32,13 @@ const shows = projectBySlug(slug)?.related ?? {};
 const shown = (logos ?? [slug]).map((s) => projectBySlug(s)).filter((x): x is NonNullable<typeof x> => Boolean(x));
 const pubs = byProject(slug).filter((p) => shows.data !== false || p.type !== 'dataset').sort(newestFirst);
 // published entries only: demonstrations never appear on a project page
-const updates = await getNotes({ project: slug, publishedOnly: true });
+const entries = await getNotes({ project: slug, publishedOnly: true });
+const notes = entries.filter((n) => n.data.kind === 'note');
+const updates = entries.filter((n) => n.data.kind === 'update');
 const today = berlinDay(new Date());
 const talkList = shows.talks === false ? [] : talksByProject(slug);
-// the common heading with two rubrics only where both kinds exist
-const both = pubs.length > 0 && talkList.length > 0;
+// the common heading with rubrics wherever there are research notes or more than one kind of work
+const rubrics = notes.length > 0 || (pubs.length > 0 && talkList.length > 0);
 const talkHeading = pubHeading.startsWith('Related') ? 'Related talks' : 'Talks';
 ---
 <SiteLayout title={title} description={description} current="projects">
@@ -52,12 +55,21 @@ const talkHeading = pubHeading.startsWith('Related') ? 'Related talks' : 'Talks'
         : <h1 class="sr-only">{title}</h1>}
       <slot />
 
-      {(pubs.length > 0 || talkList.length > 0) && (
+      {(notes.length > 0 || pubs.length > 0 || talkList.length > 0) && (
         <section class="detail-section" aria-labelledby="proj-work">
-          <h2 id="proj-work">{both ? 'Related work' : pubs.length > 0 ? pubHeading : talkHeading}</h2>
+          <h2 id="proj-work">{rubrics ? 'Related work' : pubs.length > 0 ? pubHeading : talkHeading}</h2>
+          {notes.length > 0 && (
+            <Fragment>
+              <h3 class="rubric">Research Notes</h3>
+              <ol class="pubs pubs--list">
+                {notes.map((n) => <NoteEntry note={n} today={today} />)}
+              </ol>
+              <p class="more-line"><a href={notesUrl({ project: slug })}>Show in the research note list →</a></p>
+            </Fragment>
+          )}
           {pubs.length > 0 && (
             <Fragment>
-              {both && <h3 class="rubric">Publications</h3>}
+              {rubrics && <h3 class="rubric">Publications</h3>}
               <ol class="pubs pubs--list">
                 {pubs.map((p) => <PubEntry pub={p} />)}
               </ol>
@@ -66,7 +78,7 @@ const talkHeading = pubHeading.startsWith('Related') ? 'Related talks' : 'Talks'
           )}
           {talkList.length > 0 && (
             <Fragment>
-              {both && <h3 class="rubric">Talks</h3>}
+              {rubrics && <h3 class="rubric">Talks</h3>}
               <ol class="pubs pubs--list">
                 {talkList.map((t) => <TalkEntry talk={t} today={today} withYear />)}
               </ol>
@@ -78,19 +90,10 @@ const talkHeading = pubHeading.startsWith('Related') ? 'Related talks' : 'Talks'
 
       {updates.length > 0 && (
         <section class="detail-section" aria-labelledby="proj-updates">
-          <h2 id="proj-updates">Updates and notes</h2>
-          <ul class="updates">
-            {updates.map((n) => (
-              <li>
-                <span class="when">{fmtDate(n.data.date)}</span>
-                <div>
-                  <a href={`/notes/${n.id}/`}>{n.data.title}</a>
-                  <span class="meta">{n.data.summary}</span>
-                  <MetaLine status={{ kind: 'new', window: noteWindow(n), today }} type={kindLabel[n.data.kind]} />
-                </div>
-              </li>
-            ))}
-          </ul>
+          <h2 id="proj-updates">Updates</h2>
+          <ol class="pubs pubs--list">
+            {updates.map((n) => <NoteEntry note={n} today={today} />)}
+          </ol>
         </section>
       )}
     </div>

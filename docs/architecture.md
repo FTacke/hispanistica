@@ -1,7 +1,8 @@
 # Architecture
 
 Static site built with Astro. All pages are rendered at build time from files in this repository; a build needs no
-network. The browser runs small inline scripts (theme and mobile menu, list filters, date marks). Visit statistics are switched
+network. The browser runs small inline scripts (theme and mobile menu, list filters, date marks); only a note with
+figures loads a bundled script (Vega-Lite). Visit statistics are switched
 off ([privacy.md](privacy.md)).
 
 ```
@@ -9,7 +10,8 @@ ORCID Public API ─ orcid:sync ─> data/orcid/works.json ┐
 Unpaywall ──────── oa:sync ────> data/oa/unpaywall.json │
 by hand ───────────────────────> data/editorial/*.json ─┼─> src/data/{publications,oa}.ts ─┐
 by hand ───────────────────────> src/data/site.ts ──────┘                                  ├─> src/pages ─> dist/
-by hand ───────────────────────> src/content/notes/*.md ───────────────────────────────────┘
+by hand ───────────────────────> src/content/notes/*.{md,mdx} ─────────────────────────────┤
+STUDIES package ── note:import ─> src/data/research-notes/ ────────────────────────────────┘
 ```
 
 ## Where things are
@@ -18,12 +20,14 @@ by hand ───────────────────────> s
 | --- | --- |
 | `src/pages/` | one file per URL; `projects/<slug>.astro` are the project pages, `404.astro` the error page |
 | `src/layouts/SiteLayout.astro` | head, title pattern (`siteTitle`), structured data, header, navigation, footer, theme and menu scripts |
-| `src/layouts/ProjectLayout.astro` | frame of a project page; adds the project's publications and updates |
-| `src/components/` | `ProjectRow` (overview entry), `ProjectLinks`, `Banner`/`TypoBanner` (logos), `PubEntry`, `PublicationsList` (list and filter) |
+| `src/layouts/ProjectLayout.astro` | frame of a project page; adds the project's research notes, publications, talks and updates |
+| `src/components/` | `ProjectRow` (overview entry), `ProjectLinks`, `ProjectPills`, `NoteEntry`, `Banner`/`TypoBanner` (logos), `PubEntry`, `PublicationsList` (list and filter) |
 | `src/data/site.ts` | profile, links, biography, steering of "Updates", research lines, project registry |
 | `src/data/publications.ts`, `oa.ts` | joins snapshot, editorial layer and open-access data; no content of its own |
 | `src/content.config.ts` | schema of the notes collection |
-| `src/lib/notes.ts` | note queries; hides drafts and illustrative entries in release builds |
+| `src/lib/notes.ts` | note queries; hides drafts and illustrative entries in release builds (`--mode drafts` shows drafts) |
+| `src/data/research-notes/`, `src/lib/research-figures/` | imported publication packages and the shared figure loader, written only by `note:import` ([research-notes.md](research-notes.md)) |
+| `src/components/research/`, `src/lib/research-packages.ts`, `src/pages/research-notes/` | rendering of key figures and figures; static graphics of shown notes |
 | `src/lib/recency.ts`, `src/components/RecencyScript.astro` | date windows of "New", "Upcoming" and "Updates": computed at build time, compared with today (Europe/Berlin) in the browser |
 | `data/editorial/talks.json`, `src/data/talks.ts`, `src/lib/talks.ts`, `src/components/TalksList.astro` | talks: the one list, loading, rules (dates, "Upcoming"), page with topic filter |
 | `src/components/MetaLine.astro`, `TalkEntry.astro`, `PubEntry.astro` | the one metadata line (fixes its order) and the two entry renderings used by lists and project pages |
@@ -33,7 +37,7 @@ by hand ───────────────────────> s
 | `src/styles/academic.css` | the whole design system, light and dark |
 | `public/` | files served as they are: fonts, images, `CNAME`, `robots.txt`, favicons (monogram as SVG, ICO, PNG, touch icon). Unreferenced PNG logos and `favicon.png` keep addresses of the previous site |
 | `data/` | synchronised snapshots and editorial layers, see [orcid-sync.md](orcid-sync.md) |
-| `scripts/` | synchronisation and release checks (plain Node, no dependencies) |
+| `scripts/` | synchronisation, release checks and the import of research packages (plain Node, no dependencies) |
 | `tests/` | `node:test`, mock APIs and temporary directories |
 | `.github/workflows/` | `ci.yml`, `deploy.yml`, `data-sync.yml` |
 
@@ -71,6 +75,6 @@ indexing consistent). CI runs it on branches and pull requests, and the deploy w
 
 ## Extension points
 
-Research notes accept HTML figures and inline SVG today (see [content-guide.md](content-guide.md)). Interactive maps or
-statistics would need either an Astro page of their own or the `@astrojs/mdx` integration; neither is set up, and nothing
-in the structure stands in the way. There is no presentation infrastructure.
+Research notes are Markdown or MDX. Figures from corpus data come as publication packages from the STUDIES
+repository and are drawn by one shared component ([research-notes.md](research-notes.md)); a few hand-made figures can
+still be written as HTML or inline SVG ([content-guide.md](content-guide.md)). There is no presentation infrastructure.

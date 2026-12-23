@@ -2,15 +2,16 @@
 /** Home: reduced personal profile (portrait, affiliations, links, short biography) and a small "Updates" block. */
 import SiteLayout from '../layouts/SiteLayout.astro';
 import MetaLine from '../components/MetaLine.astro';
+import ProjectPills from '../components/ProjectPills.astro';
 import TalkTitle from '../components/TalkTitle.astro';
-import { profile as p, bio, recentPriority, recentExclude, recentMax, upcomingMax, projectName } from '../data/site';
+import { profile as p, bio, recentPriority, recentExclude, recentMax, upcomingMax } from '../data/site';
 import { publications, pubHref, typeLabels } from '../data/publications';
 import { oaDetail } from '../data/oa';
 import { bibContext } from '../lib/context';
 import { talks, talkHref } from '../data/talks';
 import { formatLabels, dateLabel, upcomingWindow, venue } from '../lib/talks';
 import { berlinDay, isCurrent, isSecondary, recentCandidates, type Candidate, type Window } from '../lib/recency';
-import { getNotes, kindLabel, noteWindow } from '../lib/notes';
+import { getNotes, kindLabel, noteWindow, fmtDate } from '../lib/notes';
 
 /* Everything shown here comes from the same sources as the overview pages; nothing is maintained for the home page. */
 interface Update {
@@ -25,6 +26,8 @@ interface Update {
   /** journal or volume titles are set in italics */
   italicContext?: boolean;
   openAccess?: string;
+  /** research notes: the projects, shown as pills */
+  projects?: string[];
 }
 type Entry = Candidate & Omit<Update, 'group' | 'window'>;
 const works = publications.map<Entry>((x) => ({
@@ -36,8 +39,8 @@ const works = publications.map<Entry>((x) => ({
 // research notes join when they are selected (front matter `featured: true`)
 const notes = (await getNotes({ publishedOnly: true })).filter((n) => n.data.featured).map<Entry>((n) => ({
   id: `notes/${n.id}`, featured: true, kind: 'note', window: noteWindow(n),
-  when: String(n.data.date.getUTCFullYear()), title: n.data.title, href: `/notes/${n.id}/`,
-  type: kindLabel[n.data.kind], context: n.data.projects.map(projectName).join(', ') || undefined
+  when: fmtDate(n.data.date), title: n.data.title, href: `/notes/${n.id}/`,
+  type: kindLabel[n.data.kind], projects: n.data.projects
 }));
 
 const today = berlinDay(new Date());
@@ -100,7 +103,10 @@ const updates = [...upcoming, ...recent].map((u) => {
               <div>
                 <a href={u.href}><TalkTitle title={u.title} /></a>
                 <MetaLine status={{ kind: u.kind === 'talk' ? 'upcoming' : 'new', window: u.window, today }} type={u.type} openAccess={u.openAccess}>
-                  <Fragment slot="context">{u.context && <span class="m">{u.italicContext ? <i>{u.context}</i> : u.context}</span>}</Fragment>
+                  <Fragment slot="context">
+                    {u.context && <span class="m">{u.italicContext ? <i>{u.context}</i> : u.context}</span>}
+                    {u.projects && u.projects.length > 0 && <span class="m"><ProjectPills slugs={u.projects} /></span>}
+                  </Fragment>
                 </MetaLine>
               </div>
             </li>

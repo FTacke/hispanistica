@@ -3,11 +3,15 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import { areas, projectName, projectHref } from '../data/site';
 import { pubsUrl, byTopic } from '../data/publications';
 import { talksByTopic, talksUrl } from '../data/talks';
+import { notesByTopic, notesUrl } from '../lib/notes';
 
 const groups = [
   { id: 'current', title: 'Current research focus' },
   { id: 'broader', title: 'Broader research interests' }
 ] as const;
+// research lines with at least one note on their topics
+const withNotes = new Set<string>();
+for (const a of areas) if ((await notesByTopic(a.topics)).length > 0) withNotes.add(a.id);
 ---
 <SiteLayout title="Research" description="Research of Felix Tacke: standardization, variation and language dynamics; digital and corpus linguistics; multilingualism and migration; language policy and minority languages; historical and comparative Romance linguistics; construction grammar, cognition and discourse." current="research">
   <div class="wrap">
@@ -34,12 +38,13 @@ const groups = [
                     </ul>
                   </Fragment>
                 )}
-                {(byTopic(a.topics).length > 0 || talksByTopic(a.topics).length > 0) && (
+                {(byTopic(a.topics).length > 0 || talksByTopic(a.topics).length > 0 || withNotes.has(a.id)) && (
                   <Fragment>
                     <h4>Related work</h4>
                     <ul>
                       {byTopic(a.topics).length > 0 && <li><a href={pubsUrl({ topic: a.topics })}>Publications →</a></li>}
                       {talksByTopic(a.topics).length > 0 && <li><a href={talksUrl({ topic: a.topics })}>Talks →</a></li>}
+                      {withNotes.has(a.id) && <li><a href={notesUrl({ topic: a.topics })}>Research Notes →</a></li>}
                     </ul>
                   </Fragment>
                 )}

@@ -1,0 +1,11 @@
+{
+  "releases": {
+    "corapan": {
+      "release_id": "corapan-csd-2026-12-23.001"
+    }
+  },
+  "platform": {
+    "commit": "c86fe3c178909944c5cb2174f3fcde143a5d6c5c",
+    "uncommitted": false
+  }
+}
