@@ -4,9 +4,10 @@
  *
  *   npm run note:import -- <path to .../package> [--allow-uncommitted]
  *
- * Copies exactly what the website uses, into src/ (nothing into public/, so an unpublished note cannot leak into a
- * build): manifest, key figures, figure documents and their static graphics, and the shared figure loader. It computes
- * no statistics and changes no number. Refused: packages built from uncommitted sources, and data that is not
+ * Takes over exactly what the website uses, into src/ (nothing into public/, so an unpublished note cannot leak into a
+ * build): manifest, key figures, figure documents and their static graphics, and the shared figure loader. The
+ * repository is public, so what no page shows is dropped: suggested titles and captions, the build record and the
+ * unrounded numbers behind the key figures. It computes no statistics and changes no shown value. Refused: packages built from uncommitted sources, and data that is not
  * aggregated (identifiers, paths, addresses). Guide: docs/research-notes.md.
  */
 import { readFile, writeFile, mkdir, rm, copyFile } from 'node:fs/promises';
@@ -70,18 +71,29 @@ for (const path of ['web/phs-figure.js', 'web/phs-figure.css']) if (!existsSync(
 const target = join(ROOT, 'src', 'data', 'research-notes', note.id);
 await rm(target, { recursive: true, force: true });
 await mkdir(join(target, 'figures'), { recursive: true });
-await copyFile(join(from, 'note.json'), join(target, 'note.json'));
-await copyFile(join(from, 'data/facts.json'), join(target, 'facts.json'));
-for (const path of files) await copyFile(join(from, path), join(target, path));
-await writeFile(join(target, 'source.json'), JSON.stringify({
-  releases: note.releases,
-  platform: { commit: provenance.platform?.commit ?? null, uncommitted: Boolean(provenance.platform?.tracked_changes) },
-  status: note.status
-}, null, 2) + '\n');
+const releases = Object.fromEntries(Object.entries(note.releases ?? {}).map(([k, r]) => [k, { release_id: r.release_id }]));
+const save = (name, value, indent) => writeFile(join(target, name), JSON.stringify(value, null, indent) + '\n');
+await save('note.json', {
+  schema: note.schema, id: note.id, language: note.language, public_base: note.public_base,
+  figures: (note.figures ?? []).map(({ id, type, document, static: still }) => {
+    const { light, dark, width, height } = still.default;
+    return { id, type, document, static: { default: { light, dark, width, height } } };
+  })
+}, 2);
+await save('facts.json', { facts: (facts.facts ?? []).map(({ id, value, label, group }) => ({ id, value, label, group })) }, 2);
+for (const path of files) {
+  if (!path.endsWith('.figure.json')) { await copyFile(join(from, path), join(target, path)); continue; }
+  const { title, caption, provenance: build, ...shown } = await json(path);
+  await save(path, shown);
+}
+await save('source.json', {
+  releases,
+  platform: { commit: provenance.platform?.commit ?? null, uncommitted: Boolean(provenance.platform?.tracked_changes) }
+}, 2);
 const loader = join(ROOT, 'src', 'lib', 'research-figures');
 await mkdir(loader, { recursive: true });
 for (const name of ['phs-figure.js', 'phs-figure.css']) await copyFile(join(from, 'web', name), join(loader, name));
 
 console.log(`Imported "${note.id}" (${note.status}): ${note.figures.length} figures, ${facts.facts?.length ?? 0} key figures.`);
-console.log(`Releases: ${Object.values(note.releases ?? {}).map((r) => r.release_id).join(', ')}`);
+console.log(`Releases: ${Object.values(releases).map((r) => r.release_id).join(', ')}`);
 console.log('Next: reference the figures in the note (.mdx), then `npm run dev:drafts`.');

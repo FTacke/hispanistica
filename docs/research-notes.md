@@ -11,12 +11,18 @@ Nothing is entered twice. A published note appears
 
 * in the menu entry «Research Notes» (shown once one entry is published) and on `/notes/`, newest first,
 * on its own page `/notes/<file name>/`,
-* on every project page named in `projects`,
+* on every project page named in `projects`, under «Related work», before publications and talks (entries of
+  `kind: update` get a section «Updates» of their own),
+* on the Research page, under «Related work» of every research line that shares a topic with the note's `themes`, as a
+  link to the list filtered by those topics (`/notes/?topic=…`; `?project=<slug>` filters by project),
 * in «Updates» on the home page if `featured: true`, for as long as the entry is current.
 
 `projects` takes any number of project slugs. Each is shown as an outlined pill that links to the project page. The
 text of a pill is the project's `name` in `src/data/site.ts`, or its `pill` field where the name alone would not be
 clear. Pills name projects; the filled marks «New» and «Upcoming» are a different thing.
+
+`themes` takes topic ids from `data/editorial/themes.json`. As with publications and talks, topics and projects are
+separate assignments.
 
 ## Figures: who does what
 
@@ -40,8 +46,9 @@ describes the format; where it suggests copying files to `public/`, use the impo
    ```
 
    This replaces `src/data/research-notes/<id>/` (manifest, key figures, figure documents, static graphics,
-   `source.json` with the release ids and their manifest checksums) and copies the shared loader to `src/lib/research-figures/`. It
-   refuses a package built from uncommitted sources (`--allow-uncommitted` for a local try-out, never for a release)
+   `source.json` with the release ids and the STUDIES commit) and copies the shared loader to
+   `src/lib/research-figures/`. What no page shows is left out, because the repository is public: suggested titles and
+   captions, the build record and the unrounded numbers behind the key figures. It refuses a package built from uncommitted sources (`--allow-uncommitted` for a local try-out, never for a release)
    and data that holds identifiers, file paths or addresses. It cannot judge whether an aggregate is meant to be public:
    look at the figure documents before the first release. Everything in them reaches the reader's browser, displayed
    or not.
@@ -55,6 +62,7 @@ describes the format; where it suggests copying files to `public/`, use the impo
    kind: note
    summary: "One or two sentences for lists and project pages."
    projects: [corapan-research, dfg-pluricentricity]
+   themes: [digital-corpus]
    featured: true
    package: <id>
    draft: true

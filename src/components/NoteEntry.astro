@@ -1,0 +1,16 @@
+---
+/** One research note or project update on a project page: linked title and one metadata line, like the talk entries. */
+import MetaLine from './MetaLine.astro';
+import { kindLabel, fmtDate, noteWindow, type Note } from '../lib/notes';
+
+interface Props {
+  note: Note;
+  /** the build day */
+  today: string;
+}
+const { note: n, today } = Astro.props;
+---
+<li class="note-entry">
+  <p class="cite"><a class="t" href={`/notes/${n.id}/`}>{n.data.title}</a></p>
+  <MetaLine status={{ kind: 'new', window: noteWindow(n), today }} date={fmtDate(n.data.date)} type={kindLabel[n.data.kind]} />
+</li>

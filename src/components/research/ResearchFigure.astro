@@ -19,10 +19,8 @@ const { note, figure, title, id = `fig-${figure}` } = Astro.props;
 
 const manifest = packageManifest(note);
 const entry = manifest.figures.find((f) => f.id === figure);
-const full = figureDocument(note, figure);
-if (!entry || !full) throw new Error(`Research figure "${figure}" of note "${note}" is not in src/data/research-notes.`);
-// what the page does not need stays out of it: suggested texts and the build record of the package
-const { title: _t, caption: _c, provenance: _p, ...doc } = full;
+const doc = figureDocument(note, figure);
+if (!entry || !doc) throw new Error(`Research figure "${figure}" of note "${note}" is not in src/data/research-notes.`);
 // the sea of a map is the page itself, not a white box (a matter of presentation, the data stay as delivered)
 const tokens = { ...doc.tokens, css_variables: { ...doc.tokens?.css_variables, map_sea: '--bg' } };
 

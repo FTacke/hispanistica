@@ -20,8 +20,8 @@ STUDIES package ── note:import ─> src/data/research-notes/ ─────
 | --- | --- |
 | `src/pages/` | one file per URL; `projects/<slug>.astro` are the project pages, `404.astro` the error page |
 | `src/layouts/SiteLayout.astro` | head, title pattern (`siteTitle`), structured data, header, navigation, footer, theme and menu scripts |
-| `src/layouts/ProjectLayout.astro` | frame of a project page; adds the project's publications and updates |
-| `src/components/` | `ProjectRow` (overview entry), `ProjectLinks`, `Banner`/`TypoBanner` (logos), `PubEntry`, `PublicationsList` (list and filter) |
+| `src/layouts/ProjectLayout.astro` | frame of a project page; adds the project's research notes, publications, talks and updates |
+| `src/components/` | `ProjectRow` (overview entry), `ProjectLinks`, `ProjectPills`, `NoteEntry`, `Banner`/`TypoBanner` (logos), `PubEntry`, `PublicationsList` (list and filter) |
 | `src/data/site.ts` | profile, links, biography, steering of "Updates", research lines, project registry |
 | `src/data/publications.ts`, `oa.ts` | joins snapshot, editorial layer and open-access data; no content of its own |
 | `src/content.config.ts` | schema of the notes collection |

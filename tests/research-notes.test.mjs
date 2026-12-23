@@ -9,14 +9,15 @@ import { run, tempSite } from './helpers.mjs';
 const manifest = {
   schema: 'phs-research-note/v1', id: 'demo-note', status: 'DRAFT', public_base: '/research-notes/demo-note/',
   releases: { corapan: { release_id: 'r-1', manifest_sha256: 'x' } },
+  site: { summary: 'suggested summary' },
   figures: [{ id: 'f1', type: 'profile', document: 'figures/f1.figure.json', static: { default: { light: 'figures/f1.light.svg', dark: 'figures/f1.dark.svg', width: 1, height: 1 } } }]
 };
-const doc = { schema: 'phs-figure/v1', id: 'f1', table: { columns: [], rows: [] } };
+const doc = { schema: 'phs-figure/v1', id: 'f1', title: 'suggested title', caption: 'suggested caption', provenance: { status: 'DRAFT' }, table: { columns: [], rows: [] } };
 function files({ note = manifest, document = doc, dirty = false } = {}) {
   return {
     'package/note.json': JSON.stringify(note),
     'package/provenance.json': JSON.stringify({ platform: { commit: 'abc', tracked_changes: dirty } }),
-    'package/data/facts.json': '{"facts":[]}',
+    'package/data/facts.json': '{"facts":[{"id":"w","value":"1 thousand","label":"Words","group":"lead","number":1234}]}',
     'package/figures/f1.figure.json': JSON.stringify(document),
     'package/figures/f1.light.svg': '<svg/>', 'package/figures/f1.dark.svg': '<svg/>',
     'package/figures/f1.light.png': 'png', 'package/data/f1.csv': 'a',
@@ -52,6 +53,14 @@ for (const [name, options, message] of [
     assert.equal(existsSync(site.path('src/data/research-notes/demo-note')), false);
   });
 }
+
+test('what no page shows is not taken into the repository', async (t) => {
+  const { site, r } = await load(t);
+  assert.equal(r.code, 0, r.out);
+  const read = (f) => readFile(site.path(`src/data/research-notes/demo-note/${f}`), 'utf8');
+  assert.doesNotMatch((await read('note.json')) + (await read('facts.json')) + (await read('figures/f1.figure.json')) + (await read('source.json')), /suggested|DRAFT|manifest_sha256|1234|provenance/);
+  assert.deepEqual(JSON.parse(await read('facts.json')).facts, [{ id: 'w', value: '1 thousand', label: 'Words', group: 'lead' }]);
+});
 
 test('an uncommitted build can be taken over on purpose', async (t) => {
   const { r } = await load(t, { dirty: true }, ['--allow-uncommitted']);

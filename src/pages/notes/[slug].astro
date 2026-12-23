@@ -7,7 +7,6 @@ import { render } from 'astro:content';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import ProjectPills from '../../components/ProjectPills.astro';
 import { getNotes, kindLabel, fmtDate, isDemo, draftPreview } from '../../lib/notes';
-import { themeLabel } from '../../data/publications';
 
 export async function getStaticPaths() {
   const notes = await getNotes();
@@ -24,7 +23,7 @@ const d = entry.data;
       <div class="note-col">
         <p class="crumbs"><a href="/notes/">All notes</a> / {kindLabel[d.kind]}</p>
         <header class="article-head">
-          {d.kind === 'note' && <p class="eyebrow" style="margin-bottom:1rem">{[kindLabel[d.kind], ...d.themes.map(themeLabel)].join(' · ')}</p>}
+          {d.kind === 'note' && <p class="eyebrow" style="margin-bottom:1rem">{kindLabel[d.kind]}</p>}
           <h1>{d.title}</h1>
           {d.dek && <p class="dek">{d.dek}</p>}
           <div class="byline">

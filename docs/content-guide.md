@@ -121,8 +121,8 @@ draft: false            # true: visible in npm run dev and npm run dev:drafts on
 ---
 ```
 
-The Research Notes index and every named project page list it; nothing is entered twice. Each project is shown as a
-pill that links to its page. Use `##` for sections (they
+The Research Notes index, every named project page and the research lines of its topics list it; nothing is entered
+twice. Each project is shown as a pill that links to its page. Use `##` for sections (they
 form the table of contents), footnotes as `[^1]`, and a final `## Sources` section.
 
 The menu entry "Research Notes" appears as soon as one entry is published; drafts and illustrative entries do not count.
