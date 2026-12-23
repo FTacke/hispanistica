@@ -8,7 +8,7 @@ Canonical report of the run. Lasting documentation: [research-notes.md](../resea
   (`/notes/the-new-corapan-2026-release/`), dated 23 Dec 2026.
 * The owner approved the note and released its five key figures and the aggregated data of its three figures, including
   tooltips, country selection and data tables. Nothing else of the corpus release is released.
-* Deployment and live check: see the last section.
+* **Published** on 23 Dec 2026; deployment and live check are in the last section.
 
 ## What was built
 
@@ -63,3 +63,16 @@ Not tested: Safari and iOS, a physical touch device (taps were emulated), a scre
 * The static graphics have a white ground, visible only without JavaScript or if drawing fails. The static version of
   figure 3 shows the default country only.
 * `npm audit`: 6 advisories (4 moderate, 2 high), 5 of them present on `main` before this run.
+
+## Publication and live check
+
+* Branch `feature/research-notes` pushed, CI passed, merged into `main` with the merge commit `c3b753a` (no pull request,
+  as for the relaunch). `deploy.yml` and the Pages build succeeded (`gh-pages` `6801d32`).
+* Unpushed commits were rebuilt before the first push, so that no unused package content is in the public history.
+* Live at <https://hispanistica.com>: note, figures (Chrome and Firefox), figure 3 in both views with all countries, map
+  and station tooltips, theme change, menu, links from the home, Research and both project pages, filtered list, header
+  pills. No external request, no failed response, no console error.
+* The published note, figure graphics and scripts equal the local build; the package's data files are not served.
+
+Rollback: `git revert -m 1 c3b753a` and push ([release.md](../release.md)). This removes the site's pages; the files
+stay readable in the public repository history.
