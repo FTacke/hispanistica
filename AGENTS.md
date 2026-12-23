@@ -34,6 +34,8 @@ Documentation describes these; if the two disagree, the file in this table wins 
   verified, leave it out and say so.
 * **Unpublished research stays unpublished.** Manuscripts and internal documents may be read as background, never copied
   into this repository. No exact size figures for the new CO.RA.PAN and CO.PRE.PAN corpora until the owner releases them.
+  Released so far (23 Dec 2026): the key figures and the aggregated figure data of the first CO.RA.PAN Research Note
+  (`corapan-csd-2026-12-23.001`), and nothing beyond what that note shows.
 * `CO.RA.PAN` (current research corpus, `/projects/corapan-research/`) and `CO.RA.PAN – Public Pilot Corpus`
   (`/projects/corapan/`) are different corpora. Do not mix their descriptions.
 * Do not call the new media corpora "not yet" public or announce a public release: their source data are copyrighted

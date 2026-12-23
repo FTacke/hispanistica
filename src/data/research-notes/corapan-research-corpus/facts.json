@@ -1,0 +1,34 @@
+{
+  "facts": [
+    {
+      "id": "words",
+      "value": "20.9 million",
+      "label": "Words of professional broadcast speech",
+      "group": "lead"
+    },
+    {
+      "id": "audio_hours",
+      "value": "4,485",
+      "label": "Hours of recordings processed",
+      "group": "hours"
+    },
+    {
+      "id": "speech_hours",
+      "value": "2,098",
+      "label": "Hours of professional broadcast speech",
+      "group": "hours"
+    },
+    {
+      "id": "countries",
+      "value": "20",
+      "label": "Countries",
+      "group": "coverage"
+    },
+    {
+      "id": "stations",
+      "value": "73",
+      "label": "Radio stations",
+      "group": "coverage"
+    }
+  ]
+}

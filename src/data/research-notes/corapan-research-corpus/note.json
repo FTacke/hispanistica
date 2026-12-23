@@ -1,0 +1,47 @@
+{
+  "schema": "phs-research-note/v1",
+  "id": "corapan-research-corpus",
+  "language": "en",
+  "public_base": "/research-notes/corapan-research-corpus/",
+  "figures": [
+    {
+      "id": "fig1_coverage",
+      "type": "choropleth",
+      "document": "figures/fig1_coverage.figure.json",
+      "static": {
+        "default": {
+          "light": "figures/fig1_coverage.light.svg",
+          "dark": "figures/fig1_coverage.dark.svg",
+          "width": 560,
+          "height": 861
+        }
+      }
+    },
+    {
+      "id": "fig2_diversity",
+      "type": "composition",
+      "document": "figures/fig2_diversity.figure.json",
+      "static": {
+        "default": {
+          "light": "figures/fig2_diversity.light.svg",
+          "dark": "figures/fig2_diversity.dark.svg",
+          "width": 648,
+          "height": 516
+        }
+      }
+    },
+    {
+      "id": "fig3_aqui_aca",
+      "type": "profile",
+      "document": "figures/fig3_aqui_aca.figure.json",
+      "static": {
+        "default": {
+          "light": "figures/fig3_aqui_aca.light.svg",
+          "dark": "figures/fig3_aqui_aca.dark.svg",
+          "width": 648,
+          "height": 330
+        }
+      }
+    }
+  ]
+}
