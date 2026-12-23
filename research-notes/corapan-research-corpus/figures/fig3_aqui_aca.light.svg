@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='486.00pt' height='247.50pt' viewBox='0 0 486.00 247.50'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: none;'/>
+<defs>
+  <clipPath id='cpMC4wMHw0ODYuMDB8MC4wMHwyNDcuNTA='>
+    <rect x='0.00' y='0.00' width='486.00' height='247.50' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw0ODYuMDB8MC4wMHwyNDcuNTA=)'>
+<rect x='0.000000000000064' y='0.00' width='486.00' height='247.50' style='stroke-width: 0.95; stroke: none; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='cpNDAuOTZ8NDgwLjAyfDIwLjg5fDIyMS44NQ=='>
+    <rect x='40.96' y='20.89' width='439.06' height='200.96' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNDAuOTZ8NDgwLjAyfDIwLjg5fDIyMS44NQ==)'>
+<polyline points='40.96,216.65 480.02,216.65 ' style='stroke-width: 0.64; stroke: #EBE7DE; stroke-linecap: butt;' />
+<polyline points='40.96,173.34 480.02,173.34 ' style='stroke-width: 0.64; stroke: #EBE7DE; stroke-linecap: butt;' />
+<polyline points='40.96,130.03 480.02,130.03 ' style='stroke-width: 0.64; stroke: #EBE7DE; stroke-linecap: butt;' />
+<polyline points='40.96,86.72 480.02,86.72 ' style='stroke-width: 0.64; stroke: #EBE7DE; stroke-linecap: butt;' />
+<polyline points='40.96,43.41 480.02,43.41 ' style='stroke-width: 0.64; stroke: #EBE7DE; stroke-linecap: butt;' />
+<polyline points='96.71,185.57 236.10,113.18 375.48,62.61 ' style='stroke-width: 1.49; stroke: #00819C; stroke-linecap: butt;' />
+<polyline points='96.71,74.48 236.10,146.88 375.48,197.44 ' style='stroke-width: 1.49; stroke: #C0662B; stroke-linecap: butt;' />
+<circle cx='96.71' cy='185.57' r='3.30' style='stroke-width: 0.63; stroke: none; fill: #00819C;' />
+<polygon points='93.41,77.78 100.01,77.78 100.01,71.18 93.41,71.18 ' style='stroke-width: 0.63; stroke: none; fill: #C0662B;' />
+<circle cx='236.10' cy='113.18' r='3.30' style='stroke-width: 0.63; stroke: none; fill: #00819C;' />
+<polygon points='232.80,150.18 239.40,150.18 239.40,143.58 232.80,143.58 ' style='stroke-width: 0.63; stroke: none; fill: #C0662B;' />
+<circle cx='375.48' cy='62.61' r='3.30' style='stroke-width: 0.63; stroke: none; fill: #00819C;' />
+<polygon points='372.18,200.75 378.78,200.75 378.78,194.14 372.18,194.14 ' style='stroke-width: 0.63; stroke: none; fill: #C0662B;' />
+<text x='392.21' y='60.84' style='font-size: 9.79px; font-weight: bold;fill: #00819C; font-family: "Segoe UI";'>acá</text>
+<text x='392.21' y='206.07' style='font-size: 9.79px; font-weight: bold;fill: #C0662B; font-family: "Segoe UI";'>aquí</text>
+<text x='96.71' y='27.24' text-anchor='middle' style='font-size: 8.28px;fill: #666D74; font-family: "Segoe UI";'>n = 223</text>
+<text x='236.10' y='27.24' text-anchor='middle' style='font-size: 8.28px;fill: #666D74; font-family: "Segoe UI";'>n = 1,100</text>
+<text x='375.48' y='27.24' text-anchor='middle' style='font-size: 8.28px;fill: #666D74; font-family: "Segoe UI";'>n = 1,308</text>
+</g>
+<g clip-path='url(#cpMC4wMHw0ODYuMDB8MC4wMHwyNDcuNTA=)'>
+</g>
+<defs>
+  <clipPath id='cpNDAuOTZ8NDgwLjAyfDMuOTl8MjAuODk='>
+    <rect x='40.96' y='3.99' width='439.06' height='16.90' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNDAuOTZ8NDgwLjAyfDMuOTl8MjAuODk=)'>
+<text x='44.84' y='15.85' style='font-size: 9.75px; font-weight: bold;fill: #1F2326; font-family: "Segoe UI";'>Uruguay</text>
+</g>
+<g clip-path='url(#cpMC4wMHw0ODYuMDB8MC4wMHwyNDcuNTA=)'>
+<text x='96.71' y='232.52' text-anchor='middle' style='font-size: 9.00px;fill: #666D74; font-family: "Segoe UI";'>HIGH</text>
+<text x='236.10' y='232.52' text-anchor='middle' style='font-size: 9.00px;fill: #666D74; font-family: "Segoe UI";'>MID</text>
+<text x='375.48' y='232.52' text-anchor='middle' style='font-size: 9.00px;fill: #666D74; font-family: "Segoe UI";'>LOW</text>
+<text x='36.59' y='220.06' text-anchor='end' style='font-size: 9.75px;fill: #464C52; font-family: "Segoe UI";'>0%</text>
+<text x='36.59' y='176.75' text-anchor='end' style='font-size: 9.75px;fill: #464C52; font-family: "Segoe UI";'>25%</text>
+<text x='36.59' y='133.44' text-anchor='end' style='font-size: 9.75px;fill: #464C52; font-family: "Segoe UI";'>50%</text>
+<text x='36.59' y='90.13' text-anchor='end' style='font-size: 9.75px;fill: #464C52; font-family: "Segoe UI";'>75%</text>
+<text x='36.59' y='46.82' text-anchor='end' style='font-size: 9.75px;fill: #464C52; font-family: "Segoe UI";'>100%</text>
+<text x='260.49' y='243.38' text-anchor='middle' style='font-size: 9.00px;fill: #666D74; font-family: "Segoe UI";'>Communicative Distance</text>
+<text transform='translate(8.30,121.37) rotate(-90)' text-anchor='middle' style='font-size: 9.00px;fill: #666D74; font-family: "Segoe UI";'>Share</text>
+</g>
+</g>
+</svg>
