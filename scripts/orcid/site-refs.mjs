@@ -48,16 +48,16 @@ export function parseSite(source) {
   const projects = block('projects');
   const umbrella = block('umbrella', false);
   const areas = block('areas');
-  // ids of research notes (notes/<name>) may be listed there too; only work ids refer to the snapshot
-  const recentWorks = [...strings(block('recentPriority')), ...strings(block('recentExclude'))].filter((s) => WORK_ID.test(s));
+  // research notes (notes/<name>) and talks (talks/<id>) may be listed there too; only work ids refer to the snapshot
+  const recentIds = [...strings(block('recentPriority')), ...strings(block('recentExclude'))];
+  const recentWorks = recentIds.filter((s) => WORK_ID.test(s));
   const slugs = new Set([...keyValues(projects, 'slug'), ...keyValues(umbrella, 'slug')]);
   if (projects && !slugs.size) problems.push('no project slugs found in src/data/site.ts');
   return {
     slugs,
-    navIds: new Set(keyValues(block('nav', false), 'id')),
-    areaIds: new Set(keyValues(areas, 'id')),
     areaTopics: keyLists(areas, 'topics'),
     areaProjects: keyLists(areas, 'projects'),
+    recentIds,
     recentWorks,
     /** ids steering "Recent" plus literal work ids elsewhere; not in the project registry, whose DOIs may name software etc. */
     workIds: [...new Set([...recentWorks, ...strings(projects ? code.replace(projects, '[]') : code).filter((s) => WORK_ID.test(s))])],

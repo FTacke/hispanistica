@@ -249,3 +249,27 @@ test('--from-raw needs no network and does not move the sync date', async (t) =>
   assert.equal(r.code, 0, r.out);
   assert.equal((await snap(site)).meta.fetchedAt, dated);
 });
+
+test('a DOI that moves from a chapter to its book leaves both works in the list, now and in the next run', async (t) => {
+  const site = await synced(t, [orcidWork(1, { title: 'The chapter', type: 'book-chapter', doi: '10.1000/book' })]);
+  const corrected = [orcidWork(1, { title: 'The chapter', type: 'book-chapter', doi: '10.1000/book.7' }), orcidWork(2, { title: 'The book', type: 'book', doi: '10.1000/book' })];
+  for (let run = 0; run < 2; run++) {
+    const r = await sync(t, site, corrected);
+    assert.equal(r.code, 0, r.out);
+    assert.doesNotMatch(r.out, /NOT listed/);
+    const works = (await snap(site)).works;
+    assert.deepEqual(Object.fromEntries(works.map((w) => [w.title, w.doi])), { 'The chapter': '10.1000/book.7', 'The book': '10.1000/book' });
+    assert.equal(works.find((w) => w.title === 'The chapter').id, '10.1000/book');
+    assert.match(works.find((w) => w.title === 'The book').id, /^nd-2020-the-book-/);
+  }
+});
+
+test('remarks on records reach the summary, except that another version has another type', async (t) => {
+  const site = await synced(t);
+  const odd = { ...orcidWork(4, { title: 'Odd one', type: 'cartographic-material' }), contributors: null };
+  const review = [orcidWork(5, { title: 'A review', type: 'book-review' }), orcidWork(6, { title: 'A review', displayIndex: 0 })];
+  const r = await sync(t, site, [...BASE, odd, review]);
+  assert.match(r.out, /unmapped orcid type \(cartographic-material\)/);
+  assert.match(r.out, /no authors or editors/);
+  assert.doesNotMatch(r.out, /other version/);
+});

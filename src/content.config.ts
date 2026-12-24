@@ -10,7 +10,8 @@ import { z } from 'astro/zod';
  */
 const notes = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/notes' }),
-  schema: z.object({
+  // strict: a misspelled field name stops the build instead of being ignored
+  schema: z.strictObject({
     title: z.string(),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
@@ -25,7 +26,7 @@ const notes = defineCollection({
     themes: z.array(z.string()).default([]),
     /** research package of the note's figures: a folder in src/data/research-notes (docs/research-notes.md) */
     package: z.string().optional(),
-    /** listed first in the "Updates" block of the home page (published entries only) */
+    /** may appear in the "Updates" block of the home page (published entries only) */
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
     /** made-up example data: layout demonstration only, never published */

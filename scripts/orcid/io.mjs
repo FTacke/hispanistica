@@ -19,6 +19,22 @@ export async function readJson(path, fallback = null) {
   }
 }
 
+/** Keys given twice in one object of a JSON text. JSON.parse keeps the last one and drops the others silently. */
+export function duplicateKeys(text) {
+  const open = [], twice = [];
+  let last = null;
+  for (const [token] of text.matchAll(/"(?:\\.|[^"\\])*"|[{}[\]:]/g)) {
+    if (token === '{' || token === '[') open.push(new Set());
+    else if (token === '}' || token === ']') open.pop();
+    else if (token === ':') {
+      if (open.at(-1)?.has(last)) twice.push(JSON.parse(last));
+      open.at(-1)?.add(last);
+    }
+    last = token;
+  }
+  return twice;
+}
+
 export async function writeJsonAtomic(path, data) {
   await mkdir(dirname(path), { recursive: true });
   const tmp = `${path}.tmp`;

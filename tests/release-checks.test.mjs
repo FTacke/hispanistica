@@ -1,13 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { rm } from 'node:fs/promises';
+import { REQUIRED } from '../scripts/published-pages.mjs';
 import { tempSite, run, snapshot, snapshotWork } from './helpers.mjs';
 
-const ROUTES = ['', 'impressum', 'projects/corapan', 'projects/marele', 'projects/promat', 'projects/linguistik', 'projects/games', 'datenschutz', 'research', 'talks', 'teaching', 'projects', 'publications', 'notes'];
+const ROUTES = REQUIRED.map((r) => r.replace(/^\/|\/$/g, ''));
 const url = (route) => `https://hispanistica.com/${route ? `${route}/` : ''}`;
 const file = (route) => `dist/${route ? `${route}/` : ''}index.html`;
 const html = (route, body = '', head = `<link rel="canonical" href="${url(route)}">`) =>
-  `<!DOCTYPE html><html><head><title>Page ${route || 'home'}</title><meta name="description" content="d">${head}</head><body id="top">${body}</body></html>`;
+  `<!DOCTYPE html><html><head><title>Page ${route || 'home'}</title><meta name="description" content="d">${head}</head><body id="top"><h1>${route || 'home'}</h1>${body}</body></html>`;
 const redirect = (to) => `<!doctype html><meta http-equiv="refresh" content="0;url=https://hispanistica.com${to}"><meta name="robots" content="noindex"><a href="https://hispanistica.com${to}">go</a>`;
 const LIST = '<ol class="pubs"><li id="pub-10-1000-a" class="pub" data-type="article" data-themes="topic-a" data-projects="alpha">A</li></ol>';
 
@@ -47,6 +48,10 @@ test('a clean build passes both release checks', async (t) => {
 });
 
 const violations = {
+  'second h1': [{ [file('teaching')]: html('teaching', '<h1>Again</h1>') }, /2 h1 headings, expected exactly one/],
+  'image without alt': [{ [file('teaching')]: html('teaching', '<img src="/favicon.png">') }, /image \/favicon\.png has no alt attribute/],
+  'page without description': [{ [file('teaching')]: html('teaching').replace(/<meta name="description"[^>]*>/, '') }, /no meta description/],
+  'filter link to an unknown project in the notes': [{ [file('teaching')]: html('teaching', '<a href="/notes/?project=ghost">n</a>') }, /unknown project "ghost"/],
   'draft note page': [{ [file('notes/demo')]: html('notes/demo') }, /draft or illustrative note demo\.md is in the build/],
   'file of a draft package': [{ 'src/content/notes/n.mdx': '---\ntitle: "Unreleased"\npackage: pkg\ndraft: true\n---\n', 'dist/research-notes/pkg/figures/a.svg': '<svg/>' }, /file of the unpublished research package "pkg"/],
   'key figure of a draft package': [{ 'src/content/notes/n.mdx': '---\ntitle: "Unreleased"\npackage: pkg\ndraft: true\n---\n', 'src/data/research-notes/pkg/facts.json': '{"facts":[{"label":"Words of speech","value":"9.9 million"}]}', [file('teaching')]: html('teaching', 'Words of speech: 9.9 million') }, /shows a key figure of the unpublished research package/],

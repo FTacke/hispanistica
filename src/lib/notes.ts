@@ -21,15 +21,6 @@ export async function getNotes(filter: { project?: string; kind?: 'note' | 'upda
     .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 
-/** URL of the Research Notes list with a filter applied, same meaning as pubsUrl() and talksUrl(). */
-export function notesUrl(f: { topic?: string[]; project?: string }): string {
-  const q = new URLSearchParams();
-  if (f.topic?.length) q.set('topic', f.topic.join(','));
-  if (f.project) q.set('project', f.project);
-  const s = q.toString().replace(/%2C/g, ',');
-  return `/notes/${s ? '?' + s : ''}`;
-}
-
 /** Research notes (not project updates) on any of the topics, published ones only. */
 export async function notesByTopic(topics: string[]): Promise<Note[]> {
   return (await getNotes({ kind: 'note', publishedOnly: true })).filter((n) => n.data.themes.some((t) => topics.includes(t)));

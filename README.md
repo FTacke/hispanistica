@@ -1,4 +1,4 @@
-﻿# Hispanistica
+# Hispanistica
 
 Personal research website of Prof. Dr. Felix Tacke (Hispanic linguistics, Marburg University): research, teaching,
 projects, publications and research notes. Published at <https://hispanistica.com>.
@@ -27,12 +27,13 @@ Environment variables are optional and listed in `.env.example`; the site builds
 | --- | --- |
 | [AGENTS.md](AGENTS.md) | binding rules for working on this repository |
 | [docs/architecture.md](docs/architecture.md) | how the site is put together, addresses, checks |
-| [docs/content-guide.md](docs/content-guide.md) | routine tasks: publications, projects, notes, figures |
+| [docs/content-guide.md](docs/content-guide.md) | routine tasks: publications, talks, projects, notes, figures, new pages |
 | [docs/research-notes.md](docs/research-notes.md) | Research Notes, figures from the STUDIES repository, release |
 | [docs/release.md](docs/release.md) | testing, publishing, workflows, rollback |
 | [docs/privacy.md](docs/privacy.md) | visit statistics, privacy statement, open legal points |
 | [docs/publication-classification.md](docs/publication-classification.md) | generated review table of topics |
 | [docs/orcid-sync.md](docs/orcid-sync.md) | publication data pipeline |
+| [docs/agent-runs/](docs/agent-runs/) | reports of larger changes: history, not instructions |
 
 ## License
 

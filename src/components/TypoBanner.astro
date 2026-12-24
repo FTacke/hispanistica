@@ -5,10 +5,12 @@
  * system (same sizes, padding and proportions) and differ only in colour. All sizes are relative to the logo
  * width (container query units), so a logo scales like an image.
  */
-interface Props { variant: 'dfg' | 'corapan' | 'coprepan' | 'mares' }
+import { dfg, type TileVariant } from '../data/site';
+
+interface Props { variant: TileVariant }
 const { variant } = Astro.props;
 const label = {
-  dfg: 'Profiling Spanish Pluricentricity – DFG project 2027–2030',
+  dfg: `Profiling Spanish Pluricentricity – DFG project ${dfg.years}`,
   corapan: 'CO.RA.PAN – Corpus Radiofónico Panhispánico',
   coprepan: 'CO.PRE.PAN – Corpus de Prensa Panhispánico',
   mares: 'MARES – Archivo de Redes y Experiencias Sociolingüísticas'
@@ -18,7 +20,7 @@ const label = {
   {variant === 'dfg' && (
     <Fragment>
       <span class="tb-l1">Profiling Spanish<br /><b>Pluricentricity</b></span>
-      <span class="tb-l2">DFG project · 2027–2030</span>
+      <span class="tb-l2">DFG project · {dfg.years}</span>
     </Fragment>
   )}
   {variant === 'corapan' && (

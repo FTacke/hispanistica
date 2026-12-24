@@ -58,7 +58,7 @@ Documentation describes these; if the two disagree, the file in this table wins 
 ## Design
 
 * Keep the established appearance. Reuse `ProjectLayout`, `ProjectRow`, `ProjectLinks`, `Banner`, `TypoBanner`,
-  `PubEntry` and the existing classes before writing new ones.
+  `PubEntry`, `TalkEntry`, `NoteEntry`, `ListFilter` and the existing classes before writing new ones.
 * Colours and typefaces only through the CSS variables in `academic.css`, so that light and dark mode both work.
 * Small logos, one column of text, no three-column layouts. Fonts are self-hosted; add no third-party font, script or embed.
 * **Metadata lines** read: status marks → content type → context → further links. The marks ("New" / "Upcoming", "Open
@@ -79,6 +79,7 @@ Documentation describes these; if the two disagree, the file in this table wins 
 
 * Published URLs are not broken: a moved or renamed page gets an entry in `redirects` (`astro.config.mjs`) and in
   `scripts/check-dist.mjs`.
+* A new page or published note is added to `scripts/published-pages.mjs`.
 * Every page has its own title and description, exactly one `h1`, and no skipped heading levels.
 * Images have `alt` text; charts and maps have a text equivalent and do not rely on colour alone.
 * Keyboard focus stays visible; text contrast meets WCAG AA in both themes; German text carries `lang="de"`.
@@ -99,6 +100,8 @@ Documentation describes these; if the two disagree, the file in this table wins 
 
 * One canonical checkout; parallel work uses a linked worktree outside it, never a second clone.
 * Treat changes you did not make as someone else's work. Commit with explicit paths, never `git add -A`.
+* A larger change leaves one report in `docs/agent-runs/`. Reports are history; rules and instructions live in this file and
+  in `docs/`.
 * Short imperative subject; separate commits for separate concerns, dependency upgrades on their own.
 * No force push. Branches named `archive/*` are local and are never pushed.
 * Agents commit and push only when asked.

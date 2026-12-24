@@ -20,6 +20,8 @@ interface Update {
   window: Window;
   when: string;
   title: string;
+  /** the title has no *…* markup */
+  plainTitle?: boolean;
   href: string;
   type?: string;
   context?: string;
@@ -32,7 +34,7 @@ interface Update {
 type Entry = Candidate & Omit<Update, 'group' | 'window'>;
 const works = publications.map<Entry>((x) => ({
   id: x.id, window: x.window, secondary: isSecondary(x.type, x.title), kind: 'publication',
-  when: String(x.year), title: x.titleMarkup ?? x.title, href: pubHref(x) ?? `/publications/#${x.anchor}`,
+  when: String(x.year), title: x.titleMarkup ?? x.title, plainTitle: !x.titleMarkup, href: pubHref(x) ?? `/publications/#${x.anchor}`,
   type: typeLabels[x.type], context: bibContext(x)?.text, italicContext: bibContext(x)?.italic,
   openAccess: x.oa.state === 'open' ? oaDetail(x.oa) : undefined
 }));
@@ -101,7 +103,7 @@ const updates = [...upcoming, ...recent].map((u) => {
             <li data-group={u.group} data-kind={u.kind} data-from={u.window.from} data-until={u.window.until} hidden={!u.shown}>
               <span class="when">{u.when}</span>
               <div>
-                <a href={u.href}><TalkTitle title={u.title} /></a>
+                <a href={u.href}><TalkTitle title={u.title} plain={u.plainTitle} /></a>
                 <MetaLine status={{ kind: u.kind === 'talk' ? 'upcoming' : 'new', window: u.window, today }} type={u.type} openAccess={u.openAccess}>
                   <Fragment slot="context">
                     {u.context && <span class="m">{u.italicContext ? <i>{u.context}</i> : u.context}</span>}

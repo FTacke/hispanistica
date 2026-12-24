@@ -21,15 +21,16 @@ STUDIES package ── note:import ─> src/data/research-notes/ ─────
 | `src/pages/` | one file per URL; `projects/<slug>.astro` are the project pages, `404.astro` the error page |
 | `src/layouts/SiteLayout.astro` | head, title pattern (`siteTitle`), structured data, header, navigation, footer, theme and menu scripts |
 | `src/layouts/ProjectLayout.astro` | frame of a project page; adds the project's research notes, publications, talks and updates |
-| `src/components/` | `ProjectRow` (overview entry), `ProjectLinks`, `ProjectPills`, `NoteEntry`, `Banner`/`TypoBanner` (logos), `PubEntry`, `PublicationsList` (list and filter) |
+| `src/components/` | `ProjectRow` (overview entry), `ProjectLinks`, `ProjectPills`, `NoteEntry`, `Banner`/`TypoBanner` (logos), `ListFilter` (filters, deep links and result line of the three overview lists) |
 | `src/data/site.ts` | profile, links, biography, steering of "Updates", research lines, project registry |
 | `src/data/publications.ts`, `oa.ts` | joins snapshot, editorial layer and open-access data; no content of its own |
 | `src/content.config.ts` | schema of the notes collection |
+| `src/lib/filter-url.ts` | the links to the overview lists that carry a filter (`?topic=`, `?type=`, `?project=`) |
 | `src/lib/notes.ts` | note queries; hides drafts and illustrative entries in release builds (`--mode drafts` shows drafts) |
 | `src/data/research-notes/`, `src/lib/research-figures/` | imported publication packages and the shared figure loader, written only by `note:import` ([research-notes.md](research-notes.md)) |
 | `src/components/research/`, `src/lib/research-packages.ts`, `src/pages/research-notes/` | rendering of key figures and figures; static graphics of shown notes |
 | `src/lib/recency.ts`, `src/components/RecencyScript.astro` | date windows of "New", "Upcoming" and "Updates": computed at build time, compared with today (Europe/Berlin) in the browser |
-| `data/editorial/talks.json`, `src/data/talks.ts`, `src/lib/talks.ts`, `src/components/TalksList.astro` | talks: the one list, loading, rules (dates, "Upcoming"), page with topic filter |
+| `data/editorial/talks.json`, `src/data/talks.ts`, `src/lib/talks.ts`, `src/components/TalksList.astro` | talks: the one list, loading, rules (dates, "Upcoming"), page |
 | `src/components/MetaLine.astro`, `TalkEntry.astro`, `PubEntry.astro` | the one metadata line (fixes its order) and the two entry renderings used by lists and project pages |
 | `src/lib/context.ts` | bibliographic context by work type, for the home page |
 | `src/lib/bibnote.ts`, `oa-rules.ts`, `scripts/orcid/text.mjs` | what the ORCID note may show, which open-access statement counts, cleaning of markup in imported text |
@@ -64,14 +65,14 @@ Redirects: `/projects/corapan-pilot` → `/projects/corapan/`, `/games` → `/pr
 `/projects/marele/`, `/projects/promat/` and `/games`.
 
 `/projects/corapan/` kept its address because published works, Zenodo records and links in circulation describe the pilot
-corpus. To give the plain address to the research corpus instead, swap the two slugs in `site.ts` and `curation.json`,
-rename the two page files and adjust the redirects.
+corpus. To give the plain address to the research corpus instead, swap the two slugs in `site.ts`, `curation.json`,
+`talks.json` and the front matter of the notes, rename the two page files and adjust the redirects.
 
 ## Checks
 
-`npm run release:check` = `data:check` (references between data and content) → `typecheck` → `test` → `build` →
-`check:links` (internal links and anchors) → `check:dist` (old URLs present, no drafts, no internal content, sitemap and
-indexing consistent). CI runs it on branches and pull requests, and the deploy workflow runs it again before publishing.
+`npm run release:check` = `data:check` (references between data and content, misspelled fields, double entries) → `typecheck` → `test` → `build` →
+`check:links` (internal links and anchors) → `check:dist` (published addresses present, no drafts, no internal content, one
+`h1`, description and `alt` texts, sitemap and indexing consistent). CI runs it on branches and pull requests, and the deploy workflow runs it again before publishing.
 
 ## Extension points
 

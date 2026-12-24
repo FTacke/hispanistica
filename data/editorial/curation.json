@@ -1,5 +1,5 @@
 {
- "_readme": "Editorial layer, kept separate from the synchronised ORCID snapshot and never overwritten by the sync. Key = stable work id (DOI, or nd-… for works without DOI). `themes`: ids from themes.json (multiple only where it adds substantive value). `projects`: related project slugs. Optional per item: `links` [{label, href}], `featured` true. `_label` is only a reading aid. Status: first editorial draft, not yet scientifically reviewed.",
+ "_readme": "Editorial layer, kept separate from the synchronised ORCID snapshot and never overwritten by the sync. Key = stable work id (DOI, or nd-… for works without DOI). `themes`: ids from themes.json (multiple only where it adds substantive value). `projects`: related project slugs. Optional per item: `links` [{label, href}], `published` YYYY-MM or YYYY-MM-DD (dates the \"New\" mark only). `_label` is only a reading aid. Status: first editorial draft, not yet scientifically reviewed.",
  "status": "draft",
  "items": {
   "10.5281/zenodo.15360942": {

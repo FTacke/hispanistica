@@ -5,7 +5,7 @@
  * or from title/year/… for works without DOI, and would therefore change when a DOI is added or a title corrected.
  * A work that is recognised as one of the previous snapshot keeps its previous id; the DOI is a separate field.
  */
-import { titleKey } from './model.mjs';
+import { stableId, titleKey } from './model.mjs';
 
 const preferredCode = (w) => w.orcid?.putCode;
 const allCodes = (w) => [w.orcid?.putCode, ...(w.orcid?.otherVersions ?? []).map((o) => o.putCode)].filter((c) => c != null);
@@ -43,6 +43,12 @@ export function carryOverIds(previous, records) {
     const computed = r.id;
     r.id = p.id;
     if (what.length || how.get(r) !== 'put-code') kept.push({ id: p.id, computed, title: r.title, changed: what, matchedBy: how.get(r) });
+  }
+  // A new work whose DOI is the id of another work (which once carried that DOI by mistake) gets an id without DOI.
+  const taken = new Map([...matched.keys()].map((r) => [r.id, r]));
+  for (const r of records) {
+    const holder = !matched.has(r) && taken.get(r.id);
+    if (holder && holder.doi !== r.doi) r.id = stableId({ ...r, doi: null });
   }
   return { records: [...records.filter((r) => matched.has(r)), ...records.filter((r) => !matched.has(r))], matched, removed: [...free], kept };
 }

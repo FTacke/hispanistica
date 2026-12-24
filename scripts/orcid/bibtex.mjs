@@ -73,14 +73,29 @@ function parseFields(s) {
 
 const ESC = { '\\&': '&', '\\%': '%', '\\_': '_', '\\#': '#', '\\$': '$' };
 
-/** Strip protective braces and unescape simple LaTeX so that a field can be shown or compared. */
+/** LaTeX accents as combining characters (\"u, \"{u}, \c{c}) and the letters that have a command of their own. */
+const ACCENT = { '"': '\u0308', "'": '\u0301', '`': '\u0300', '^': '\u0302', '~': '\u0303', '=': '\u0304', '.': '\u0307', c: '\u0327', v: '\u030c', u: '\u0306', H: '\u030b', k: '\u0328', r: '\u030a' };
+const LETTER = { ss: 'ß', ae: 'æ', AE: 'Æ', oe: 'œ', OE: 'Œ', aa: 'å', AA: 'Å', o: 'ø', O: 'Ø', l: 'ł', L: 'Ł', i: 'ı', j: 'ȷ' };
+const decodeLatex = (s) => s
+  // only where a letter with this accent exists: an escaped quotation mark (\"new\") or apostrophe (\'s) is not one and is reported
+  .replace(/\\(?:(["'`^~=.])|([cvuHkr])(?=[\s{])\s*)(?:\{\\?([A-Za-z])\}|\\?([A-Za-z]))(?![\u0300-\u036f])/g, (all, mark, command, braced, bare, at, text) => {
+    const letter = (braced ?? bare) + ACCENT[mark ?? command], one = letter.normalize('NFC');
+    const genitive = mark === "'" && bare === 's' && !/[A-Za-z]/.test(text[at + all.length] ?? '');
+    return [...one].length === 1 && !genitive ? one : all;
+  })
+  .replace(/\\(ss|ae|AE|oe|OE|aa|AA|o|O|l|L|i|j)(?![A-Za-z])\s*/g, (_, name) => LETTER[name]);
+
+/** Unescape and strip braces, nothing else: for DOIs and addresses, in which every character counts. */
+export const verbatim = (value) => String(value ?? '').replace(/\\[&%_#$]/g, (m) => ESC[m]).replace(/[{}]/g, '').trim();
+
+/** Strip protective braces and resolve simple LaTeX so that a field can be shown or compared. Addresses stay as they are. */
 export function clean(value) {
   if (value == null) return '';
-  let v = String(value);
-  v = v.replace(/\\[&%_#$]/g, (m) => ESC[m]);
-  v = v.replace(/[{}]/g, '');
-  v = v.replace(/\s*---\s*/g, ' — ').replace(/--/g, '–');
-  return v.replace(/\s+/g, ' ').trim();
+  return String(value).split(/((?:https?:\/\/|doi:\s*10\.)\S+)/i)
+    .map((part, i) => (i % 2 ? verbatim(part) : decodeLatex(part)
+      .replace(/\\[&%_#$]/g, (m) => ESC[m]).replace(/[{}]/g, '')
+      .replace(/\s*---\s*/g, ' — ').replace(/--/g, '–')))
+    .join('').replace(/\s+/g, ' ').trim();
 }
 
 /** Split a BibTeX name list ("Family, Given and Family, Given") into trimmed strings. */

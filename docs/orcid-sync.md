@@ -46,9 +46,15 @@ npm run orcid:sync -- --force           # accept a result in which works have di
   `book-chapter` → Chapter, `data-set` → Research data, `journal-issue` → Edited volume). The BibTeX type is not used
   (reviews are exported as `@article`). Only for ORCID `book` the contributor roles decide between monograph and edited
   volume; this is recorded as `typeSource`.
-* **The BibTeX record is published** (disclosure on the publications page), including its `note` field, i.e. the free
-  text of the ORCID entry. Do not keep anything there that must not be public on the website.
-
+* **Title, authors and container** (journal, book) come from the BibTeX citation of the entry, which has the complete
+  form; ORCID's own form fields fill in where there is no citation. A correction in ORCID therefore has to be made in both
+  places. Where they differ, the summary says so.
+* **The BibTeX record is published** (disclosure on the publications page) without its `note` and `annote` fields, of which
+  only statements about another publication stay. This is presentation, not protection: the complete record is public in
+  ORCID and in `data/orcid/` of this repository. Do not keep anything there that must not be public.
+* **LaTeX** in citations: accents and special letters are resolved, protective braces removed; other commands stay and are
+  reported. Addresses and DOIs are taken over character by character. An address that is not a web address is left out
+  and reported.
 * **Publication date** of the preferred version, in this binding order:
   1. the complete structured `publication-date` of ORCID;
   2. where it is incomplete, the BibTeX `date` (e.g. `date = {2026-11-15}`), if it agrees with the parts ORCID states;
@@ -61,8 +67,7 @@ npm run orcid:sync -- --force           # accept a result in which works have di
 * **Note** (BibTeX `note`, parts separated by ";"): the marker `Open Access` counts as author information (below). Parts
   beginning with a relation to another publication (`Also published in …`, `Reprinted in …`, `Translated into …`, also in
   German, Spanish or French) are shown under the entry, linked to the address or DOI given in the part, e.g.
-  `Also published in Infoling 11.37 (2026): https://…`. Nothing else of the note is shown there (the BibTeX record still
-  contains the whole note).
+  `Also published in Infoling 11.37 (2026): https://…`. Nothing else of the note is shown.
 * **Markup in titles** (Crossref sends HTML): paired known tags only. Italics are kept as `titleMarkup` with `*…*`, the
   plain title is used for keys and metadata, BibTeX gets `\textit{…}`. Angle brackets that are notation stay text;
   nothing from ORCID is rendered as HTML.
@@ -74,7 +79,8 @@ npm run orcid:sync -- --force           # accept a result in which works have di
 A new work gets its DOI as id (own DOI, relationship `self`); without DOI `nd-<year>-<title words>-<hash>`.
 **Afterwards the id never changes.** A work of the previous snapshot is recognised by its ORCID put code, work group,
 DOI or title and year, so adding a DOI, correcting a title or preferring another version keeps topics, projects and
-open-access entries attached. The DOI shown on the site is the separate `doi` field; an id is only a key. The summary
+open-access entries attached. If the DOI of a listed work was wrong and later turns up on the right one, the latter gets an
+id of the second form. The DOI shown on the site is the separate `doi` field; an id is only a key. The summary
 reports such cases ("Id kept …"). Consequence: ids come from the history of the snapshot; do not delete
 `works.json` to "start fresh".
 
@@ -102,6 +108,8 @@ stays, `sync-status.json` records the error and the exit code is 1.
 | fewer works disappeared, none of them referenced | accepted and reported |
 | two ORCID groups with the same id | the first (or already listed) one is shown, the other reported |
 | error for a non-preferred version | warning |
+| title or journal differ between form and citation, contradicting dates, unknown work type, missing authors or journal, unusable address, unresolved LaTeX | published as far as known, and reported as warning |
+| everything committed, but the deployment failed | the site stays as it was; run the failed job again (the next run sees no change and would not deploy) |
 
 Editorial files are never written by any script.
 
@@ -119,7 +127,7 @@ npm run oa:sync -- --refresh                          # re-query everything
   downloaded or mirrored.**
 * **An outage cannot do damage:** errors, malformed answers and a sudden "not found" keep the earlier result for that
   DOI; after three failures in a row the remaining lookups are skipped; the exit code stays 0, with a notice. A result
-  is dropped only when the work is gone or has another DOI.
+  is dropped only when the work is gone or has another DOI, and is not used from the moment the DOI changes.
 * The file is rewritten only if results changed, or if it is about four weeks old.
 * **Unknown is not closed.** The site distinguishes `open`, `no open copy found` (Unpaywall knows the DOI but found
   none) and `unknown` (no DOI, DOI not covered, e.g. DataCite/Zenodo, or not yet checked). Only `open` is marked (a
@@ -139,14 +147,14 @@ npm run oa:sync -- --refresh                          # re-query everything
   A work **without** an entry is still listed (no topic).
 * `npm run data:check` fails on anything that would silently vanish from the site: unknown work ids (curation,
   `oa-manual.json`, `recentPriority`, `recentExclude`), unknown topic ids and project slugs (curation, research areas, note front matter),
-  and on an invalid snapshot. Works without topic are a warning.
+  misspelled fields, works entered twice, and on an invalid snapshot. Works without topic are a warning.
 * Current status of the classification: first draft; the complete table for scientific control is
   [publication-classification.md](publication-classification.md) (`npm run data:classification`).
 * Filters (type, topic) have shareable URLs: `/publications/?topic=language-space&type=chapter&project=corapan`. A
   research line may name several topics: `?topic=language-policy-minority,language-space` (any of them matches). The
-  former parameter `theme` is still read as an alias of `topic`; `oa` is ignored. Internally the ids stay `themes` in the
+  former parameter `theme` is still read as an alias of `topic`; anything unknown is ignored. Internally the ids stay `themes` in the
   data files; "Topic" is only the public name.
-* The public page carries one source line ("Bibliographic data: public ORCID record …, synchronised <date>"). Data
+* The public page carries one source line ("Bibliographic data: public ORCID record …, synchronized <date>"). Data
   sources, enrichment and editorial classification are documented here, not on the page.
 
 ## Release checks

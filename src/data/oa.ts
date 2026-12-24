@@ -14,14 +14,15 @@ export type { OaInfo, OaState };
 const upItems = (unpaywall as any).items as Record<string, any>;
 const manItems = (manual as any).items as Record<string, any>;
 
-
 export const versionLabel: Record<string, string> = {
   publishedVersion: 'published version',
   acceptedVersion: 'accepted manuscript',
   submittedVersion: 'preprint'
 };
 
-export const oaFor = (id: string, noteSaysOpen = false): OaInfo => resolveOa(manItems[id], upItems[id], noteSaysOpen);
+/** A stored lookup counts only for the DOI it was made for. */
+export const oaFor = (id: string, doi: string | null, noteSaysOpen = false): OaInfo =>
+  resolveOa(manItems[id], upItems[id]?.doi === doi ? upItems[id] : undefined, noteSaysOpen);
 
 /** Human-readable detail for the title attribute / screen readers. */
 export function oaDetail(o: OaInfo): string {

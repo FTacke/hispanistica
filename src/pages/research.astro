@@ -1,9 +1,10 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { areas, projectName, projectHref } from '../data/site';
-import { pubsUrl, byTopic } from '../data/publications';
-import { talksByTopic, talksUrl } from '../data/talks';
-import { notesByTopic, notesUrl } from '../lib/notes';
+import { byTopic } from '../data/publications';
+import { talksByTopic } from '../data/talks';
+import { notesByTopic } from '../lib/notes';
+import { filterUrl } from '../lib/filter-url';
 
 const groups = [
   { id: 'current', title: 'Current research focus' },
@@ -42,9 +43,9 @@ for (const a of areas) if ((await notesByTopic(a.topics)).length > 0) withNotes.
                   <Fragment>
                     <h4>Related work</h4>
                     <ul>
-                      {byTopic(a.topics).length > 0 && <li><a href={pubsUrl({ topic: a.topics })}>Publications →</a></li>}
-                      {talksByTopic(a.topics).length > 0 && <li><a href={talksUrl({ topic: a.topics })}>Talks →</a></li>}
-                      {withNotes.has(a.id) && <li><a href={notesUrl({ topic: a.topics })}>Research Notes →</a></li>}
+                      {byTopic(a.topics).length > 0 && <li><a href={filterUrl('/publications/', { topic: a.topics })}>Publications →</a></li>}
+                      {talksByTopic(a.topics).length > 0 && <li><a href={filterUrl('/talks/', { topic: a.topics })}>Talks →</a></li>}
+                      {withNotes.has(a.id) && <li><a href={filterUrl('/notes/', { topic: a.topics })}>Research Notes →</a></li>}
                     </ul>
                   </Fragment>
                 )}

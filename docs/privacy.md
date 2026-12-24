@@ -60,7 +60,7 @@ The counts collected by the previous site remain in that account until deleted t
 * The Impressum gives the institutional address as the operator's address. A review should confirm that this is
   appropriate for a site operated in a personal capacity, or name another address.
 * Retention period of GitHub's logs (not stated by GitHub).
-* Whether a statement under § 18(2) MStV is needed once research notes are published.
+* Whether a statement under § 18(2) MStV is needed. Open since the first research note was published (23 Dec 2026).
 * An English summary of the privacy statement, if wanted.
 
 Sources also read: GitHub

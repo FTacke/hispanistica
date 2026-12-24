@@ -1,6 +1,6 @@
 /**
- * Single source of the site's editorial content: profile and external profile links, short biography, curated
- * "Recent" works, research lines and the project registry (with each project's external links). Bibliographic data
+ * Single source of the site's editorial content: profile and external profile links, short biography, steering
+ * of "Updates", research lines and the project registry (with each project's external links). Bibliographic data
  * live in ./publications.ts and are never duplicated here: entries only reference work ids, topic ids and slugs.
  */
 
@@ -72,7 +72,7 @@ export interface Area {
   group: 'current' | 'broader';
   title: string;
   text: string;
-  /** topic ids (data/editorial/themes.json); the "Related publications" link filters by all of them */
+  /** topic ids (data/editorial/themes.json); "Related work" links the lists filtered by any of them */
   topics: string[];
   projects: string[];
 }
@@ -126,15 +126,13 @@ export const areas: Area[] = [
 export type TileVariant = 'dfg' | 'corapan' | 'coprepan' | 'mares';
 export type ProjectGroup = 'research' | 'corpora' | 'teaching' | 'earlier';
 export interface ProjectLink { label: string; href: string }
-export interface Project {
+interface ProjectEntry {
   slug: string;
   name: string;
   /** label of the project pill on research notes, where the name alone does not say enough */
   pill?: string;
   /** one short sentence for the overview (the logo already carries the name) */
   card: string;
-  img?: string;
-  tile?: TileVariant;
   group: ProjectGroup;
   href: string;
   /** external resources shown under the introduction of the project page; the first one is the main entry point */
@@ -152,6 +150,9 @@ export interface Project {
     data?: boolean;
   };
 }
+/** Every project has exactly one logo: an image, or a typographic one drawn by TypoBanner. */
+export type Project = ProjectEntry & ({ img: string; tile?: never } | { tile: TileVariant; img?: never });
+
 const p = (slug: string) => `/projects/${slug}/`;
 const doi = (id: string) => `https://doi.org/${id}`;
 

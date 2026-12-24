@@ -8,7 +8,7 @@ const check = (site) => run('scripts/check-data.mjs', { site });
 const tree = (t, files = {}) => tempSite(t, {
   'data/orcid/works.json': WORKS,
   'data/editorial/curation.json': { items: { '10.1000/a': { themes: ['topic-a'], projects: ['alpha', 'umbrella'] } } },
-  'src/data/site.ts': SITE_TS.replace('recentPriority: string[] = []', "recentPriority = ['10.1000/a', 'notes/x']"),
+  'src/data/site.ts': SITE_TS.replace('recentPriority: string[] = []', "recentPriority = ['10.1000/a', 'notes/ok']"),
   'src/content/notes/ok.md': '---\ntitle: "Fine"\nthemes: [topic-a]\nprojects:\n  - alpha\n---\nText\n',
   ...files
 });
@@ -26,11 +26,17 @@ test('a consistent tree passes; works without topic are only a warning', async (
 
 const broken = {
   'unknown id in recentPriority': [{ 'src/data/site.ts': SITE_TS.replace('recentPriority: string[] = []', "recentPriority = [\n  '10.1000/gone', // note\n]") }, /"recentPriority"\/"recentExclude" refers to unknown work "10\.1000\/gone"/],
+  'unknown note in recentPriority': [{ 'src/data/site.ts': SITE_TS.replace('recentPriority: string[] = []', "recentPriority = ['notes/gone']") }, /refers to unknown entry "notes\/gone"/],
+  'work entered twice in curation': [{ 'data/editorial/curation.json': '{"items":{"10.1000/a":{"themes":["topic-a"]},"10.1000/a":{"themes":[]}}}' }, /"10\.1000\/a" is given twice/],
+  'misspelled field in curation': [{ 'data/editorial/curation.json': { items: { '10.1000/a': { publised: '2026-01' } } } }, /curation 10\.1000\/a: unknown field "publised"/],
+  'misspelled field in a manual OA entry': [{ 'data/editorial/oa-manual.json': { items: { '10.1000/a': { status: 'open', overide: true } } } }, /oa-manual 10\.1000\/a: unknown field "overide"/],
   'unknown topic in a research area': [{ 'src/data/site.ts': SITE_TS.replace("topics: ['topic-a']", "topics: [\n'topic-a', 'nope']") }, /research area: unknown topic "nope"/],
   'unknown project in a research area': [{ 'src/data/site.ts': SITE_TS.replace("projects: ['alpha']", "projects: ['ghost']") }, /research area: unknown project "ghost"/],
   'site.ts block renamed': [{ 'src/data/site.ts': SITE_TS.replace('const areas', 'const fields') }, /cannot find "export const areas"/],
   'unknown topic in a note': [{ 'src/content/notes/bad.md': '---\ntitle: x\nthemes:\n  - "nope"\n---\n' }, /note bad\.md: unknown topic "nope"/],
   'unknown project in a draft note': [{ 'src/content/notes/bad.md': '---\ntitle: x\ndraft: true\nprojects: ["ghost"] # soon\n---\n' }, /note bad\.md: unknown project "ghost"/],
+  'unknown package in a note': [{ 'src/content/notes/bad.mdx': '---\ntitle: x\ndate: 2026-01-01\npackage: ghost\n---\n' }, /note bad\.mdx: unknown package "ghost"/],
+  'published note with a future date': [{ 'src/content/notes/bad.md': '---\ntitle: x\ndate: 2999-01-01\n---\n' }, /note bad\.md: "date" lies in the future/],
   'orphaned curation': [{ 'data/editorial/curation.json': { items: { '10.1000/gone': { themes: [] } } } }, /curation: "10\.1000\/gone" is not in the ORCID snapshot/],
   'unknown topic in curation': [{ 'data/editorial/curation.json': { items: { '10.1000/a': { themes: ['nope'] } } } }, /unknown topic "nope"/],
   'unknown project in curation': [{ 'data/editorial/curation.json': { items: { '10.1000/a': { projects: ['ghost'] } } } }, /unknown project "ghost"/],
