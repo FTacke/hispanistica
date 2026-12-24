@@ -19,6 +19,8 @@ async function built(t, extra = {}) {
     'astro.config.mjs': "export default { redirects: { '/games': '/projects/games/' } };\n",
     'src/content/notes/demo.md': '---\ntitle: "A made-up demonstration"\nillustrative: true\ndraft: true\n---\n',
     'dist/CNAME': 'hispanistica.com\n',
+    'dist/third-party-licenses.txt': '## vega - 1 (BSD-3-Clause)\n## vega-lite - 1 (BSD-3-Clause)\n## vega-embed - 1 (BSD-3-Clause)\n',
+    'dist/fonts/LICENSE.txt': 'SIL OPEN FONT LICENSE',
     'dist/robots.txt': 'User-agent: *\nAllow: /\n\nSitemap: https://hispanistica.com/sitemap-index.xml\n',
     'dist/sitemap-index.xml': '<sitemapindex><sitemap><loc>https://hispanistica.com/sitemap-0.xml</loc></sitemap></sitemapindex>',
     'dist/sitemap-0.xml': `<urlset>${ROUTES.filter((r) => r !== 'datenschutz').map((r) => `<url><loc>${url(r)}</loc></url>`).join('')}</urlset>`,
@@ -76,6 +78,8 @@ const violations = {
   'unknown topic in a link': [{ [file('teaching')]: html('teaching', '<a href="/publications/?topic=nope">x</a>') }, /unknown topic "nope"/],
   'unknown project in a link': [{ [file('teaching')]: html('teaching', '<a href="/publications/?project=ghost">x</a>') }, /unknown project "ghost"/],
   'unknown type in a link': [{ [file('teaching')]: html('teaching', '<a href="https://hispanistica.com/publications/?type=poem">x</a>') }, /unknown type "poem"/],
+  'missing notice of a bundled library': [{ 'dist/third-party-licenses.txt': '## vega - 1\n## vega-embed - 1\n' }, /no notice for vega-lite/],
+  'missing font licence': [{ 'dist/fonts/LICENSE.txt': '' }, /font licence is missing/],
   'incomplete publication list': [{ [file('publications')]: html('publications') }, /lists 0 of 1 works/]
 };
 for (const [name, [files, message]] of Object.entries(violations)) {

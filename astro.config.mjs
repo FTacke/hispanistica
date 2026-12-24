@@ -40,7 +40,10 @@ export default defineConfig({
   },
   // Files are named by content hash only: a module of a draft note is compiled too, and its file name must not
   // announce an unpublished note.
+  // The licence notices of the third-party code in the scripts sent to the browser are written by Vite itself, from the
+  // modules that are actually bundled (fonts: public/fonts/LICENSE.txt).
   vite: {
+    build: { license: { fileName: 'third-party-licenses.txt' } },
     environments: Object.fromEntries(['client', 'ssr', 'prerender'].map((name) => [name, { build: { rollupOptions: { output: { assetFileNames: 'assets/[hash][extname]' } } } }]))
   },
   // Whitespace handling of Astro 4-6. The newer default ('jsx') drops spaces between inline elements.
