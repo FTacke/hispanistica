@@ -27,3 +27,25 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run release:check
+
+  # The interactive figures on the built pages, in WebKit and Chromium (docs/research-notes.md).
+  figures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tests/browser/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npm run test:figures:install
+      - run: npx playwright install-deps webkit chromium
+        working-directory: tests/browser
+      - run: npm run test:figures

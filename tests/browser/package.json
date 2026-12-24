@@ -1,0 +1,12 @@
+{
+  "name": "hispanistica-browser-tests",
+  "private": true,
+  "type": "module",
+  "description": "Browser tests of the figures on the built site. Kept apart from the site's own dependencies.",
+  "scripts": {
+    "browsers": "playwright install webkit chromium"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}
