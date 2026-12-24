@@ -30,7 +30,7 @@
     cross: '<path d="M4 1h4v3h3v4H8v3H4V8H1V4h3z"/>'
   };
   /* raised with every change of behaviour; the research note package states it with the digests of these files */
-  var VERSION = "2.0.0";
+  var VERSION = "2.0.1";
   /* how far, in pixels, the invisible hit area of a mark reaches beyond its visible shape */
   var HIT_REACH = 7;
   /* outline of the selected element: a country is drawn with a finer line, so that coasts and island groups do not
@@ -123,9 +123,13 @@
   }
 
   /* the marks of a compiled specification that carry a tooltip are the data elements: they are the ones to select */
-  function carriesData(mark) {
+  function hasTooltip(mark) {
     var tip = mark.encode && mark.encode.update && mark.encode.update.tooltip;
-    return mark.type !== "text" && !!tip && !(Object.prototype.hasOwnProperty.call(tip, "value") && tip.value == null);
+    return !!tip && !(Object.prototype.hasOwnProperty.call(tip, "value") && tip.value == null);
+  }
+
+  function carriesData(mark) {
+    return mark.type !== "text" && hasTooltip(mark);
   }
 
   /* an invisible copy of a mark with a wider outline: a finger finds small shapes. All copies of a group lie below
@@ -183,6 +187,8 @@
     (function walk(group) {
       if (!group.marks) return;
       group.marks.forEach(walk);
+      /* a line or label without values catches no pointer: the data under it stays reachable */
+      group.marks.forEach(function (mark) { if (mark.type !== "group" && !hasTooltip(mark)) mark.interactive = false; });
       var data = group.marks.filter(carriesData);
       if (!data.length) return;
       var hits = data.map(hitArea);
