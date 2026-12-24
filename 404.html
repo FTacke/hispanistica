@@ -7,7 +7,7 @@
           document.documentElement.setAttribute('data-theme', t);
         } catch (e) {}
       })();
-    </script><link rel="stylesheet" href="/assets/BtXZUCM2.css"></head> <body class="ed"> <a class="skip" href="#main">Skip to main content</a> <header class="site-header"> <div class="wrap"> <a class="brand" href="/">Hispanistica</a> <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="nav-main">Menu</button> <nav class="nav nav--c" id="nav-main" aria-label="Main"> <a href="/research/">Research</a><a href="/projects/">Projects</a><a href="/publications/">Publications</a><a href="/talks/">Talks</a><a href="/teaching/">Teaching</a><a href="/notes/">Research Notes</a> <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode"> <svg class="moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"></path></svg> <svg class="sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"></path></svg> </button> </nav> </div> </header> <main id="main">  <div class="wrap"> <div class="page-head" style="padding-bottom:1.5rem"> <h1>Page not found</h1> </div> <p>There is no page at this address. Continue to the <a href="/">home page</a> or the <a href="/projects/">project overview</a>.</p> </div>  </main> <footer class="site-footer site-footer--d"> <div class="wrap"> <span>© Felix Tacke</span> <span class="f-links"> <a href="mailto:felix.tacke@uni-marburg.de">E-mail</a> <a href="https://orcid.org/0000-0002-6716-7839">ORCID</a> <a href="https://github.com/FTacke">GitHub</a> <a href="/impressum/">Imprint</a> <a href="/datenschutz/">Privacy</a> </span> </div> </footer> <script>
+    </script><link rel="stylesheet" href="/assets/D0ZI1HYm.css"></head> <body class="ed"> <a class="skip" href="#main">Skip to main content</a> <header class="site-header"> <div class="wrap"> <a class="brand" href="/">Hispanistica</a> <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="nav-main">Menu</button> <nav class="nav nav--c" id="nav-main" aria-label="Main"> <a href="/research/">Research</a><a href="/projects/">Projects</a><a href="/publications/">Publications</a><a href="/talks/">Talks</a><a href="/teaching/">Teaching</a><a href="/notes/">Research Notes</a> <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode"> <svg class="moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"></path></svg> <svg class="sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"></path></svg> </button> </nav> </div> </header> <main id="main">  <div class="wrap"> <div class="page-head" style="padding-bottom:1.5rem"> <h1>Page not found</h1> </div> <p>There is no page at this address. Continue to the <a href="/">home page</a> or the <a href="/projects/">project overview</a>.</p> </div>  </main> <footer class="site-footer"> <div class="wrap"> <span>© Felix Tacke</span> <span class="f-links"> <a href="mailto:felix.tacke@uni-marburg.de">E-mail</a> <a href="https://orcid.org/0000-0002-6716-7839">ORCID</a> <a href="https://github.com/FTacke">GitHub</a> <a href="/impressum/">Imprint</a> <a href="/datenschutz/">Privacy</a> </span> </div> </footer> <script>
   (function () {
     var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
     var current = function (el) { return el.getAttribute('data-from') <= today && today < el.getAttribute('data-until'); };
@@ -45,10 +45,14 @@
           label();
         });
         var m = document.getElementById('menu-btn'), nav = document.getElementById('nav-main');
-        m.addEventListener('click', function () {
-          var open = nav.classList.toggle('open');
+        function menu(open) {
+          nav.classList.toggle('open', open);
           m.setAttribute('aria-expanded', open ? 'true' : 'false');
           m.textContent = open ? 'Close' : 'Menu';
+        }
+        m.addEventListener('click', function () { menu(!nav.classList.contains('open')); });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && nav.classList.contains('open')) { menu(false); m.focus(); }
         });
       })();
     </script> </body> </html>
