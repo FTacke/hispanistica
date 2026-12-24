@@ -42,7 +42,9 @@ Documentation describes these; if the two disagree, the file in this table wins 
   and open publication is not planned.
 * No personal interview data (MARES). No application not yet funded is presented as funded. A shortlisting is not an award.
 * Data of a corpus release are public once they are in this repository, draft or not. A branch that holds them is not
-  pushed before the owner has released the figures. Never edit an imported package by hand.
+  pushed before the owner has released the figures. Never edit an imported package or the shared
+  figure loader (`src/lib/research-figures/`) by hand, and do not build a second interaction for figures: corrections are
+  made in STUDIES and imported.
 * Illustrative or made-up material carries `draft: true` and `illustrative: true` and never reaches a release build.
 * The bibliography is not maintained by hand. Wrong title, year or type: correct it in ORCID, then synchronise.
 
@@ -115,6 +117,7 @@ npm ci
 npm run dev             # local preview, drafts visible
 npm run dev:drafts      # drafts as they will look when published
 npm run release:check   # must pass before any commit that is meant to be released
+npm run test:figures    # figures of the notes in WebKit and Chromium (once before: npm run test:figures:install)
 ```
 
 * **Local is local.** Pushing a working branch runs the checks only. Merging to `main` publishes the website, so it needs

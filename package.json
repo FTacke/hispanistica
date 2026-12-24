@@ -23,7 +23,9 @@
     "oa:sync": "node scripts/oa/unpaywall.mjs",
     "data:check": "node scripts/check-data.mjs",
     "data:classification": "node scripts/export-classification.mjs",
-    "data:sync": "npm run orcid:sync && npm run oa:sync && npm run data:check"
+    "data:sync": "npm run orcid:sync && npm run oa:sync && npm run data:check",
+    "test:figures": "node --test tests/browser/figures.mjs",
+    "test:figures:install": "npm ci --prefix tests/browser && npm run browsers --prefix tests/browser"
   },
   "keywords": [
     "digital-humanities",

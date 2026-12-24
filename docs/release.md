@@ -5,6 +5,7 @@
 ```
 npm ci
 npm run release:check                      # everything CI checks, including the build
+npm run test:figures                       # interactive figures in WebKit and Chromium (research-notes.md)
 npm run preview                            # serves dist/ exactly as it will be published
 node scripts/check-links.mjs --external    # optional: request all external links (some publishers block scripts)
 ```
@@ -26,7 +27,7 @@ also stops the deployment that follows the weekly data sync.
 
 | File | Runs on | Does |
 | --- | --- | --- |
-| `ci.yml` | pull requests, pushes to other branches | checks only, read-only token |
+| `ci.yml` | pull requests, pushes to other branches | checks and browser tests of the figures, read-only token |
 | `deploy.yml` | push to `main`, manual start on `main` | checks, builds, publishes to `gh-pages` |
 | `data-sync.yml` | Mondays 04:23 UTC, manual start on `main` | ORCID and open access; commits `data/` if changed and then deploys |
 
@@ -36,10 +37,10 @@ and would not deploy.
 ## Dependencies
 
 There is no update bot. `npm outdated` and `npm audit` now and then, updates in a commit of their own, then
-`release:check` and a look at the note with figures. Constraints and known advisories (24 Dec 2026):
+`release:check` and `test:figures`. Constraints and known advisories (24 Dec 2026):
 
 * `vega`, `vega-lite` and `vega-embed` follow the figure loader that STUDIES delivers (pinned versions); do not update
-  them on their own.
+  them on their own (`data:check` refuses it; [research-notes.md](research-notes.md#the-shared-loader)).
 * `typescript` stays on 6 as long as `@astrojs/check` requires it.
 * `npm audit` reports advisories below `svgo` (via Astro). They concern the build machine, not the published site. Wait for an
   Astro release that brings the corrected versions; `npm audit fix --force` would downgrade Astro.

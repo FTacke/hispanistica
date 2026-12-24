@@ -39,7 +39,7 @@ STUDIES package ── note:import ─> src/data/research-notes/ ─────
 | `public/` | files served as they are: fonts, images, `CNAME`, `robots.txt`, favicons (monogram as SVG, ICO, PNG, touch icon). Unreferenced PNG logos and `favicon.png` keep addresses of the previous site |
 | `data/` | synchronised snapshots and editorial layers, see [orcid-sync.md](orcid-sync.md) |
 | `scripts/` | synchronisation, release checks and the import of research packages (plain Node, no dependencies) |
-| `tests/` | `node:test`, mock APIs and temporary directories |
+| `tests/` | `node:test`, mock APIs and temporary directories; `tests/browser/`: figures of the built site in WebKit and Chromium, with a `package.json` of its own |
 | `.github/workflows/` | `ci.yml`, `deploy.yml`, `data-sync.yml` |
 
 `node_modules/`, `.astro/`, `dist/` and `data/orcid/sync-status.json` are generated and not committed.
@@ -70,9 +70,10 @@ corpus. To give the plain address to the research corpus instead, swap the two s
 
 ## Checks
 
-`npm run release:check` = `data:check` (references between data and content, misspelled fields, double entries) → `typecheck` → `test` → `build` →
+`npm run release:check` = `data:check` (references between data and content, misspelled fields, double entries, untouched research packages that fit the installed Vega versions) → `typecheck` → `test` → `build` →
 `check:links` (internal links and anchors) → `check:dist` (published addresses present, no drafts, no internal content, one
 `h1`, description and `alt` texts, sitemap and indexing consistent). CI runs it on branches and pull requests, and the deploy workflow runs it again before publishing.
+`npm run test:figures` tests the interactive figures in real browser engines; CI runs it, the deployment does not.
 
 ## Extension points
 

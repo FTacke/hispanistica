@@ -5,7 +5,21 @@
     }
   },
   "platform": {
-    "commit": "c86fe3c178909944c5cb2174f3fcde143a5d6c5c",
+    "commit": "c97c89668fea61b584083b7180891208720b3c50",
     "uncommitted": false
+  },
+  "loader": "2.0.0",
+  "files": {
+    "note.json": "4c84a3e7154a7466d992157cf273e1fb0a9383a0c629ab74435fac3302d7163b",
+    "facts.json": "b96f686661164a74c8484fd681c3ff57c18a35ee95ea711ac4d0aca78110a266",
+    "figures/fig1_coverage.figure.json": "99ece6e37a6da40dcb28b778859374111cb3ae5bf36023affca20b8f79ccb85c",
+    "figures/fig1_coverage.light.svg": "bb2287c5da5cac674aa43c5e1d9f69fe485cf9554be6d13c2ff2af784324bd4d",
+    "figures/fig1_coverage.dark.svg": "8244632f2e806dee4d88e6b0129338038e391ffe96869959dc09b0ab1bcb74e8",
+    "figures/fig2_diversity.figure.json": "fe5e516db5709ec2cabd73b191b8addbd8fe58b037cdc001da4206f100ba74d9",
+    "figures/fig2_diversity.light.svg": "f295ecf95924f49c437c32513ddf7adc1c5512beafc14cf3422956c2aeea92b9",
+    "figures/fig2_diversity.dark.svg": "3443e85a841d73b2b712c1ee6eafd37562c364744e4cb5578010ba6f8c786ab8",
+    "figures/fig3_aqui_aca.figure.json": "2ac3148e37a2474838a713929339d810cb72c8c889dbd3e43e67456a8455ec13",
+    "figures/fig3_aqui_aca.light.svg": "367ac2602a4849f190d8474d28c89c36f123fb811b2b12c0672ed396a0a5b4c0",
+    "figures/fig3_aqui_aca.dark.svg": "f88210f0a643c5452aeb04c48d6c042ce8a194a18bd738af24b8f32734f317aa"
   }
 }

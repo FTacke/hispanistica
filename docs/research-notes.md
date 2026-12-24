@@ -49,8 +49,9 @@ describes the format; where it suggests copying files to `public/`, use the impo
    This replaces `src/data/research-notes/<id>/` (manifest, key figures, figure documents, static graphics,
    `source.json` with the release ids and the STUDIES commit) and copies the shared loader to
    `src/lib/research-figures/`. What no page shows is left out, because the repository is public: suggested titles and
-   captions, the build record and the unrounded numbers behind the key figures. It refuses a package built from uncommitted sources (`--allow-uncommitted` for a local try-out, never for a release)
-   and data that holds identifiers, file paths or addresses. It cannot judge whether an aggregate is meant to be public:
+   captions, the build record and the unrounded numbers behind the key figures. It refuses a package built from uncommitted sources (`--allow-uncommitted` for a local try-out; `data:check` then fails, so that it is never released)
+   and data that holds identifiers, file paths or addresses. It also checks that the package fits the site
+   ([below](#the-shared-loader)). It cannot judge whether an aggregate is meant to be public:
    look at the figure documents before the first release. Everything in them reaches the reader's browser, displayed
    or not.
 
@@ -94,7 +95,7 @@ describes the format; where it suggests copying files to `public/`, use the impo
 
    Look at it in both themes, on a narrow screen and, once per new figure type, without JavaScript.
 
-4. **Check:** `npm run release:check`.
+4. **Check:** `npm run release:check`, then `npm run test:figures` ([below](#tests-in-the-browser)).
 
 ## What a figure does on the page
 
@@ -104,8 +105,46 @@ JavaScript. In the browser the shared loader replaces the graphic with the inter
 affected). If drawing fails, the static graphic stays. The package's suggested titles and captions are not shown: what
 stands around a figure belongs to the article. `KeyFigures` shows `facts.json` as delivered.
 
-The loader and its style sheet are shared by all notes. Importing a package made with a newer STUDIES version replaces
-them for every note: open the earlier notes afterwards.
+A tap or click on a country, bar or point shows its values in one card inside the figure; the same element again, the close
+button, Escape or a tap elsewhere removes it. A mouse also shows them on hover. How this works is defined in STUDIES
+(`docs/methodology/WEB_VISUALISATION.md`, «Interaction»; decision PHS-D030) and holds for every figure of every note.
+This site adds no tooltip, no listener and no style of its own to it: `ResearchFigure.astro` only provides the containers
+(`.phs-controls`, `.phs-view`, `.phs-static`, `.phs-legend`, `.phs-readout`, all inside `.plate`). Do not put a box with
+`overflow` other than `visible` around a figure: it would cut the card off.
+
+## The shared loader
+
+`src/lib/research-figures/` holds the loader and its style sheet, one copy for all notes, exactly as STUDIES delivers them.
+`runtime.json` beside them records the loader version, the Vega versions it was tested with, the STUDIES commit and the
+digests of both files; `source.json` of every package does the same for its files.
+
+| Situation | What happens |
+| --- | --- |
+| the package needs other versions of `vega`, `vega-lite` or `vega-embed` than installed | import refused; install the named versions with `--save-exact` in the same change |
+| the package brings an older loader than the site has | import refused; ask STUDIES for a build with the current loader |
+| the package brings a newer loader | it replaces the old one **for every note**; `npm run test:figures` covers them all |
+| an imported file was edited, a file was added, or a Vega version was changed alone | `npm run data:check`, and with it `release:check` and the deployment, fails |
+
+So an error in a figure is corrected in STUDIES, never here: change it there, raise the loader version, build the package
+from committed sources and import it. A Vega update takes the same way: STUDIES changes its pinned versions, runs its own
+browser tests and delivers a package; this site installs the versions and imports it.
+
+## Tests in the browser
+
+```
+npm run test:figures:install                                # once: Playwright with WebKit and Chromium
+npm run build && npm run test:figures                       # the built site
+SITE_URL=https://hispanistica.com npm run test:figures      # the published site (needs a build of the same state)
+```
+
+`tests/browser/figures.mjs` finds every published note with a figure by itself. It taps and hovers the elements in phone,
+tablet and desktop windows, light and dark, upright and turned, and fails if values are missing, cut off or left behind, if
+the page moves, scrolls sideways, reports an error or asks another host, or if the page without JavaScript lacks the graphic
+or the table. CI runs it on branches and pull requests. Playwright has its own `package.json` in `tests/browser/`, so the
+site gets no dependency from it.
+
+**By hand, on a real iPhone,** after every new loader version, because Playwright's WebKit is not iOS Safari: tap a small
+country and an island, tap it again, tap the text, scroll with a card open, zoom with two fingers, turn the phone.
 
 ## Release
 
@@ -120,7 +159,7 @@ After the release:
 1. If STUDIES has approved the package in a new build, import that one.
 2. Set `draft: false` and `date` to the day of publication.
 3. Add `/notes/<name>/` to `scripts/published-pages.mjs`.
-4. `npm run release:check`, then [release.md](release.md).
+4. `npm run release:check` and `npm run test:figures`, then [release.md](release.md).
 
 `check:dist` fails if a release build contains a draft, a file of a package that no published note uses, or one of its
 key figures. The Vega libraries are built into `dist/assets/` even while no published page loads them; they hold no data.
