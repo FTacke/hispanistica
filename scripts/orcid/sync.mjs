@@ -85,6 +85,21 @@ async function loadRemote() {
   return { list, bulk: { bulk } };
 }
 
+/** What a remark of the normalisation means for the maintainer; the others speak for themselves. */
+const EXPLAINED = {
+  'date-conflict': 'contradicting publication dates; the ORCID date is used',
+  'title-differs': 'the title field and the BibTeX citation differ; the site shows the BibTeX title, so correct both in ORCID',
+  'container-differs': 'the journal field and the BibTeX citation differ; the site shows the BibTeX one, so correct both in ORCID'
+};
+/** Remarks of the normalisation as warnings, by the final ids of the works. */
+const remarks = (works) => works.flatMap((w) => w.issues
+  // an article registered elsewhere for a book review is the normal case, not a finding
+  .filter((i) => i !== 'other-version-differs-in-type')
+  .map((i) => {
+    const [, kind, detail] = /^([a-z-]+):?([\s\S]*)$/.exec(i);
+    return `${w.id}: ${EXPLAINED[kind] ?? kind.replace(/-/g, ' ')}${detail ? ` (${detail})` : ''}`;
+  }));
+
 /** Normalise the preferred version of every work group. Throws if any of them is not available. */
 function build(list, bulkDoc) {
   putCodes(list);
@@ -105,7 +120,6 @@ function build(list, bulkDoc) {
     return normalizeWork({ full: rec, summary: preferred, others, groupIds });
   });
   const warnings = itemErrors.map((m) => `ORCID returned an error for a non-preferred version: ${m}`);
-  for (const r of records) for (const i of r.issues) if (i.startsWith('date-conflict:')) warnings.push(`contradicting publication dates for ${r.id} (${i.slice(14)}); the ORCID date is used`);
   return { records, warnings, lastModified: list['last-modified-date']?.value ?? null };
 }
 
@@ -200,6 +214,7 @@ async function main() {
     }
 
     const byId = new Map(works.map((w) => [w.id, w]));
+    warnings.push(...remarks(works));
     const withoutTopic = works.filter((w) => !curation[w.id]?.themes?.length);
     const doiUses = new Map();
     works.filter((w) => w.doi).forEach((w) => doiUses.set(w.doi, [...(doiUses.get(w.doi) ?? []), w.id]));

@@ -8,7 +8,7 @@
  * that inference is recorded in `typeSource` so it stays visible and reviewable.
  */
 import { createHash } from 'node:crypto';
-import { parseBibtex, clean, splitNames, hasLatexResidue } from './bibtex.mjs';
+import { parseBibtex, clean, verbatim, splitNames, hasLatexResidue } from './bibtex.mjs';
 import { cleanText, cleanBibtex } from './text.mjs';
 
 /** ORCID work type -> site type. `null` means "decide by contributor roles" (see siteType). */
@@ -75,6 +75,14 @@ export function pickPreferred(summaries) {
     .map((s, i) => ({ s, i, di: Number(s['display-index']) || 0 }))
     .sort((a, b) => b.di - a.di || a.i - b.i);
   return { preferred: sorted[0].s, others: sorted.slice(1).map((x) => x.s) };
+}
+
+/** contributor roles that do not make someone an author; an unstated role or a CRediT role does */
+const NOT_AUTHORS = new Set(['editor', 'chair-or-translator', 'support-staff']);
+/** An address that can be linked, or null. Line breaks inside it come from wrapped BibTeX. */
+function webUrl(value) {
+  const u = String(value ?? '').trim().replace(/\s*\n\s*/g, '').replace(/\s/g, '%20');
+  return /^https?:\/\/[^/]/i.test(u) ? u : /^www\.[^/]/i.test(u) ? `https://${u}` : null;
 }
 
 function roleOf(c) { return (c?.['contributor-attributes']?.['contributor-role'] || '').toLowerCase(); }
@@ -148,27 +156,45 @@ export function normalizeWork({ full, summary, others = [], groupIds = [] }) {
   const selfDoi = orcidDois.find((e) => e['external-id-relationship'] === 'self') ?? orcidDois.find((e) => !e['external-id-relationship']);
   let doi = normalizeDoi(selfDoi?.['external-id-normalized']?.value ?? selfDoi?.['external-id-value']);
   const containerDoi = normalizeDoi(orcidDois.find((e) => e['external-id-relationship'] === 'part-of')?.['external-id-value']);
-  const bibDoi = normalizeDoi(f.doi);
+  const bibDoi = normalizeDoi(verbatim(f.doi));
   let doiSource = doi ? 'orcid' : null;
   if (!doi && bibDoi) { doi = bibDoi; doiSource = 'bibtex'; issues.push('doi-only-in-bibtex'); }
   if (doi && bibDoi && doi !== bibDoi) issues.push(`doi-conflict:orcid=${doi};bibtex=${bibDoi}`);
 
-  const name = cleanText(clean(f.title) || full?.title?.title?.value || summary.title?.title?.value || '');
+  // Title and container come from the BibTeX citation, which has the complete form; ORCID's own fields are the fallback.
+  // A correction made in only one of the two places is reported.
+  const orcidTitle = full?.title?.title?.value || summary.title?.title?.value || '';
+  const orcidSubtitle = full?.title?.subtitle?.value || '';
+  const withSubtitle = orcidSubtitle ? `${orcidTitle}${/[.!?…]\s*$/.test(orcidTitle) ? ' ' : ': '}${orcidSubtitle}` : orcidTitle;
+  const rawTitle = clean(f.title) || withSubtitle;
+  const name = cleanText(rawTitle);
   const title = name.plain;
-  const subtitle = cleanText(full?.title?.subtitle?.value ?? null).plain;
+  const plain = (s) => norm(cleanText(s).plain);
+  if (f.title && orcidTitle && ![orcidTitle, withSubtitle].some((t) => plain(t) === norm(title))) issues.push(`title-differs:orcid=${withSubtitle};bibtex=${title}`);
+  if (name.markup && rawTitle.includes('*')) issues.push('asterisk-lost-in-title-with-italics');
+  const subtitle = cleanText(orcidSubtitle || null).plain;
   const pubDate = full?.['publication-date'] ?? summary['publication-date'] ?? {};
   const date = publicationDate(pubDate, f);
   const { year, month, day } = date;
   if (date.conflict) issues.push(`date-conflict:${date.conflict}`);
   if (f.year && year && Number(f.year) !== year) issues.push(`year-mismatch:orcid=${year};bibtex=${f.year}`);
 
-  const names = (role) => contributors.filter((c) => roleOf(c) === role).map((c) => clean(c['credit-name']?.value)).filter(Boolean);
-  const authors = f.author ? splitNames(f.author) : names('author');
-  const editors = f.editor ? splitNames(f.editor) : names('editor');
-  if (hasLatexResidue(citation)) issues.push('latex-residue-in-bibtex');
+  // a person with several contributor roles is listed once per role
+  const names = (has) => [...new Set(contributors.filter((c) => has(roleOf(c))).map((c) => clean(c['credit-name']?.value)).filter(Boolean))];
+  const authors = f.author ? splitNames(f.author) : names((role) => !NOT_AUTHORS.has(role));
+  const editors = f.editor ? splitNames(f.editor) : names((role) => role === 'editor');
+  if (!authors.length && !editors.length) issues.push('no-authors-or-editors');
 
-  const container = cleanText(clean(f.journal || f.booktitle || full?.['journal-title']?.value || '')).plain || null;
-  const urlOrcid = full?.url?.value ?? null;
+  const bibContainer = cleanText(clean(f.journal || f.booktitle)).plain;
+  const orcidContainer = cleanText(full?.['journal-title']?.value ?? '').plain;
+  const container = bibContainer || orcidContainer || null;
+  if (bibContainer && orcidContainer && norm(bibContainer) !== norm(orcidContainer)) issues.push(`container-differs:orcid=${orcidContainer};bibtex=${bibContainer}`);
+  if (!container && ['article', 'chapter', 'review'].includes(type)) issues.push('no-journal-or-book-title');
+  if (hasLatexResidue([title, container, ...authors, ...editors, clean(f.publisher), clean(f.series)].join(' '))) issues.push('latex-residue-in-bibtex');
+
+  const givenUrls = [full?.url?.value, verbatim(f.url)].filter(Boolean);
+  const url = givenUrls.map(webUrl).find(Boolean) ?? null;
+  if (givenUrls.length && !url) issues.push(`unusable-url:${givenUrls[0]}`);
   const rec = {
     id: stableId({ doi, title, year, type, container, pages: clean(f.pages) }),
     doi,
@@ -196,7 +222,7 @@ export function normalizeWork({ full, summary, others = [], groupIds = [] }) {
     edition: clean(f.edition) || null,
     isbn: extId(full, 'isbn').map((e) => e['external-id-value']),
     issn: extId(full, 'issn').map((e) => e['external-id-value']),
-    url: urlOrcid || clean(f.url) || null,
+    url,
     language: full?.['language-code'] ?? null,
     /** free text of the ORCID/BibTeX record; kept for editorial review, never rendered as is */
     note: cleanText(clean(f.note)).plain || null,

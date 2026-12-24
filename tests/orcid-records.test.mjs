@@ -106,3 +106,61 @@ test('BibTeX on the site carries no working remarks, but keeps statements about 
   assert.doesNotMatch(kept, /Rezension/);
   assert.equal(publicBibtex('@book{k, title={A note on notes}}'), '@book{k, title={A note on notes}}');
 });
+
+test('LaTeX accents and letters are resolved; what remains is reported', () => {
+  const r = record('@article{k, title={{\\"U}ber Spanisch, espa{\\~n}ol, \\\'{\\i}ndice, gar\\c{c}on, Stra{\\ss}e}, author={M{\\"u}ller, Jos\\\'e and Ku\\v{c}era, Jan}, journal={Bolet\\\'in}, year={2026}}');
+  assert.equal(r.title, 'Über Spanisch, español, índice, garçon, Straße');
+  assert.deepEqual(r.authors, ['Müller, José', 'Kučera, Jan']);
+  assert.equal(r.container, 'Boletín');
+  assert.equal(r.issues.includes('latex-residue-in-bibtex'), false);
+  assert.ok(record('@article{k, title={A \\textsc{b} c}, journal={J}, year={2026}}').issues.includes('latex-residue-in-bibtex'));
+});
+
+test('escaped quotation marks and apostrophes are not taken for accents', () => {
+  for (const title of ['The \\"new\\" normal', "The speaker\\'s voice"]) {
+    const r = record(`@article{k, title={${title}}, journal={J}, year={2026}}`);
+    assert.equal(r.title, title);
+    assert.ok(r.issues.includes('latex-residue-in-bibtex'));
+  }
+});
+
+test('DOIs and addresses keep every character; page ranges get their dash', () => {
+  const r = record('@article{k, title={T}, journal={J}, year={2026}, pages={1--9}, doi={10.1007/978-3\\_5--6}, url={https://x.org/a--b\\_c}, note={Also published in X: https://x.org/a--b}}');
+  assert.equal(r.doi, '10.1007/978-3_5--6');
+  assert.equal(r.url, 'https://x.org/a--b_c');
+  assert.match(r.note, /a--b$/);
+  assert.equal(r.pages, '1–9');
+});
+
+test('only addresses that can be linked are kept', () => {
+  const url = (u) => { const r = record(`@article{k, title={T}, journal={J}, year={2026}, url={${u}}}`); return [r.url, r.issues.some((i) => i.startsWith('unusable-url'))]; };
+  assert.deepEqual(url('www.example.org/x'), ['https://www.example.org/x', false]);
+  assert.deepEqual(url(' https://x.org/a\n  bc '), ['https://x.org/abc', false], 'wrapped line');
+  assert.equal(record('@article{k, title={T}, journal={J}, year={2026}, url={https://x.org/a}}', { url: { value: 'none' } }).url, 'https://x.org/a');
+  assert.deepEqual(url('javascript:alert(1)'), [null, true]);
+  assert.deepEqual(url('see publisher'), [null, true]);
+});
+
+test('without a BibTeX citation the ORCID fields are used, with subtitle and contributors of any author role', () => {
+  const person = (name, role) => ({ 'credit-name': { value: name }, 'contributor-attributes': { 'contributor-role': role } });
+  const r = record(null, {
+    title: { title: { value: 'Main title' }, subtitle: { value: 'A subtitle' } },
+    contributors: { contributor: [person('A, A', null), person('B, B', 'https://credit.niso.org/contributor-roles/writing-original-draft/'), person('B, B', 'https://credit.niso.org/contributor-roles/software/'), person('C, C', 'editor')] }
+  });
+  assert.equal(r.title, 'Main title: A subtitle');
+  assert.deepEqual([r.authors, r.editors], [['A, A', 'B, B'], ['C, C']]);
+  assert.ok(r.issues.includes('no-journal-or-book-title'));
+  assert.ok(record(null, { title: { title: { value: 'T' } } }).issues.includes('no-authors-or-editors'));
+});
+
+test('a title or journal corrected in only one of the two places of the ORCID record is reported', () => {
+  const bib = '@article{k, title={Old title. A subtitle}, journal={Old Journal}, year={2026}}';
+  const kinds = (title, journal) => record(bib, { title, 'journal-title': { value: journal } }).issues.filter((i) => /differs:/.test(i)).map((i) => i.split(':')[0]);
+  assert.deepEqual(kinds({ title: { value: 'Old Title' }, subtitle: { value: 'A Subtitle' } }, 'Old journal'), [], 'case, punctuation and subtitle do not count');
+  assert.deepEqual(kinds({ title: { value: 'New title' } }, 'New Journal'), ['title-differs', 'container-differs']);
+});
+
+test('an asterisk lost between italics is reported; the note field "annote" is not published', () => {
+  assert.ok(record('@article{k, title={On <i>*haiga</i> and *vaiga}, journal={J}, year={2026}}').issues.includes('asterisk-lost-in-title-with-italics'));
+  assert.equal(publicBibtex('@misc{k, title={T}, annote={internal}, year={2024}}'), '@misc{k, title={T}, year={2024}}');
+});

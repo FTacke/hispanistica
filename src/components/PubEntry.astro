@@ -10,10 +10,8 @@ interface Props {
   pub: Publication;
   /** show the BibTeX disclosure */
   bibtex?: boolean;
-  /** show the year inside the citation (lists that are not grouped by year) */
-  tag?: 'li' | 'div';
 }
-const { pub: p, bibtex = false, tag = 'li' } = Astro.props;
+const { pub: p, bibtex = false } = Astro.props;
 
 const join = (a: string[]) => a.join(' / ');
 const eds = (a: string[]) => `${join(a)} (${a.length > 1 ? 'eds.' : 'ed.'})`;
@@ -22,6 +20,10 @@ const edNote = p.authors.length && p.editors.length ? eds(p.editors) : '';
 const series = p.series ? ` (${p.series}${p.number && p.type !== 'article' && p.type !== 'review' ? ' ' + p.number : ''})` : '';
 const placePub = [p.place, p.publisher].filter(Boolean).join(': ');
 const url = pubHref(p);
+/** every type without a form of its own below: chapters, conference papers, reports, preprints … */
+const inVolume = !['article', 'review', 'edited', 'monograph', 'dataset'].includes(p.type);
+const imprint = `${placePub}${series}`.trim();
+const pagesIn = p.pages ? `, ${p.pages}` : '';
 const italicTitle = p.type === 'monograph' || p.type === 'dataset' || (p.type === 'edited' && !p.container);
 const oa = p.oa;
 /**
@@ -33,19 +35,20 @@ const doiUrl = p.doi ? `https://doi.org/${p.doi}` : null;
 const trusted = oa.source === 'unpaywall' || !oa.unverified;
 const pdf = oa.state === 'open' && trusted ? oa.pdf : null;
 const landing = oa.state === 'open' && trusted && oa.landingPage && oa.landingPage !== doiUrl && oa.landingPage !== p.url ? oa.landingPage : null;
+const title = { title: p.titleMarkup ?? p.title, plain: !p.titleMarkup };
 const stop = /[.!?…]$/.test(p.title) ? '' : '.';
 const vol = [p.volume, p.number && p.volume ? `(${p.number})` : p.number].filter(Boolean).join('');
 const today = berlinDay(new Date());
 // rendered for every work that is or will be current; the browser decides by today's date
 const mark = p.window && today < p.window.until ? p.window : null;
-const Tag = tag;
 ---
-<Tag id={p.anchor} class="pub" data-type={p.type} data-themes={p.themes.join(' ')} data-projects={p.projects.join(' ')}>
+<li id={p.anchor} class="pub" data-type={p.type} data-themes={p.themes.join(' ')} data-projects={p.projects.join(' ')}>
   <p class="cite">
     {author} ({p.year}):
-    {italicTitle ? <i class="t"><Title title={p.titleMarkup ?? p.title} /></i> : <span class="t"><Title title={p.titleMarkup ?? p.title} /></span>}{p.type === 'dataset' ? ' [Research data].' : stop}
+    {italicTitle ? <i class="t"><Title {...title} /></i> : <span class="t"><Title {...title} /></span>}{p.type === 'dataset' ? ' [Research data].' : stop}
     {(p.type === 'article' || p.type === 'review') && p.container && (<Fragment>In: <i>{p.container}</i>{vol ? ` ${vol}` : ''}{p.pages ? `, ${p.pages}` : ''}.</Fragment>)}
-    {p.type === 'chapter' && (<Fragment>In: {edNote ? `${edNote}: ` : ''}<i>{p.container}</i>{/[.!?]$/.test(p.container ?? '') ? '' : '.'}{placePub ? ` ${placePub}` : ''}{series}{p.pages ? `, ${p.pages}` : ''}{placePub || series || p.pages ? '.' : ''}</Fragment>)}
+    {inVolume && p.container && (<Fragment>In: {edNote ? `${edNote}: ` : ''}<i>{p.container}</i>{p.type !== 'chapter' && vol ? ` ${vol}` : ''}{imprint ? '' : pagesIn}{(imprint || !pagesIn) && /[.!?]$/.test(p.container) ? '' : '.'}</Fragment>)}
+    {inVolume && imprint && <Fragment>{imprint}{pagesIn}.</Fragment>}
     {p.type === 'edited' && p.container && (<Fragment>Special issue of <i>{p.container}</i>{p.volume ? ` ${p.volume}` : ''}{p.pages ? `, ${p.pages}` : ''}.</Fragment>)}
     {(p.type === 'monograph' || (p.type === 'edited' && !p.container)) && placePub && <Fragment>{placePub}{series}.</Fragment>}
     {p.type === 'dataset' && placePub && <Fragment>{placePub}.</Fragment>}
@@ -72,4 +75,4 @@ const Tag = tag;
       {h.href ? <a href={h.href}><i>{h.venue}</i>{h.rest}</a> : <Fragment><i>{h.venue}</i>{h.rest}</Fragment>}.
     </p>
   ))}
-</Tag>
+</li>

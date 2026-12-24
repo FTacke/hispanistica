@@ -33,13 +33,13 @@ export function parseNote(note: string | null | undefined): { openAccess: boolea
 }
 
 /**
- * The BibTeX record as offered on the site. The free-text `note` of the ORCID entry holds working remarks; of it only
+ * The BibTeX record as offered on the site. The free-text `note` (or `annote`) of the ORCID entry holds working remarks; of it only
  * the statements about another publication are kept, the same ones the page shows.
  */
 export function publicBibtex(citation: string): string {
   let out = citation;
   const kept: string[] = [];
-  const field = /,\s*note\s*=\s*/i;
+  const field = /,\s*(?:note|annote|annotation)\s*=\s*/i;
   for (let m = field.exec(out); m; m = field.exec(out)) {
     let i = m.index + m[0].length;
     const open = out[i];
