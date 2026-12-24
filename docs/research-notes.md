@@ -49,7 +49,7 @@ describes the format; where it suggests copying files to `public/`, use the impo
    This replaces `src/data/research-notes/<id>/` (manifest, key figures, figure documents, static graphics,
    `source.json` with the release ids and the STUDIES commit) and copies the shared loader to
    `src/lib/research-figures/`. What no page shows is left out, because the repository is public: suggested titles and
-   captions, the build record and the unrounded numbers behind the key figures. It refuses a package built from uncommitted sources (`--allow-uncommitted` for a local try-out, never for a release)
+   captions, the build record and the unrounded numbers behind the key figures. It refuses a package built from uncommitted sources (`--allow-uncommitted` for a local try-out; `data:check` then fails, so that it is never released)
    and data that holds identifiers, file paths or addresses. It also checks that the package fits the site
    ([below](#the-shared-loader)). It cannot judge whether an aggregate is meant to be public:
    look at the figure documents before the first release. Everything in them reaches the reader's browser, displayed

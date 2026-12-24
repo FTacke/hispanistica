@@ -2,7 +2,7 @@
  * Consistency check of the snapshot, the editorial layers and every reference to them:  npm run data:check
  * Offline; run after every sync and before every release.
  * Errors (exit 1): invalid snapshot, references that would silently vanish on the site (unknown work ids, topic ids,
- * project slugs or research packages in curation, oa-manual, src/data/site.ts and note front matter), misspelled fields
+ * project slugs or research packages in curation, oa-manual, src/data/site.ts and note front matter), misspelled fields,
  * keys given twice in the hand-kept files, future-dated notes, and research packages that were edited by hand or do not fit the
  * figure loader and the installed Vega libraries (research-notes/integrity.mjs).
  * Warnings (exit 0): works without topic (still listed on the site), open-access points to review.

@@ -75,8 +75,9 @@ test('what no page shows is not taken into the repository', async (t) => {
 });
 
 test('an uncommitted build can be taken over on purpose', async (t) => {
-  const { r } = await load(t, { dirty: true }, ['--allow-uncommitted']);
+  const { site, r } = await load(t, { dirty: true }, ['--allow-uncommitted']);
   assert.equal(r.code, 0, r.out);
+  assert.match((await packageProblems(site.root)).join(), /not for a release/);
 });
 
 test('the shared loader moves forward only', async (t) => {

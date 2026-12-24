@@ -56,6 +56,7 @@ export async function packageProblems(root) {
     const dir = `${PACKAGES_DIR}/${id}`;
     const source = existsSync(join(root, dir, 'source.json')) ? await json(join(root, dir, 'source.json')) : {};
     if (!source.files || !source.loader) { problems.push(`${dir}/source.json: does not state loader and files (npm run note:import)`); continue; }
+    if (source.platform?.uncommitted) problems.push(`${dir}: imported for a try-out from uncommitted sources, not for a release`);
     if (older(runtime.loader, source.loader)) problems.push(`${dir}: needs figure loader ${source.loader}, the site has ${runtime.loader}`);
     await compare(dir, source.files, hint);
     const present = (await readdir(join(root, dir), { recursive: true, withFileTypes: true })).filter((e) => e.isFile())
