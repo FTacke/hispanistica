@@ -59,7 +59,7 @@ export const typePlural: Record<PubType, string> = {
 /** Display order of the type facet. */
 export const typeOrder: PubType[] = ['monograph', 'edited', 'article', 'chapter', 'review', 'dataset', 'conference', 'report', 'preprint', 'resource', 'other'];
 
-export const themes = (themeDoc as any).themes as { id: string; label: string; area: string }[];
+export const themes = (themeDoc as any).themes as { id: string; label: string }[];
 export const themeLabel = (id: string) => themes.find((t) => t.id === id)?.label ?? id;
 
 const items = (curation as any).items as Record<string, { themes?: string[]; projects?: string[]; links?: { label: string; href: string }[]; published?: string }>;
@@ -80,7 +80,7 @@ export const publications: Publication[] = (snapshot as any).works.map((w: any):
     projects: c?.projects ?? [],
     links: c?.links ?? [],
     curated: Boolean(c),
-    oa: oaFor(w.id, note.openAccess),
+    oa: oaFor(w.id, w.doi, note.openAccess),
     hints: note.hints
   };
 });
@@ -89,24 +89,8 @@ export const syncedAt: string = (snapshot as any).meta.fetchedAt;
 export const orcidId: string = (snapshot as any).meta.orcid;
 
 export const pubHref = (p: Publication) => (p.doi ? `https://doi.org/${p.doi}` : p.url);
-export const byTopic = (t: string | string[]) => {
-  const ids = Array.isArray(t) ? t : [t];
-  return publications.filter((p) => ids.some((id) => p.themes.includes(id)));
-};
+export const byTopic = (topics: string[]) => publications.filter((p) => topics.some((id) => p.themes.includes(id)));
 export const byProject = (slug: string) => publications.filter((p) => p.projects.includes(slug));
-
-/**
- * URL of the publications page with a filter applied (research lines, project pages, teaching).
- * `topic` may name several topics (comma-separated in the URL: any of them matches).
- */
-export function pubsUrl(f: { topic?: string | string[]; project?: string; type?: string }): string {
-  const q = new URLSearchParams();
-  if (f.topic && f.topic.length) q.set('topic', Array.isArray(f.topic) ? f.topic.join(',') : f.topic);
-  if (f.type) q.set('type', f.type);
-  if (f.project) q.set('project', f.project);
-  const s = q.toString().replace(/%2C/g, ',');
-  return `/publications/${s ? '?' + s : ''}`;
-}
 
 /** Newest first; month and day optional. */
 export const newestFirst = (a: Publication, b: Publication) => b.year - a.year || (b.month ?? 0) - (a.month ?? 0) || (b.day ?? 0) - (a.day ?? 0) || a.title.localeCompare(b.title, 'de');

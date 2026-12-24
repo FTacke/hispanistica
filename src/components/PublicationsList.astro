@@ -1,52 +1,22 @@
 ---
-/**
- * Complete publication list: grouped by year, filterable by type and topic, with shareable URLs
- * (?type=chapter&topic=language-space or several topics: ?topic=language-policy-minority,language-space&project=corapan).
- * All works are rendered into the HTML; the script only hides entries, so the page also works without JavaScript and
- * every work keeps a stable #anchor. The former "theme" parameter is still read as an alias of "topic".
- */
+/** Complete publication list, grouped by year, filterable by type, topic and project. */
+import ListFilter from './ListFilter.astro';
 import PubEntry from './PubEntry.astro';
 import { publications, typePlural, typeOrder, themes, orcidId, syncedAt, newestFirst } from '../data/publications';
 import { projectName, projectSlugs } from '../data/site';
 
 const sorted = [...publications].sort(newestFirst);
 const years = [...new Set(sorted.map((p) => p.year))];
-const types = typeOrder.filter((t) => publications.some((p) => p.type === t));
-const fmt = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '–');
+const types = typeOrder.filter((t) => publications.some((p) => p.type === t)).map((t) => ({ id: t, label: typePlural[t] }));
 const names = Object.fromEntries(projectSlugs.map((s) => [s, projectName(s)]));
-const topicLabels = Object.fromEntries(themes.map((t) => [t.id, t.label]));
+const synced = new Date(syncedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 ---
 <div class="wrap">
   <div class="page-head" style="padding-bottom:1.25rem">
     <h1>Publications</h1>
   </div>
 
-  <div class="filters" role="group" aria-label="Filter publications" id="filters">
-    <div class="facet" data-facet="type" role="group" aria-label="Type">
-      <span class="facet-label">Type</span>
-      <button type="button" aria-pressed="true" data-f="all">All</button>
-      {types.map((t) => <button type="button" aria-pressed="false" data-f={t}>{typePlural[t]}</button>)}
-    </div>
-    <div class="facet facet--select">
-      <label class="facet-label" for="topic-select">Topic</label>
-      <span class="select-wrap">
-        <select id="topic-select">
-          <option value="all">All topics</option>
-          {themes.map((t) => <option value={t.id}>{t.label}</option>)}
-        </select>
-      </span>
-      <span class="chip" id="topic-multi" hidden><span id="topic-multi-name"></span> <button type="button" id="topic-multi-clear" aria-label="Remove topic filter">×</button></span>
-    </div>
-    <div class="facet facet--chip" id="project-chip" hidden>
-      <span class="facet-label">Project</span>
-      <span class="chip"><span id="project-name"></span> <button type="button" id="project-clear" aria-label="Remove project filter">×</button></span>
-    </div>
-  </div>
-
-  <p class="result-line" id="result-line" hidden></p>
-  <p class="empty" id="empty" hidden>No publications match this combination. <a href="/publications/" id="reset">Show all</a></p>
-
-  <div id="list" data-projects={JSON.stringify(names)} data-topics={JSON.stringify(topicLabels)}>
+  <ListFilter noun="publications" types={types} topics={themes} projects={names}>
     {years.map((y) => (
       <section class="year" data-year={y}>
         <h2>{y}</h2>
@@ -55,82 +25,9 @@ const topicLabels = Object.fromEntries(themes.map((t) => [t.id, t.label]));
         </ol>
       </section>
     ))}
-  </div>
+  </ListFilter>
 
   <p class="source-line">
-    Bibliographic data: public ORCID record <a href={`https://orcid.org/${orcidId}`}>{orcidId}</a>, synchronized {fmt(syncedAt)}.
+    Bibliographic data: public ORCID record <a href={`https://orcid.org/${orcidId}`}>{orcidId}</a>, synchronized {synced}.
   </p>
 </div>
-
-<script is:inline>
-  (function () {
-    var bar = document.getElementById('filters');
-    var items = document.querySelectorAll('#list .pubs > li');
-    var years = document.querySelectorAll('#list .year');
-    var empty = document.getElementById('empty');
-    var line = document.getElementById('result-line');
-    var chip = document.getElementById('project-chip');
-    var select = document.getElementById('topic-select');
-    var multi = document.getElementById('topic-multi');
-    var list = document.getElementById('list');
-    var names = JSON.parse(list.getAttribute('data-projects') || '{}');
-    var labels = JSON.parse(list.getAttribute('data-topics') || '{}');
-    var total = items.length;
-    var blank = function () { return { type: 'all', topic: [], project: '' }; };
-    var state = blank();
-    var q = new URLSearchParams(location.search);
-    if (q.get('type')) state.type = q.get('type');
-    var tq = q.get('topic') || q.get('theme');
-    if (tq) state.topic = tq.split(',').filter(function (t) { return labels[t]; });
-    if (q.get('project')) state.project = q.get('project');
-
-    function sync() {
-      var typeBtns = bar.querySelectorAll('[data-facet="type"] button');
-      if (!bar.querySelector('[data-facet="type"] button[data-f="' + state.type + '"]')) state.type = 'all';
-      typeBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-f') === state.type ? 'true' : 'false'); });
-      if (state.topic.length > 1) {
-        multi.hidden = false;
-        document.getElementById('topic-multi-name').textContent = state.topic.map(function (t) { return labels[t]; }).join(' · ');
-        select.value = 'all';
-        select.parentElement.hidden = true;
-      } else {
-        multi.hidden = true;
-        select.parentElement.hidden = false;
-        select.value = state.topic[0] || 'all';
-      }
-      chip.hidden = !state.project;
-      if (state.project) document.getElementById('project-name').textContent = names[state.project] || state.project;
-    }
-    function apply() {
-      var shown = 0;
-      items.forEach(function (li) {
-        var th = ' ' + (li.getAttribute('data-themes') || '') + ' ';
-        var pr = ' ' + (li.getAttribute('data-projects') || '') + ' ';
-        var ok = (state.type === 'all' || li.getAttribute('data-type') === state.type)
-          && (!state.topic.length || state.topic.some(function (t) { return th.indexOf(' ' + t + ' ') > -1; }))
-          && (!state.project || pr.indexOf(' ' + state.project + ' ') > -1);
-        li.hidden = !ok;
-        if (ok) shown++;
-      });
-      years.forEach(function (s) { s.hidden = !s.querySelector('li:not([hidden])'); });
-      empty.hidden = shown > 0;
-      line.hidden = shown === total;
-      line.textContent = shown + ' of ' + total + ' works';
-      var p = [];
-      if (state.type !== 'all') p.push('type=' + encodeURIComponent(state.type));
-      if (state.topic.length) p.push('topic=' + state.topic.map(encodeURIComponent).join(','));
-      if (state.project) p.push('project=' + encodeURIComponent(state.project));
-      history.replaceState(null, '', location.pathname + (p.length ? '?' + p.join('&') : '') + location.hash);
-    }
-    bar.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-facet="type"] button'); if (!b) return;
-      state.type = b.getAttribute('data-f'); sync(); apply();
-    });
-    select.addEventListener('change', function () { state.topic = select.value === 'all' ? [] : [select.value]; sync(); apply(); });
-    document.getElementById('topic-multi-clear').addEventListener('click', function () { state.topic = []; sync(); apply(); });
-    document.getElementById('project-clear').addEventListener('click', function () { state.project = ''; sync(); apply(); });
-    document.getElementById('reset').addEventListener('click', function (e) { e.preventDefault(); state = blank(); sync(); apply(); });
-    sync(); apply();
-    if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
-  })();
-</script>

@@ -1,8 +1,6 @@
 ---
-/**
- * All talks, grouped by year like the publication list, with a topic filter and shareable URLs (?topic=language-space,
- * several topics comma-separated; ?project=<slug> from the project pages). All talks are rendered into the HTML; the script only hides entries.
- */
+/** All talks, grouped by year like the publication list, filterable by topic and project. */
+import ListFilter from './ListFilter.astro';
 import TalkEntry from './TalkEntry.astro';
 import { themes } from '../data/publications';
 import { talks } from '../data/talks';
@@ -11,8 +9,7 @@ import { berlinDay } from '../lib/recency';
 
 const today = berlinDay(new Date());
 const years = [...new Set(talks.map((t) => t.date.slice(0, 4)))];
-const used = themes.filter((t) => talks.some((x) => x.topics.includes(t.id)));
-const labels = Object.fromEntries(used.map((t) => [t.id, t.label]));
+const topics = themes.filter((t) => talks.some((x) => x.topics.includes(t.id)));
 const names = Object.fromEntries(projectSlugs.filter((p) => talks.some((t) => t.projects?.includes(p))).map((p) => [p, projectName(p)]));
 ---
 <div class="wrap">
@@ -20,24 +17,7 @@ const names = Object.fromEntries(projectSlugs.filter((p) => talks.some((t) => t.
     <h1>Talks</h1>
   </div>
 
-  <div class="filters" role="group" aria-label="Filter talks">
-    <div class="facet facet--select">
-      <label class="facet-label" for="talk-topic">Topic</label>
-      <span class="select-wrap">
-        <select id="talk-topic">
-          <option value="all">All topics</option>
-          {used.map((t) => <option value={t.id}>{t.label}</option>)}
-        </select>
-      </span>
-      <span class="chip" id="talk-multi" hidden><span id="talk-multi-name"></span> <button type="button" id="talk-multi-clear" aria-label="Remove topic filter">×</button></span>
-    </div>
-    <div class="facet facet--chip" id="talk-project-chip" hidden>
-      <span class="facet-label">Project</span>
-      <span class="chip"><span id="talk-project-name"></span> <button type="button" id="talk-project-clear" aria-label="Remove project filter">×</button></span>
-    </div>
-  </div>
-
-  <div id="talks" data-topics={JSON.stringify(labels)} data-projects={JSON.stringify(names)}>
+  <ListFilter noun="talks" topics={topics} projects={names}>
     {years.map((y) => (
       <section class="year" data-year={y}>
         <h2>{y}</h2>
@@ -46,45 +26,5 @@ const names = Object.fromEntries(projectSlugs.filter((p) => talks.some((t) => t.
         </ol>
       </section>
     ))}
-  </div>
+  </ListFilter>
 </div>
-
-<script is:inline>
-  (function () {
-    var list = document.getElementById('talks');
-    var items = list.querySelectorAll('.pubs > li');
-    var years = list.querySelectorAll('.year');
-    var select = document.getElementById('talk-topic');
-    var multi = document.getElementById('talk-multi');
-    var labels = JSON.parse(list.getAttribute('data-topics') || '{}');
-    var names = JSON.parse(list.getAttribute('data-projects') || '{}');
-    var chip = document.getElementById('talk-project-chip');
-    var q = new URLSearchParams(location.search);
-    var topic = (q.get('topic') || '').split(',').filter(function (t) { return labels[t]; });
-    var project = names[q.get('project')] ? q.get('project') : '';
-
-    function apply() {
-      multi.hidden = topic.length < 2;
-      select.parentElement.hidden = topic.length > 1;
-      select.value = topic.length === 1 ? topic[0] : 'all';
-      if (topic.length > 1) document.getElementById('talk-multi-name').textContent = topic.map(function (t) { return labels[t]; }).join(' · ');
-      chip.hidden = !project;
-      if (project) document.getElementById('talk-project-name').textContent = names[project];
-      items.forEach(function (li) {
-        var th = ' ' + (li.getAttribute('data-themes') || '') + ' ';
-        var pr = ' ' + (li.getAttribute('data-projects') || '') + ' ';
-        li.hidden = !((!topic.length || topic.some(function (t) { return th.indexOf(' ' + t + ' ') > -1; })) && (!project || pr.indexOf(' ' + project + ' ') > -1));
-      });
-      years.forEach(function (s) { s.hidden = !s.querySelector('li:not([hidden])'); });
-      var p = [];
-      if (topic.length) p.push('topic=' + topic.map(encodeURIComponent).join(','));
-      if (project) p.push('project=' + encodeURIComponent(project));
-      history.replaceState(null, '', location.pathname + (p.length ? '?' + p.join('&') : '') + location.hash);
-    }
-    select.addEventListener('change', function () { topic = select.value === 'all' ? [] : [select.value]; apply(); });
-    document.getElementById('talk-multi-clear').addEventListener('click', function () { topic = []; apply(); });
-    document.getElementById('talk-project-clear').addEventListener('click', function () { project = ''; apply(); });
-    apply();
-    if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
-  })();
-</script>

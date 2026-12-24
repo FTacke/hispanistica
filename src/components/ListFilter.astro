@@ -1,0 +1,130 @@
+---
+/**
+ * Filters of an overview page (publications, talks, research notes) with shareable URLs:
+ * ?type=chapter&topic=language-space or several topics ?topic=language-policy-minority,language-space&project=corapan.
+ * The former "theme" parameter is still read as an alias of "topic"; unknown values are ignored.
+ *
+ * The slot holds the complete list. Every entry is an <li> with data-themes, data-projects and, where types are
+ * offered, data-type; the script only hides entries (and years without one), so the page also works without JavaScript
+ * and every entry keeps its #anchor.
+ */
+interface Props {
+  /** what is listed, in the plural ("talks") */
+  noun: string;
+  topics: { id: string; label: string }[];
+  /** slug -> name of the projects a link may filter by */
+  projects: Record<string, string>;
+  /** type buttons; none if left out */
+  types?: { id: string; label: string }[];
+  /** no controls of its own: the bar appears only while a link has set a filter */
+  linkedOnly?: boolean;
+}
+const { noun, topics, projects, types = [], linkedOnly = false } = Astro.props;
+---
+<div class="filters" id="filter-bar" role="group" aria-label={`Filter ${noun}`} hidden={linkedOnly}>
+  {types.length > 0 && (
+    <div class="facet" id="filter-type" role="group" aria-label="Type">
+      <span class="facet-label">Type</span>
+      <button type="button" aria-pressed="true" data-f="all">All</button>
+      {types.map((t) => <button type="button" aria-pressed="false" data-f={t.id}>{t.label}</button>)}
+    </div>
+  )}
+  <div class="facet facet--select" id="filter-topic">
+    {linkedOnly ? <span class="facet-label">Topic</span> : (
+      <Fragment>
+        <label class="facet-label" for="filter-topic-select">Topic</label>
+        <span class="select-wrap">
+          <select id="filter-topic-select">
+            <option value="all">All topics</option>
+            {topics.map((t) => <option value={t.id}>{t.label}</option>)}
+          </select>
+        </span>
+      </Fragment>
+    )}
+    <span class="chip" id="filter-topic-chip" hidden><span id="filter-topic-name"></span> <button type="button" id="filter-topic-clear" aria-label="Remove topic filter">×</button></span>
+  </div>
+  <div class="facet facet--chip" id="filter-project" hidden>
+    <span class="facet-label">Project</span>
+    <span class="chip"><span id="filter-project-name"></span> <button type="button" id="filter-project-clear" aria-label="Remove project filter">×</button></span>
+  </div>
+</div>
+
+<p class="result-line" id="filter-status" role="status"></p>
+<p class="more-line" id="filter-empty" hidden><a href={Astro.url.pathname} id="filter-reset">Show all</a></p>
+
+<div id="filter-list" tabindex="-1" data-noun={noun} data-topics={JSON.stringify(Object.fromEntries(topics.map((t) => [t.id, t.label])))} data-projects={JSON.stringify(projects)}>
+  <slot />
+</div>
+
+<script is:inline>
+  (function () {
+    var get = function (id) { return document.getElementById(id); };
+    var list = get('filter-list'), bar = get('filter-bar'), types = get('filter-type'), select = get('filter-topic-select');
+    var items = list.querySelectorAll('li[data-themes]'), years = list.querySelectorAll('.year');
+    var labels = JSON.parse(list.getAttribute('data-topics')), names = JSON.parse(list.getAttribute('data-projects'));
+    var own = function (map, key) { return Object.prototype.hasOwnProperty.call(map, key); };
+    var has = function (li, attr, value) { return (' ' + (li.getAttribute(attr) || '') + ' ').indexOf(' ' + value + ' ') > -1; };
+    var buttons = types ? Array.prototype.slice.call(types.querySelectorAll('button')) : [];
+
+    var q = new URLSearchParams(location.search);
+    var type = buttons.some(function (b) { return b.getAttribute('data-f') === q.get('type'); }) ? q.get('type') : 'all';
+    var topic = (q.get('topic') || q.get('theme') || '').split(',').filter(function (t) { return own(labels, t); });
+    var project = own(names, q.get('project')) ? q.get('project') : '';
+
+    function reset() { type = 'all'; topic = []; project = ''; }
+    /* `hash`: the entry a link points to; it no longer fits once a filter is changed by hand */
+    function apply(hash) {
+      // controls
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-f') === type ? 'true' : 'false'); });
+      var chip = topic.length > (select ? 1 : 0);
+      if (select) {
+        select.value = topic.length === 1 ? topic[0] : 'all';
+        select.parentElement.hidden = chip;
+      } else {
+        get('filter-topic').hidden = !chip;
+        bar.hidden = !chip && !project;
+      }
+      get('filter-topic-chip').hidden = !chip;
+      get('filter-topic-name').textContent = chip ? topic.map(function (t) { return labels[t]; }).join(' · ') : '';
+      get('filter-project').hidden = !project;
+      get('filter-project-name').textContent = project ? names[project] : '';
+      // entries
+      var shown = 0;
+      items.forEach(function (li) {
+        li.hidden = !((type === 'all' || li.getAttribute('data-type') === type)
+          && (!topic.length || topic.some(function (t) { return has(li, 'data-themes', t); }))
+          && (!project || has(li, 'data-projects', project)));
+        if (!li.hidden) shown++;
+      });
+      years.forEach(function (s) { s.hidden = !s.querySelector('li:not([hidden])'); });
+      var noun = list.getAttribute('data-noun');
+      get('filter-status').textContent = shown === items.length ? '' : shown ? shown + ' of ' + items.length + ' ' + noun : 'No ' + noun + ' match this combination.';
+      get('filter-empty').hidden = shown > 0;
+      // address
+      var p = [];
+      if (type !== 'all') p.push('type=' + encodeURIComponent(type));
+      if (topic.length) p.push('topic=' + topic.map(encodeURIComponent).join(','));
+      if (project) p.push('project=' + encodeURIComponent(project));
+      history.replaceState(null, '', location.pathname + (p.length ? '?' + p.join('&') : '') + (hash || ''));
+    }
+    /* the control that was used disappears: keep the keyboard position */
+    function clear(id, change) {
+      get(id).addEventListener('click', function (e) { e.preventDefault(); change(); apply(); (select && !select.parentElement.hidden ? select : list).focus({ preventScroll: true }); });
+    }
+    if (types) types.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (b) { type = b.getAttribute('data-f'); apply(); }
+    });
+    if (select) select.addEventListener('change', function () { topic = select.value === 'all' ? [] : [select.value]; apply(); });
+    clear('filter-topic-clear', function () { topic = []; });
+    clear('filter-project-clear', function () { project = ''; });
+    clear('filter-reset', reset);
+
+    apply(location.hash);
+    var target = location.hash && get(location.hash.slice(1));
+    if (target) {
+      if (target.hidden) { reset(); apply(location.hash); } // a link to an entry shows that entry
+      target.scrollIntoView();
+    }
+  })();
+</script>
