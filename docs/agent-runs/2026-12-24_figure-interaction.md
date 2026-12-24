@@ -76,6 +76,13 @@ and its script and style file differ.
 * Published site: all 77 files identical to the checked build; the 66 browser tests pass against `https://hispanistica.com`;
   redirects and the error page answer as before.
 
+## Correction on the same day: loader 2.0.1
+
+Callout lines and labels of the map lay over small countries and caught a tap that hit them exactly (reported by the STUDIES
+session). Reproduced here: a new test that samples every figure every 2 px fails with loader 2.0.0 in all eight touch profiles
+and passes with 2.0.1. Imported: build `20261224T175602`, STUDIES commit `da8fc17`; compared with the package above only the
+loader, its version and the provenance differ. `release:check` passed (190 tests), browser tests 74 of 74.
+
 ## Open
 
 * **Not tested: a real iPhone.** Playwright's WebKit is not iOS Safari. The owner's check by hand is outstanding; the steps are in

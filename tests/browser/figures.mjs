@@ -163,6 +163,24 @@ describe('figures', { concurrency: Math.min(8, Math.max(2, availableParallelism(
         }
       });
 
+      test('nothing without values lies over an element and catches its taps', async () => {
+        for (const id of await figures(page)) {
+          await close(page);
+          await page.evaluate((id) => document.getElementById(id).querySelector('.phs-view svg').scrollIntoView({ block: 'center', behavior: 'instant' }), id);
+          const covered = await page.evaluate((id) => {
+            const b = document.getElementById(id).querySelector('.phs-view').getBoundingClientRect(), found = {};
+            const tip = (el) => el.__data__?.tooltip;
+            for (let y = Math.max(1, Math.ceil(b.top)); y < Math.min(innerHeight, b.bottom); y += 2) for (let x = Math.ceil(b.left); x < b.right; x += 2) {
+              const stack = document.elementsFromPoint(x, y);
+              const below = !tip(stack[0]) && stack.find((el) => tip(el) && el.getAttribute('opacity') !== '0');
+              if (below) { const name = Object.values(tip(below))[0]; found[name] = (found[name] ?? 0) + 1; }
+            }
+            return found;
+          }, id);
+          assert.deepEqual(covered, {}, `${id}: points of an element (sampled every 2 px) where something else is on top`);
+        }
+      });
+
       test('values of elements at the edges of the screen are whole', async () => {
         for (const id of await figures(page)) {
           const count = (await elements(page, id)).length;
