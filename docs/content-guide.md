@@ -45,8 +45,8 @@ that project's page and into the `?project=` filter. `npm run data:check` report
 
 ## 3. Open access by hand
 
-Unpaywall is asked automatically. For a work it does not know (no DOI, repository copy, Zenodo), add an entry to
-`data/editorial/oa-manual.json`, again keyed by the work id:
+Unpaywall is asked automatically. Add an entry to `data/editorial/oa-manual.json`, again keyed by the work id, only for a
+work it does not know (no DOI, repository copy, Zenodo) or gets wrong (then with `"override": true`):
 
 ```json
 "nd-2026-example-abc123": {
@@ -76,7 +76,7 @@ ORCID cannot be made more precise, add the date to the work's entry in `curation
 
 **"Updates" on the home page** shows
 
-* announced talks (`status: "scheduled"`) up to their (last) event day, the next one first, at most `upcomingMax`;
+* upcoming talks up to their (last) event day, the next one first, at most `upcomingMax`;
 * then up to `recentMax` current publications and featured research notes (front matter `featured: true`), newest first.
   Reviews, research data and introductions are left out.
 
@@ -97,7 +97,6 @@ All talks live in `data/editorial/talks.json`; the Talks page and "Updates" read
   "title": "Title in the original language, without outer quotation marks",
   "date": "2027-05-04",
   "type": "invited-talk",
-  "status": "scheduled",
   "event": "Name of the event",
   "institution": "Institution",
   "location": "Place",
@@ -111,9 +110,11 @@ All talks live in `data/editorial/talks.json`; the Talks page and "Updates" read
   `workshop-talk`, `lecture`, `talk`.
   `invited-talk`: on invitation, in a colloquium, lecture series or research seminar of another university than your
   own at the time. Do not assume an invitation.
-* `status`: `scheduled` while announced. **After the date, set it to `held`** (until then the entry says "announced",
-  and `npm run data:check` warns). `cancelled` keeps the entry out of the site. Postponed: change
-  `date` and keep the `id`, even if it contains the old date; links to the entry use it.
+* **No upkeep after the date:** a talk is upcoming through its (last) event day and counts as held from the next day on
+  (Europe/Berlin), in the browser, without a new deployment.
+* Exceptions only, and they go before the date: `status: "cancelled"`, or `status: "postponed"` while there is no new
+  date (both keep the entry out of the site). Postponed to a new date: change `date`, remove the status and keep the
+  `id`, even if it contains the old date; links to the entry use it.
 * `dateEnd`: only for an event of several days of which the day of the talk is not recorded.
 * Optional: `coSpeakers` (list), `mode: "online"`, `recurrence: { "frequency": "annual", "untilYear": 2022 }`,
   `links: { "slides": "…", "video": "…", "website": "…" }` (https address or a path of this site).

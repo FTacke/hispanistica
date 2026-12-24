@@ -110,7 +110,7 @@ errors.push(...await packageProblems(ROOT));
 
 /* talks */
 const talks = (await load('data/editorial/talks.json', false))?.talks ?? [];
-const talkReport = checkTalks(talks, themes, undefined, site.slugs);
+const talkReport = checkTalks(talks, themes, site.slugs);
 errors.push(...talkReport.errors);
 warnings.push(...talkReport.warnings);
 const steerable = new Set([...notes.map((n) => `notes/${n.slug}`), ...talks.map((t) => `talks/${t.id}`)]);
