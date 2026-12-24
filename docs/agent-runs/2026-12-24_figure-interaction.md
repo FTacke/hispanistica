@@ -82,6 +82,8 @@ Callout lines and labels of the map lay over small countries and caught a tap th
 session). Reproduced here: a new test that samples every figure every 2 px fails with loader 2.0.0 in all eight touch profiles
 and passes with 2.0.1. Imported: build `20261224T175602`, STUDIES commit `da8fc17`; compared with the package above only the
 loader, its version and the provenance differ. `release:check` passed (190 tests), browser tests 74 of 74.
+Released with CI green as merge `a8c1d1d` on 24 Dec 2026; on the published site all 77 files are identical to the checked build and
+the 74 browser tests pass.
 
 ## Open
 
