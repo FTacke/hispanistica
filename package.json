@@ -2,7 +2,7 @@
   "name": "hispanistica",
   "version": "1.0.0",
   "private": true,
-  "description": "Digital Humanities in Hispanic Linguistics - Static site built with Astro",
+  "description": "Personal research website of Felix Tacke (hispanistica.com), static site built with Astro",
   "type": "module",
   "engines": {
     "node": "^24.14.0"
