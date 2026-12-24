@@ -2,7 +2,7 @@
 
 The permanent publication area for short reports from ongoing research, separate from the bibliography (which comes
 from ORCID). Front matter fields, sections and footnotes are described in
-[content-guide.md](content-guide.md#5-publish-a-research-note-or-project-update); this page covers project pills,
+[content-guide.md](content-guide.md#7-publish-a-research-note-or-project-update); this page covers project pills,
 figures made from corpus data, preview and release.
 
 ## Where a note appears
@@ -14,7 +14,8 @@ Nothing is entered twice. A published note appears
 * on every project page named in `projects`, under «Related work», before publications and talks (entries of
   `kind: update` get a section «Updates» of their own),
 * on the Research page, under «Related work» of every research line that shares a topic with the note's `themes`, as a
-  link to the list filtered by those topics (`/notes/?topic=…`; `?project=<slug>` filters by project),
+  link to the list filtered by those topics (`/notes/?topic=…`; `?project=<slug>` filters by project). Entries of
+  `kind: update` do not count here,
 * in «Updates» on the home page if `featured: true`, for as long as the entry is current.
 
 `projects` takes any number of project slugs. Each is shown as an outlined pill that links to the project page. The
@@ -118,7 +119,8 @@ After the release:
 
 1. If STUDIES has approved the package in a new build, import that one.
 2. Set `draft: false` and `date` to the day of publication.
-3. `npm run release:check`, then [release.md](release.md).
+3. Add `/notes/<name>/` to `scripts/published-pages.mjs`.
+4. `npm run release:check`, then [release.md](release.md).
 
 `check:dist` fails if a release build contains a draft, a file of a package that no published note uses, or one of its
 key figures. The Vega libraries are built into `dist/assets/` even while no published page loads them; they hold no data.
