@@ -77,3 +77,7 @@ One spelling correction in the published note («programme formats» → «progr
 
 ## Release
 
+Merged into `main` as `8b2312f` on 24 December 2026 after a green CI run of the branch; "Deploy to GitHub Pages" and "pages
+build and deployment" succeeded. The live site was then compared with the checked build: all 75 files identical.
+Redirects, the 404 page, filters, deep links and the note with its figures were tested on the live site, without errors
+or requests to other hosts.
