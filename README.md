@@ -37,27 +37,13 @@ Environment variables are optional and listed in `.env.example`; the site builds
 
 ## License
 
-**This repository grants no general license at present.** All rights remain with their holders.
+The software code written for this website, including the shared figure loader, is under the [MIT License](LICENSE).
 
-The intended standard takes effect only for material whose rights have been clarified and which is then marked as
-licensed:
+The license does not cover the content: texts and research notes, research data and figure data, scholarly figures,
+photographs and logos, publications and other third-party material keep their own rights and licenses; where an item
+states a license (for example CC BY 4.0), that license applies to it. Protected corpora are not part of this repository.
 
-| Material | Intended terms |
-| --- | --- |
-| Own software code | MIT License |
-| Scholarly texts and materials | CC BY 4.0, where stated for the individual item |
-| Research data and metadata | licensed separately |
-| Protected corpora | restricted access |
-| Third-party software, fonts and other content | their own license terms |
-
-Not covered by any of this: the figure loader (`src/lib/research-figures/`) and the research-note packages
-(`src/data/research-notes/`), imported from the Panhispanic Studies repository, which reserves all rights, and logos and
-images.
-
-Earlier versions of this file stated that the source code is available under the MIT License. Rights already validly
-granted are not affected.
-
-**Third-party notices.** The build writes the licenses of the libraries bundled into the site's scripts to
-[third-party-licenses.txt](https://hispanistica.com/third-party-licenses.txt); the fonts are under the
-[SIL Open Font License](public/fonts/LICENSE.txt); the map outlines in the figures come from Natural Earth (public
+Third-party software and fonts keep their original licenses. The build writes the notices for the libraries bundled into
+the site's scripts to [third-party-licenses.txt](https://hispanistica.com/third-party-licenses.txt); the fonts are under
+the [SIL Open Font License](public/fonts/LICENSE.txt); the map outlines in the figures come from Natural Earth (public
 domain).

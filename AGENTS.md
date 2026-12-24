@@ -32,8 +32,8 @@ Documentation describes these; if the two disagree, the file in this table wins 
 
 * Never invent results, figures, project data, institutional decisions or biographical facts. If something cannot be
   verified, leave it out and say so.
-* The «License» section of [README.md](README.md) is the only license statement. Grant no new rights without the
-  owner's decision.
+* [LICENSE](LICENSE) (MIT) covers the software code only, not texts, data, figures, images or third-party material
+  (owner's decision, 24 Dec 2026). Grant nothing further without the owner's decision.
 * **Unpublished research stays unpublished.** Manuscripts and internal documents may be read as background, never copied
   into this repository. No exact size figures for the new CO.RA.PAN and CO.PRE.PAN corpora until the owner releases them.
   Released so far (23 Dec 2026): the key figures and the aggregated figure data of the first CO.RA.PAN Research Note

@@ -33,7 +33,7 @@
     "hispanic-studies"
   ],
   "author": "Felix Tacke",
-  "license": "SEE LICENSE IN README.md",
+  "license": "MIT",
   "dependencies": {
     "@astrojs/mdx": "^8.2.1",
     "@astrojs/sitemap": "^3.7.8",
