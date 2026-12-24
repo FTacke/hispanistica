@@ -1,11 +1,11 @@
 {
  "meta": {
   "api": "Unpaywall v2",
-  "fetchedAt": "2026-12-22T12:26:46.753Z",
+  "fetchedAt": "2026-12-24T22:31:21.198Z",
   "stats": {
-   "ok_open": 8,
+   "ok_open": 9,
    "ok_no_open_copy": 42,
-   "not_found": 4,
+   "not_found": 3,
    "unknown": 0,
    "no_doi": 12
   }
@@ -13,9 +13,36 @@
  "items": {
   "nd-2026-rezension-zu-sinner-carsten-pla-112967": {
    "doi": "10.36950/elies.2026.51.2.11",
-   "checkedAt": "2026-12-22T12:26:46.753Z",
-   "status": "not-found",
-   "http": 404
+   "checkedAt": "2026-12-24T22:31:21.198Z",
+   "status": "ok",
+   "http": 200,
+   "is_oa": true,
+   "oa_status": "gold",
+   "journal_is_oa": true,
+   "best": {
+    "landingPage": "https://doi.org/10.36950/elies.2026.51.2.11",
+    "pdf": "https://bop.unibe.ch/elies/article/download/14185/17175",
+    "url": "https://bop.unibe.ch/elies/article/download/14185/17175",
+    "license": "cc-by",
+    "version": "publishedVersion",
+    "hostType": "publisher",
+    "host": null,
+    "evidence": "deprecated",
+    "updated": "deprecated"
+   },
+   "locations": [
+    {
+     "landingPage": "https://doi.org/10.36950/elies.2026.51.2.11",
+     "pdf": "https://bop.unibe.ch/elies/article/download/14185/17175",
+     "url": "https://bop.unibe.ch/elies/article/download/14185/17175",
+     "license": "cc-by",
+     "version": "publishedVersion",
+     "hostType": "publisher",
+     "host": null,
+     "evidence": "deprecated",
+     "updated": "deprecated"
+    }
+   ]
   },
   "10.17118/11143/25719": {
    "doi": "10.17118/11143/25719",
@@ -52,13 +79,13 @@
   },
   "10.17192/openumr/598": {
    "doi": "10.17192/openumr/598",
-   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "checkedAt": "2026-12-24T22:31:21.198Z",
    "status": "not-found",
    "http": 404
   },
   "10.5281/zenodo.15360942": {
    "doi": "10.5281/zenodo.15360942",
-   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "checkedAt": "2026-12-24T22:31:21.198Z",
    "status": "not-found",
    "http": 404
   },
@@ -119,7 +146,7 @@
   },
   "10.5281/zenodo.15373537": {
    "doi": "10.5281/zenodo.15373537",
-   "checkedAt": "2026-12-21T16:45:07.253Z",
+   "checkedAt": "2026-12-24T22:31:21.198Z",
    "status": "not-found",
    "http": 404
   },
