@@ -69,6 +69,13 @@ Static and interactive figures have the same height, so loading causes no jump. 
 `npm run release:check`: passed, 190 tests, 39 pages. Browser tests: 66 of 66. Compared with the published build, only the note page
 and its script and style file differ.
 
+## Release
+
+* Branch `feature/figure-interaction`, CI green (jobs `check` and `figures`), merged into `main` as `50842b7` and pushed on
+  24 Dec 2026. «Deploy to GitHub Pages» succeeded.
+* Published site: all 77 files identical to the checked build; the 66 browser tests pass against `https://hispanistica.com`;
+  redirects and the error page answer as before.
+
 ## Open
 
 * **Not tested: a real iPhone.** Playwright's WebKit is not iOS Safari. The owner's check by hand is outstanding; the steps are in
