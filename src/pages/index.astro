@@ -46,7 +46,7 @@ const notes = (await getNotes({ publishedOnly: true })).filter((n) => n.data.fea
 }));
 
 const today = berlinDay(new Date());
-// announced talks first, the next one at the top
+// upcoming talks first, the next one at the top
 const upcoming: Update[] = [...talks].reverse().flatMap((t) => {
   const window = upcomingWindow(t);
   if (!window || today >= window.until || recentExclude.includes(`talks/${t.id}`)) return [];

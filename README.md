@@ -37,4 +37,13 @@ Environment variables are optional and listed in `.env.example`; the site builds
 
 ## License
 
-Content is provided for informational purposes. Source code is available under the MIT License.
+The software code written for this website, including the shared figure loader, is under the [MIT License](LICENSE).
+
+The license does not cover the content: texts and research notes, research data and figure data, scholarly figures,
+photographs and logos, publications and other third-party material keep their own rights and licenses; where an item
+states a license (for example CC BY 4.0), that license applies to it. Protected corpora are not part of this repository.
+
+Third-party software and fonts keep their original licenses. The build writes the notices for the libraries bundled into
+the site's scripts to [third-party-licenses.txt](https://hispanistica.com/third-party-licenses.txt); the fonts are under
+the [SIL Open Font License](public/fonts/LICENSE.txt); the map outlines in the figures come from Natural Earth (public
+domain).

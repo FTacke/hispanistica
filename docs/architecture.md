@@ -72,7 +72,7 @@ corpus. To give the plain address to the research corpus instead, swap the two s
 
 `npm run release:check` = `data:check` (references between data and content, misspelled fields, double entries, untouched research packages that fit the installed Vega versions) → `typecheck` → `test` → `build` →
 `check:links` (internal links and anchors) → `check:dist` (published addresses present, no drafts, no internal content, one
-`h1`, description and `alt` texts, sitemap and indexing consistent). CI runs it on branches and pull requests, and the deploy workflow runs it again before publishing.
+`h1`, description and `alt` texts, sitemap and indexing consistent, licence notices of fonts and bundled libraries present). CI runs it on branches and pull requests, and the deploy workflow runs it again before publishing.
 `npm run test:figures` tests the interactive figures in real browser engines; CI runs it, the deployment does not.
 
 ## Extension points

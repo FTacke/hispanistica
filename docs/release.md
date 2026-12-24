@@ -40,15 +40,16 @@ There is no update bot. `npm outdated` and `npm audit` now and then, updates in 
 `release:check` and `test:figures`. Constraints and known advisories (24 Dec 2026):
 
 * `vega`, `vega-lite` and `vega-embed` follow the figure loader that STUDIES delivers (pinned versions); do not update
-  them on their own (`data:check` refuses it; [research-notes.md](research-notes.md#the-shared-loader)).
+  them on their own (`data:check` refuses it; [research-notes.md](research-notes.md#the-shared-loader)). A `vega` 6.4.4
+  exists; it comes with the next loader that is built against it.
 * `typescript` stays on 6 as long as `@astrojs/check` requires it.
-* `npm audit` reports advisories below `svgo` (via Astro). They concern the build machine, not the published site. Wait for an
-  Astro release that brings the corrected versions; `npm audit fix --force` would downgrade Astro.
+* `npm audit` reports advisories in `css-select`, `css-what` and `domutils` below `svgo` (via Astro). `svgo` is current
+  (4.1.0) but requires the affected major versions. They concern only the build machine and the repository's own files,
+  not the published static site. `npm audit fix --force` would downgrade Astro; wait for `svgo` and Astro instead.
 
 ## Repository settings (GitHub)
 
-* Pages: source branch `gh-pages`, custom domain `hispanistica.com`, **Enforce HTTPS** on
-  (was still off on 24 Dec 2026: `http://` addresses are answered without a redirect).
+* Pages: source branch `gh-pages`, custom domain `hispanistica.com`, **Enforce HTTPS** on (since 24 Dec 2026).
 * Actions → Secrets: `UNPAYWALL_EMAIL` (contact address required by Unpaywall; without it that step is skipped),
   optionally `ORCID_API_TOKEN`.
 * If `main` gets branch protection, the data sync must be allowed to push to it.

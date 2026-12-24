@@ -1,3 +1,25 @@
+/*! phs-figure.js -- Panhispanic Studies
+ * Copyright (c) 2026 Felix Tacke
+ * SPDX-License-Identifier: MIT
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
 /*
  * phs-figure.js -- loader of phs-figure/v1 documents (Research Notes, PHS-D028).
  *
@@ -30,7 +52,30 @@
     cross: '<path d="M4 1h4v3h3v4H8v3H4V8H1V4h3z"/>'
   };
   /* raised with every change of behaviour; the research note package states it with the digests of these files */
-  var VERSION = "2.0.1";
+  var VERSION = "2.0.2";
+  /* the licence notice also as a value: minifiers drop comments, and the notice has to stay in every copy */
+  var LICENCE = [
+    'Copyright (c) 2026 Felix Tacke',
+    'SPDX-License-Identifier: MIT',
+    '',
+    'Permission is hereby granted, free of charge, to any person obtaining a copy',
+    'of this software and associated documentation files (the "Software"), to deal',
+    'in the Software without restriction, including without limitation the rights',
+    'to use, copy, modify, merge, publish, distribute, sublicense, and/or sell',
+    'copies of the Software, and to permit persons to whom the Software is',
+    'furnished to do so, subject to the following conditions:',
+    '',
+    'The above copyright notice and this permission notice shall be included in all',
+    'copies or substantial portions of the Software.',
+    '',
+    'THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR',
+    'IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,',
+    'FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE',
+    'AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER',
+    'LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,',
+    'OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE',
+    'SOFTWARE.'
+  ].join("\n");
   /* how far, in pixels, the invisible hit area of a mark reaches beyond its visible shape */
   var HIT_REACH = 7;
   /* outline of the selected element: a country is drawn with a finer line, so that coasts and island groups do not
@@ -668,5 +713,5 @@
     }));
   }
 
-  global.PhsFigure = { version: VERSION, hydrate: hydrate, destroy: destroy, auto: auto };
+  global.PhsFigure = { version: VERSION, licence: LICENCE, hydrate: hydrate, destroy: destroy, auto: auto };
 })(typeof globalThis !== "undefined" ? globalThis : window);

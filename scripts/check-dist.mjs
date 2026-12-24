@@ -8,6 +8,8 @@
  *  3. no internal content (local paths, foreign e-mail addresses, manuscript markers, secrets, source files)
  *  4. noindex only where intended; title present; canonical, robots.txt and sitemap consistent if present
  *  5. the publication list is complete and every filter link names existing types, topics and projects
+ *  6. the talks list is complete
+ *  7. the licence notices of the delivered fonts and bundled libraries are there
  */
 import { REQUIRED } from './published-pages.mjs';
 import { readFile } from 'node:fs/promises';
@@ -223,14 +225,19 @@ for (const p of pages.values()) {
   }
 }
 
-/* 6. talks: the built list is complete (cancelled talks excepted) */
-const talks = ((await readJson(`${ROOT}/data/editorial/talks.json`))?.talks ?? []).filter((t) => t.status !== 'cancelled');
+/* 6. talks: the built list is complete (cancelled and postponed talks excepted) */
+const talks = ((await readJson(`${ROOT}/data/editorial/talks.json`))?.talks ?? []).filter((t) => !t.status);
 const talkPage = pages.get('/talks/');
 if (talkPage && talks.length) {
   const shown = new Set(tags(talkPage.html, 'li').map((li) => li.id));
   const missing = talks.filter((t) => !shown.has(`talk-${t.id}`));
   if (missing.length) errors.push(`talks page lacks ${missing.length} talk(s), e.g. ${missing[0].id}`);
 }
+
+/* 7. licence notices: written by Vite for the bundled modules (astro.config.mjs), by hand for the fonts */
+const notices = texts.get('third-party-licenses.txt') ?? '';
+for (const name of ['vega', 'vega-lite', 'vega-embed', 'fast-json-patch', 'semver']) if (!notices.includes(`## ${name} - `)) errors.push(`third-party-licenses.txt: no notice for ${name}`);
+if (!texts.get('fonts/LICENSE.txt')?.includes('SIL OPEN FONT LICENSE')) errors.push('fonts/LICENSE.txt: the font licence is missing');
 
 const summary = `release check: ${files.length} files, ${pages.size} pages, ${listed.length} publications, ${filterLinks} filter links; ${errors.length} error(s), ${warnings.length} warning(s)`;
 console.log(summary);

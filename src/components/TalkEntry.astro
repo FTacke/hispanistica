@@ -22,7 +22,6 @@ const date = dateLabel(t, withYear) + (t.recurrence ? ` · annually until ${t.re
     <Fragment slot="context">
       <span class="m">{venue(t)}</span>
       {t.coSpeakers && <span class="m">with {t.coSpeakers.join(', ')}</span>}
-      {w && <span class="m" data-after data-until={w.until} hidden={today < w.until}>announced</span>}
     </Fragment>
     <Fragment slot="links">{links.map(([kind, href]) => <span class="m"><a href={href}>{linkLabels[kind]}</a></span>)}</Fragment>
   </MetaLine>

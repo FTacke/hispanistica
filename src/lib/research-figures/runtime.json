@@ -1,13 +1,13 @@
 {
-  "loader": "2.0.1",
-  "commit": "da8fc17f473ed513ce37d16d9633176ee7f9e8c9",
+  "loader": "2.0.2",
+  "commit": "6e10f46711815f03257fe62515fceaa26cd914cf",
   "libraries": {
     "vega": "6.4.3",
     "vega-lite": "6.5.0",
     "vega-embed": "7.5.0"
   },
   "files": {
-    "phs-figure.js": "38fa8a2f8352436fe1961ae82a959274e65d1cd3faef30706edb874e17ff52df",
-    "phs-figure.css": "d98dc100aa0cd36acaa904c809bb07bf54e40118f7ca541c917cf0e8d7124aa8"
+    "phs-figure.js": "0fca704f101b1b84b6ad69f95db8eda25442afbf7d46a9349f1cdd07a76046e1",
+    "phs-figure.css": "a961bd548da3dbd1890b7da120683c24cf03dec8fd6be7000b6d9791c55ef924"
   }
 }

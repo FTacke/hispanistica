@@ -5,7 +5,8 @@
 import type { Window } from './recency.ts';
 
 export type TalkType = 'keynote' | 'plenary-talk' | 'invited-talk' | 'conference-talk' | 'workshop-talk' | 'lecture' | 'talk';
-export type TalkStatus = 'held' | 'scheduled' | 'cancelled';
+/** Only exceptions are written down: whether a talk is still ahead or has been held follows from its date. */
+export type TalkStatus = 'cancelled' | 'postponed';
 
 export interface Talk {
   id: string;
@@ -14,7 +15,7 @@ export interface Talk {
   date: string;
   dateEnd?: string;
   type: TalkType;
-  status: TalkStatus;
+  status?: TalkStatus;
   event: string;
   section?: string;
   institution?: string;
@@ -52,18 +53,18 @@ export function dateLabel(t: Pick<Talk, 'date' | 'dateEnd'>, withYear = false): 
 export const venue = (t: Pick<Talk, 'event' | 'institution' | 'location' | 'mode'>) =>
   [t.event, [t.institution, t.location].filter(Boolean).join(', '), t.mode === 'online' ? 'Online' : ''].filter(Boolean).join('\u00a0· ');
 
-/** Cancelled talks are not shown anywhere; newest first. */
+/** Cancelled talks, and postponed ones without a new date, are not shown anywhere; newest first. */
 export const listed = <T extends Pick<Talk, 'status' | 'date' | 'title'>>(talks: T[]) =>
-  talks.filter((t) => t.status !== 'cancelled').sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title, 'de'));
+  talks.filter((t) => !t.status).sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title, 'de'));
 
 const nextDay = (iso: string) => new Date(Date.parse(`${iso}T00:00:00Z`) + 864e5).toISOString().slice(0, 10);
 
 /**
- * "Upcoming": announced talks up to and including the (last) event day. Only the status "scheduled" counts; a passed
- * announcement does not turn into a talk that was held, that has to be confirmed in the data.
+ * "Upcoming": up to and including the (last) event day; from the next day on the talk counts as held. A cancellation or
+ * an open postponement goes before the date.
  */
 export const upcomingWindow = (t: Pick<Talk, 'date' | 'dateEnd' | 'status'>): Window | null =>
-  t.status === 'scheduled' ? { from: '0000-01-01', until: nextDay(t.dateEnd ?? t.date) } : null;
+  t.status ? null : { from: '0000-01-01', until: nextDay(t.dateEnd ?? t.date) };
 
 /** Titles may mark object language and titles of works with *asterisks*; nothing else is markup. */
 export function titleParts(title: string): { text: string; italic: boolean }[] {

@@ -1,11 +1,11 @@
 /** Schema check of data/editorial/talks.json (used by check-data.mjs). Pure function. */
 const TYPES = ['keynote', 'plenary-talk', 'invited-talk', 'conference-talk', 'workshop-talk', 'lecture', 'talk'];
 const FIELDS = ['id', 'title', 'date', 'dateEnd', 'type', 'status', 'event', 'section', 'institution', 'location', 'mode', 'coSpeakers', 'recurrence', 'topics', 'projects', 'links']; // as in src/lib/talks.ts
-const STATUS = ['held', 'scheduled', 'cancelled'];
+const STATUS = ['cancelled', 'postponed']; // exceptions only; otherwise the date decides
 const isDay = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s ?? '') && !Number.isNaN(Date.parse(`${s}T00:00:00Z`)) && new Date(`${s}T00:00:00Z`).toISOString().slice(0, 10) === s;
 export const berlinDay = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 
-export function checkTalks(talks, themes, today = berlinDay(), projects = null) {
+export function checkTalks(talks, themes, projects = null) {
   const errors = [], warnings = [];
   const ids = new Set(), seen = new Set();
   for (const t of talks) {
@@ -24,7 +24,7 @@ export function checkTalks(talks, themes, today = berlinDay(), projects = null) 
     if (!isDay(t.date)) errors.push(`${at}: "date" must be YYYY-MM-DD`);
     if (t.dateEnd !== undefined && (!isDay(t.dateEnd) || t.dateEnd < t.date)) errors.push(`${at}: "dateEnd" must be a day from "date" on`);
     if (!TYPES.includes(t.type)) errors.push(`${at}: unknown type "${t.type}"`);
-    if (!STATUS.includes(t.status)) errors.push(`${at}: status must be one of ${STATUS.join(', ')}`);
+    if (t.status !== undefined && !STATUS.includes(t.status)) errors.push(`${at}: "status" is only for ${STATUS.join(' or ')}; leave it out otherwise`);
     if (!Array.isArray(t.topics)) errors.push(`${at}: "topics" is not a list`);
     else for (const x of t.topics) if (!themes.has(x)) errors.push(`${at}: unknown topic "${x}"`);
     if (t.projects !== undefined && !Array.isArray(t.projects)) errors.push(`${at}: "projects" is not a list`);
@@ -35,7 +35,6 @@ export function checkTalks(talks, themes, today = berlinDay(), projects = null) 
       if (!['slides', 'video', 'website'].includes(kind)) errors.push(`${at}: unknown link "${kind}"`);
       else if (!/^(https:\/\/|\/)/.test(href)) errors.push(`${at}: link "${kind}" must be an https address or a site path`);
     }
-    if (t.status === 'scheduled' && (t.dateEnd ?? t.date) < today) warnings.push(`${at}: announced date has passed; set status to held or cancelled`);
   }
   return { errors, warnings };
 }

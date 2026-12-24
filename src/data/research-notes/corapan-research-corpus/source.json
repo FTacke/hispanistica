@@ -5,10 +5,10 @@
     }
   },
   "platform": {
-    "commit": "da8fc17f473ed513ce37d16d9633176ee7f9e8c9",
+    "commit": "6e10f46711815f03257fe62515fceaa26cd914cf",
     "uncommitted": false
   },
-  "loader": "2.0.1",
+  "loader": "2.0.2",
   "files": {
     "note.json": "4c84a3e7154a7466d992157cf273e1fb0a9383a0c629ab74435fac3302d7163b",
     "facts.json": "b96f686661164a74c8484fd681c3ff57c18a35ee95ea711ac4d0aca78110a266",

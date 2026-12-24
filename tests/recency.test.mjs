@@ -77,18 +77,18 @@ const script = /<script is:inline>([\s\S]*?)<\/script>/.exec(component)?.[1];
 const node = (from, until) => ({ hidden: null, getAttribute: (n) => ({ 'data-from': from, 'data-until': until })[n] });
 
 /** Run the script at noon UTC of `day` (the same date in Europe/Berlin). */
-function browse(day, { marks = [], after = [], entries = [], needs = [], max = { talk: 2, work: 3 } }) {
+function browse(day, { marks = [], entries = [], needs = [], max = { talk: 2, work: 3 } }) {
   const list = { getAttribute: (n) => String(max[n.replace('data-max-', '')]), querySelectorAll: () => entries };
   const block = { hidden: null, querySelector: () => list, querySelectorAll: () => needs };
   class FixedDate extends Date { constructor() { super(`${day}T12:00:00Z`); } }
-  const found = { '[data-while]': marks, '[data-after]': after, '[data-updates]': [block] };
+  const found = { '[data-while]': marks, '[data-updates]': [block] };
   runInNewContext(script, { Date: FixedDate, Intl, document: { querySelectorAll: (s) => found[s] } });
   return block;
 }
 
 test('in the browser: marks start and expire without a new build', () => {
-  const at = (day) => { const m = node('2026-04-28', '2027-02-28'); const a = node('', '2027-02-28'); browse(day, { marks: [m], after: [a] }); return [!m.hidden, !a.hidden]; };
-  assert.deepEqual(['2026-04-27', '2026-04-28', '2027-02-27', '2027-02-28'].map(at), [[false, false], [true, false], [true, false], [false, true]]);
+  const at = (day) => { const m = node('2026-04-28', '2027-02-28'); browse(day, { marks: [m] }); return !m.hidden; };
+  assert.deepEqual(['2026-04-27', '2026-04-28', '2027-02-27', '2027-02-28'].map(at), [false, true, true, false]);
 });
 
 test('in the browser: at most `max` current entries per group, and no block without any', () => {
