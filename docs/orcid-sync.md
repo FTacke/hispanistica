@@ -138,8 +138,8 @@ npm run oa:sync -- --refresh                          # re-query everything
   manual entry, marker.
 * **Manual layer** (`oa-manual.json`): for works without DOI, repository versions, DataCite DOIs. Used where Unpaywall
   has no open location; `"override": true` replaces the Unpaywall result. Entries without `verified` date are shown
-  as open (pill only, no link) and flagged as author information in the tooltip; the 12 initial entries come from the
-  author's note "Open Access" in the ORCID record and still need link, licence and version.
+  as open (pill only, no link) and flagged as author information in the tooltip. Keep an entry only where Unpaywall has
+  nothing or is wrong; all current ones were checked against the original pages on 24 Dec 2026.
 
 ## Editorial layer
 

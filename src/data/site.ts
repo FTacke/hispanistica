@@ -55,7 +55,7 @@ export const bio =
   'His digital humanities projects connect linguistic research with university teaching, teacher education and the development of open educational resources.';
 
 /**
- * "Updates" on the home page: announced talks (data/editorial/talks.json) and, selected automatically by publication
+ * "Updates" on the home page: upcoming talks (data/editorial/talks.json) and, selected automatically by publication
  * date (rule: src/lib/recency.ts), current publications and featured research notes. The lists steer it: work ids (DOI
  * or stable id from data/orcid/works.json), `notes/<name>`, or in `recentExclude` also `talks/<id>`. Priority entries
  * come first, in this order, and may be reviews, research data or introductions; they too are only shown while they are
@@ -177,7 +177,7 @@ export const projects: Project[] = [
     links: [
       { label: 'Digital book', href: 'https://linguistik.hispanistica.com' },
       { label: 'GitHub', href: 'https://github.com/FTacke/linguistik' },
-      { label: 'DOI (textbook)', href: doi('10.17192/openumr/598') },
+      { label: 'DOI (textbook)', href: doi('10.17192/openumr/598.2') },
       { label: 'DOI (code)', href: doi('10.5281/zenodo.19255666') }
     ] },
   { slug: 'games', name: 'Games.Hispanistica', card: 'A gamified extension of the digital textbook, translating linguistic concepts into interactive learning activities.', img: '/img/projects/games.jpg', group: 'teaching', href: p('games'),
