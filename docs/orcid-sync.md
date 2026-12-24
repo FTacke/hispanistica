@@ -116,7 +116,7 @@ Editorial files are never written by any script.
 ## Open access (Unpaywall)
 
 ```
-UNPAYWALL_EMAIL=name@example.org npm run oa:sync     # every work with a DOI; results younger than 30 days are reused
+UNPAYWALL_EMAIL=name@example.org npm run oa:sync     # every work with a DOI; results are reused for 30 days, «not found» for one
 npm run oa:sync -- --refresh                          # re-query everything
 ```
 
