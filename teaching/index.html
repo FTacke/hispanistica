@@ -25,7 +25,6 @@ was shortlisted for the <span lang="de">Hessischer Hochschulpreis für Exzellenz
     var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
     var current = function (el) { return el.getAttribute('data-from') <= today && today < el.getAttribute('data-until'); };
     document.querySelectorAll('[data-while]').forEach(function (el) { el.hidden = !current(el); });
-    document.querySelectorAll('[data-after]').forEach(function (el) { el.hidden = today < el.getAttribute('data-until'); });
     document.querySelectorAll('[data-updates]').forEach(function (block) {
       var list = block.querySelector('ul');
       var used = {};
