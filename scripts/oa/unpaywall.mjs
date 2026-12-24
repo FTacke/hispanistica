@@ -32,6 +32,8 @@ const TIMEOUT_MS = Number(process.env.UNPAYWALL_TIMEOUT_MS ?? 30000);
 const arg = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split('=')[1];
 const flag = (n) => process.argv.includes(`--${n}`);
 const MAX_AGE_DAYS = Number(arg('max-age') ?? 30);
+/** a DOI Unpaywall does not know yet is often one just published: it is asked again at every weekly run */
+const NOT_FOUND_AGE_DAYS = 1;
 /** after this many failed works in a row the service is considered unavailable */
 const GIVE_UP_AFTER = 3;
 const only = arg('only');
@@ -110,7 +112,8 @@ async function main() {
     const good = old && old.status !== 'error' ? old : null;
     const keep = () => { if (good) items[w.id] = good; };
     if (only && only !== w.id) { keep(); continue; }
-    if (!flag('refresh') && good && !olderThan(good.checkedAt, MAX_AGE_DAYS)) { keep(); reused++; continue; }
+    const maxAge = good?.status === 'not-found' ? Math.min(NOT_FOUND_AGE_DAYS, MAX_AGE_DAYS) : MAX_AGE_DAYS;
+    if (!flag('refresh') && good && !olderThan(good.checkedAt, maxAge)) { keep(); reused++; continue; }
     if (inARow >= GIVE_UP_AFTER) { keep(); skipped++; continue; }
     const r = await lookup(w.doi);
     if (r.status === 'error') {

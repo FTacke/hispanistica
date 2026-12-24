@@ -59,6 +59,18 @@ test('fresh results are not queried again', async (t) => {
   assert.equal(r.requests.length, 0);
 });
 
+test('a DOI Unpaywall did not know is asked again at the next weekly run, and found once it is listed', async (t) => {
+  const site = await site3(t);
+  await oa(t, site, (url) => (url.pathname.endsWith('a') ? [404, {}] : api()(url)));
+  const doc = await site.json(OUT);
+  Object.values(doc.items).forEach((i) => (i.checkedAt = daysAgo(2)));
+  await site.write(OUT, doc);
+  const r = await oa(t, site, api(['10.1000/a']));
+  assert.equal(r.requests.length, 1, 'only the unknown DOI');
+  assert.equal((await site.json(OUT)).items['10.1000/a'].is_oa, true);
+  assert.equal((await oa(t, site, api(['10.1000/a']))).requests.length, 0, 'repeating the run asks nothing');
+});
+
 test('unchanged results after 30 days do not rewrite a recently written file', async (t) => {
   const site = await stored(t, { days: 40, metaDays: 7 });
   const before = await site.text(OUT);
