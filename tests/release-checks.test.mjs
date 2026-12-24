@@ -19,7 +19,7 @@ async function built(t, extra = {}) {
     'astro.config.mjs': "export default { redirects: { '/games': '/projects/games/' } };\n",
     'src/content/notes/demo.md': '---\ntitle: "A made-up demonstration"\nillustrative: true\ndraft: true\n---\n',
     'dist/CNAME': 'hispanistica.com\n',
-    'dist/third-party-licenses.txt': '## vega - 1 (BSD-3-Clause)\n## vega-lite - 1 (BSD-3-Clause)\n## vega-embed - 1 (BSD-3-Clause)\n',
+    'dist/third-party-licenses.txt': '## vega - 1 (BSD-3-Clause)\n## vega-lite - 1 (BSD-3-Clause)\n## vega-embed - 1 (BSD-3-Clause)\n## fast-json-patch - 1 (MIT)\n## semver - 1 (ISC)\n',
     'dist/fonts/LICENSE.txt': 'SIL OPEN FONT LICENSE',
     'dist/robots.txt': 'User-agent: *\nAllow: /\n\nSitemap: https://hispanistica.com/sitemap-index.xml\n',
     'dist/sitemap-index.xml': '<sitemapindex><sitemap><loc>https://hispanistica.com/sitemap-0.xml</loc></sitemap></sitemapindex>',

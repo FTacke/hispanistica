@@ -236,7 +236,7 @@ if (talkPage && talks.length) {
 
 /* 7. licence notices: written by Vite for the bundled modules (astro.config.mjs), by hand for the fonts */
 const notices = texts.get('third-party-licenses.txt') ?? '';
-for (const name of ['vega', 'vega-lite', 'vega-embed']) if (!notices.includes(`## ${name} - `)) errors.push(`third-party-licenses.txt: no notice for ${name}`);
+for (const name of ['vega', 'vega-lite', 'vega-embed', 'fast-json-patch', 'semver']) if (!notices.includes(`## ${name} - `)) errors.push(`third-party-licenses.txt: no notice for ${name}`);
 if (!texts.get('fonts/LICENSE.txt')?.includes('SIL OPEN FONT LICENSE')) errors.push('fonts/LICENSE.txt: the font licence is missing');
 
 const summary = `release check: ${files.length} files, ${pages.size} pages, ${listed.length} publications, ${filterLinks} filter links; ${errors.length} error(s), ${warnings.length} warning(s)`;
