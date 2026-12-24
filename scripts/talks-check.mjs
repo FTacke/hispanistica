@@ -1,8 +1,9 @@
 /** Schema check of data/editorial/talks.json (used by check-data.mjs). Pure function. */
 const TYPES = ['keynote', 'plenary-talk', 'invited-talk', 'conference-talk', 'workshop-talk', 'lecture', 'talk'];
+const FIELDS = ['id', 'title', 'date', 'dateEnd', 'type', 'status', 'event', 'section', 'institution', 'location', 'mode', 'coSpeakers', 'recurrence', 'topics', 'projects', 'links']; // as in src/lib/talks.ts
 const STATUS = ['held', 'scheduled', 'cancelled'];
 const isDay = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s ?? '') && !Number.isNaN(Date.parse(`${s}T00:00:00Z`)) && new Date(`${s}T00:00:00Z`).toISOString().slice(0, 10) === s;
-const berlinDay = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+export const berlinDay = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 
 export function checkTalks(talks, themes, today = berlinDay(), projects = null) {
   const errors = [], warnings = [];
@@ -12,6 +13,7 @@ export function checkTalks(talks, themes, today = berlinDay(), projects = null) 
     if (!/^[a-z0-9-]+$/.test(t.id ?? '')) errors.push(`${at}: id must be lower case letters, digits and hyphens`);
     if (ids.has(t.id)) errors.push(`${at}: duplicate id`);
     ids.add(t.id);
+    for (const f of Object.keys(t)) if (!FIELDS.includes(f)) errors.push(`${at}: unknown field "${f}"`);
     for (const f of ['title', 'event']) if (typeof t[f] !== 'string' || !t[f]) errors.push(`${at}: no ${f}`);
     const title = String(t.title ?? '');
     if (/\*/.test(title.replace(/\*[^*\s](?:[^*]*[^*\s])?\*/g, ''))) errors.push(`${at}: unbalanced *italics* in the title`);

@@ -1,14 +1,14 @@
 {
-  "_readme": "Controlled topic vocabulary, shared by publications and talks. Order here is the display order. `area` is the research area (see src/data/site.ts) that links to the theme.",
+  "_readme": "Controlled topic vocabulary, shared by publications and talks. Order here is the display order. Which research line covers a topic is set in `areas` (src/data/site.ts).",
   "themes": [
-    { "id": "variation-standardization", "label": "Variation & Standardization", "area": "standardization-variation" },
+    { "id": "variation-standardization", "label": "Variation & Standardization" },
     { "id": "phonetics-phonology", "label": "Phonetics & Phonology" },
-    { "id": "digital-corpus", "label": "Digital & Corpus Linguistics", "area": "digital-corpus" },
-    { "id": "multilingualism-migration", "label": "Multilingualism & Migration", "area": "multilingualism-networks" },
-    { "id": "language-policy-minority", "label": "Language Policy, Ideologies & Minority Languages", "area": "diversity-policy" },
-    { "id": "language-space", "label": "Language & Space", "area": "diversity-policy" },
-    { "id": "historical-linguistics", "label": "Historical Linguistics", "area": "historical-comparative" },
-    { "id": "grammar-cognition-discourse", "label": "Grammar, Cognition & Discourse", "area": "construction-grammar" },
-    { "id": "linguistics-education", "label": "Linguistics & Education", "area": "teaching" }
+    { "id": "digital-corpus", "label": "Digital & Corpus Linguistics" },
+    { "id": "multilingualism-migration", "label": "Multilingualism & Migration" },
+    { "id": "language-policy-minority", "label": "Language Policy, Ideologies & Minority Languages" },
+    { "id": "language-space", "label": "Language & Space" },
+    { "id": "historical-linguistics", "label": "Historical Linguistics" },
+    { "id": "grammar-cognition-discourse", "label": "Grammar, Cognition & Discourse" },
+    { "id": "linguistics-education", "label": "Linguistics & Education" }
   ]
 }

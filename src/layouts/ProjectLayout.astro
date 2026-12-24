@@ -10,10 +10,11 @@ import Banner from '../components/Banner.astro';
 import PubEntry from '../components/PubEntry.astro';
 import TalkEntry from '../components/TalkEntry.astro';
 import NoteEntry from '../components/NoteEntry.astro';
-import { talksByProject, talksUrl } from '../data/talks';
-import { projectBySlug } from '../data/site';
-import { byProject, newestFirst, pubsUrl } from '../data/publications';
-import { getNotes, notesUrl } from '../lib/notes';
+import { talksByProject } from '../data/talks';
+import { projectBySlug, projectSlugs } from '../data/site';
+import { byProject, newestFirst } from '../data/publications';
+import { getNotes } from '../lib/notes';
+import { filterUrl } from '../lib/filter-url';
 import { berlinDay } from '../lib/recency';
 
 interface Props {
@@ -27,6 +28,7 @@ interface Props {
   subtitle?: string;
 }
 const { slug, title, description, logos, pubHeading = 'Publications', subtitle } = Astro.props;
+if (!projectSlugs.includes(slug)) throw new Error(`Project page "${slug}": no entry with this slug in the registry (src/data/site.ts)`);
 // what this page shows of the assigned work (registry); the assignments themselves are not touched
 const shows = projectBySlug(slug)?.related ?? {};
 const shown = (logos ?? [slug]).map((s) => projectBySlug(s)).filter((x): x is NonNullable<typeof x> => Boolean(x));
@@ -64,7 +66,7 @@ const talkHeading = pubHeading.startsWith('Related') ? 'Related talks' : 'Talks'
               <ol class="pubs pubs--list">
                 {notes.map((n) => <NoteEntry note={n} today={today} />)}
               </ol>
-              <p class="more-line"><a href={notesUrl({ project: slug })}>Show in the research note list →</a></p>
+              <p class="more-line"><a href={filterUrl('/notes/', { project: slug })}>Show in the research note list →</a></p>
             </Fragment>
           )}
           {pubs.length > 0 && (
@@ -73,7 +75,7 @@ const talkHeading = pubHeading.startsWith('Related') ? 'Related talks' : 'Talks'
               <ol class="pubs pubs--list">
                 {pubs.map((p) => <PubEntry pub={p} />)}
               </ol>
-              <p class="more-line"><a href={pubsUrl({ project: slug })}>Show in the publication list →</a></p>
+              <p class="more-line"><a href={filterUrl('/publications/', { project: slug })}>Show in the publication list →</a></p>
             </Fragment>
           )}
           {talkList.length > 0 && (
@@ -82,7 +84,7 @@ const talkHeading = pubHeading.startsWith('Related') ? 'Related talks' : 'Talks'
               <ol class="pubs pubs--list">
                 {talkList.map((t) => <TalkEntry talk={t} today={today} withYear />)}
               </ol>
-              <p class="more-line"><a href={talksUrl({ project: slug })}>Show in the talk list →</a></p>
+              <p class="more-line"><a href={filterUrl('/talks/', { project: slug })}>Show in the talk list →</a></p>
             </Fragment>
           )}
         </section>

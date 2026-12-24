@@ -1,20 +1,24 @@
 /**
  * Consistency check of the snapshot, the editorial layers and every reference to them:  npm run data:check
  * Offline; run after every sync and before every release.
- * Errors (exit 1): invalid snapshot, references that would silently vanish on the site (unknown work ids, topic ids or
- * project slugs in curation, oa-manual, src/data/site.ts and research note front matter).
+ * Errors (exit 1): invalid snapshot, references that would silently vanish on the site (unknown work ids, topic ids,
+ * project slugs or research packages in curation, oa-manual, src/data/site.ts and note front matter), misspelled fields
+ * and keys given twice in the hand-kept files, future-dated notes.
  * Warnings (exit 0): works without topic (still listed on the site), open-access points to review.
  */
-import { ROOT, readJson, jobSummary } from './orcid/io.mjs';
+import { existsSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
+import { ROOT, readJson, duplicateKeys, jobSummary } from './orcid/io.mjs';
 import { readSite, readNotes, asList } from './orcid/site-refs.mjs';
 import { TYPE_LABELS, normalizeDoi } from './orcid/model.mjs';
-import { checkTalks } from './talks-check.mjs';
+import { berlinDay, checkTalks } from './talks-check.mjs';
 
 const errors = [], warnings = [];
 const load = async (path, required = true) => {
   try {
     const doc = await readJson(`${ROOT}/${path}`);
     if (!doc && required) errors.push(`${path}: missing or empty`);
+    if (doc && path.startsWith('data/editorial/')) for (const k of duplicateKeys(await readFile(`${ROOT}/${path}`, 'utf8'))) errors.push(`${path}: "${k}" is given twice; only the last entry would count`);
     return doc;
   } catch (e) { errors.push(e.message); return null; }
 };
@@ -55,7 +59,6 @@ const themes = new Set(themeList.map((t) => t.id));
 if (themes.size !== themeList.length) errors.push('themes.json: duplicate topic ids');
 for (const t of themeList) {
   if (!t.id || !t.label) errors.push('themes.json: every topic needs id and label');
-  if (t.area && !site.areaIds.has(t.area) && !site.navIds.has(t.area)) warnings.push(`themes.json: topic "${t.id}" names the unknown area "${t.area}"`);
 }
 const topic = (t, where) => { if (!themes.has(t)) errors.push(`${where}: unknown topic "${t}"`); };
 const project = (s, where) => { if (!site.slugs.has(s)) errors.push(`${where}: unknown project "${s}"`); };
@@ -67,7 +70,9 @@ const known = (id, where, label) => {
   const hit = title && works.find((w) => String(w.title).startsWith(title));
   errors.push(`${where}: "${id}" is not in the ORCID snapshot${label ? ` (${label})` : ''}${hit ? `; looks like ${hit.id}: rename the key` : ''}`);
 };
+const fields = (entry, allowed, where) => { for (const f of Object.keys(entry)) if (!allowed.includes(f)) errors.push(`${where}: unknown field "${f}"`); };
 for (const [id, c] of Object.entries(cur.items ?? {})) {
+  fields(c, ['_label', 'themes', 'projects', 'links', 'published'], `curation ${id}`);
   known(id, 'curation', c._label);
   for (const f of ['themes', 'projects', 'links']) if (c[f] !== undefined && !Array.isArray(c[f])) errors.push(`curation: "${f}" of ${id} is not a list`);
   asList(c.themes).forEach((t) => topic(t, `curation ${id}`));
@@ -78,6 +83,7 @@ for (const [id, c] of Object.entries(cur.items ?? {})) {
 const OA_STATUS = ['open', 'closed', 'unknown'], VERSIONS = [null, 'publishedVersion', 'acceptedVersion', 'submittedVersion'];
 for (const [id, m] of Object.entries(man.items ?? {})) {
   known(id, 'oa-manual', m._label);
+  fields(m, ['_label', 'status', 'version', 'license', 'landingPage', 'pdf', 'host', 'basis', 'verified', 'override'], `oa-manual ${id}`);
   if (!OA_STATUS.includes(m.status)) errors.push(`oa-manual: status of ${id} must be one of ${OA_STATUS.join(', ')}`);
   if (!VERSIONS.includes(m.version ?? null)) errors.push(`oa-manual: unknown version "${m.version}" on ${id}`);
   if (m.verified && !/^\d{4}-\d{2}-\d{2}$/.test(m.verified)) errors.push(`oa-manual: "verified" of ${id} must be null or a date (YYYY-MM-DD)`);
@@ -93,6 +99,10 @@ for (const n of notes) {
   if (!n.data) { errors.push(`${where}: no front matter`); continue; }
   asList(n.data.themes).forEach((t) => topic(t, where));
   asList(n.data.projects).forEach((s) => project(s, where));
+  const pack = n.data.package;
+  if (pack && !existsSync(`${ROOT}/src/data/research-notes/${pack}/note.json`)) errors.push(`${where}: unknown package "${pack}" (npm run note:import)`);
+  // lists and project pages show a published entry at once, whatever its date says
+  if (!n.data.draft && !n.data.illustrative && String(n.data.date ?? '').slice(0, 10) > berlinDay()) errors.push(`${where}: "date" lies in the future; it is the day of publication (keep draft: true until then)`);
 }
 
 /* talks */
@@ -100,6 +110,8 @@ const talks = (await load('data/editorial/talks.json', false))?.talks ?? [];
 const talkReport = checkTalks(talks, themes, undefined, site.slugs);
 errors.push(...talkReport.errors);
 warnings.push(...talkReport.warnings);
+const steerable = new Set([...notes.map((n) => `notes/${n.slug}`), ...talks.map((t) => `talks/${t.id}`)]);
+for (const id of site.recentIds) if (!site.recentWorks.includes(id) && !steerable.has(id)) errors.push(`src/data/site.ts: "recentPriority"/"recentExclude" refers to unknown entry "${id}"`);
 
 /* review hints */
 for (const id of Object.keys(up.items ?? {})) if (!ids.has(id)) warnings.push(`unpaywall: stale entry ${id} (removed by the next oa:sync)`);
@@ -122,6 +134,7 @@ errors.forEach((e) => console.error('ERROR:', e));
 await jobSummary([
   '## Data check',
   errors.length ? `**Failed with ${errors.length} error(s):**` : `OK (${works.length} works, ${noTheme.length} without topic).`,
-  ...errors.map((e) => `- ${e}`)
+  ...errors.map((e) => `- ${e}`),
+  ...talkReport.warnings.map((w) => `- To do: ${w}`)
 ].join('\n'));
 process.exitCode = errors.length ? 1 : 0;

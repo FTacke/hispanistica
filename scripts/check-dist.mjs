@@ -9,6 +9,7 @@
  *  4. noindex only where intended; title present; canonical, robots.txt and sitemap consistent if present
  *  5. the publication list is complete and every filter link names existing types, topics and projects
  */
+import { REQUIRED } from './published-pages.mjs';
 import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { resolve, relative, basename, extname } from 'node:path';
@@ -18,11 +19,7 @@ import { TYPE_LABELS } from './orcid/model.mjs';
 
 const DOMAIN = 'hispanistica.com';
 const ORIGIN = `https://${DOMAIN}`;
-/** pages of the previous site (all must survive) and the pages the relaunch must not lose */
-const REQUIRED = [
-  '/', '/impressum/', '/projects/corapan/', '/projects/marele/', '/projects/promat/', '/projects/linguistik/', '/projects/games/',
-  '/datenschutz/', '/research/', '/talks/', '/teaching/', '/projects/', '/publications/', '/notes/'
-];
+/** published addresses: never removed without a redirect; add every new page and research note here */
 const REQUIRED_REDIRECTS = { '/projects/corapan-pilot': '/projects/corapan/', '/approach': '/research/' };
 const NOINDEX_ALLOWED = ['/datenschutz/', '/404.html'];
 /** the author's public address and the university contact named in the Impressum */
@@ -123,7 +120,7 @@ for (const [file, text] of texts) {
 /* 3. internal content */
 for (const [file, text] of texts) {
   const scan = text.replace(/\/(assets|_astro)\/[^"'()\s<>]+/g, ''); // hashed asset names are random
-  const prose = scan.replace(/<pre class="bibtex"[\s\S]*?<\/pre>/g, '').replace(/https?:\/\/[^\s"'<>]+/g, '');
+  const prose = scan.replace(/<pre class="bibtex"[\s\S]*?<\/pre>/g, '').replace(/(?:https?:\/\/|\bdoi:)[^\s"'<>]+/g, '');
   for (const [pattern, label, proseOnly] of PATTERNS) {
     const subject = proseOnly ? prose : scan;
     const m = pattern.exec(subject);
@@ -144,7 +141,10 @@ for (const [route, p] of pages) {
   if (!title) errors.push(`${p.file}: no <title>`);
   else if (!p.noindex) titles.set(title, [...(titles.get(title) ?? []), route]);
   const meta = tags(p.html, 'meta');
-  if (!p.noindex && !meta.find((m) => m.name === 'description')?.content) warnings.push(`${p.file}: no meta description`);
+  if (!p.noindex && !meta.find((m) => m.name === 'description')?.content) errors.push(`${p.file}: no meta description`);
+  const h1 = tags(p.html, 'h1').length;
+  if (h1 !== 1) errors.push(`${p.file}: ${h1} h1 headings, expected exactly one`);
+  for (const img of tags(p.html, 'img')) if (img.alt === undefined) errors.push(`${p.file}: image ${img.src} has no alt attribute`);
   const canonical = tags(p.html, 'link').find((l) => l.rel === 'canonical')?.href;
   const ogUrl = meta.find((m) => m.property === 'og:url')?.content;
   for (const [label, url] of [['canonical', canonical], ['og:url', ogUrl]]) {
@@ -185,7 +185,7 @@ for (const [file, text] of texts) {
   }
 }
 
-/* 5. publications */
+/* 5. publications, and the filter links to all three lists */
 const site = await readSite(ROOT);
 errors.push(...site.problems);
 const themes = new Set(((await readJson(`${ROOT}/data/editorial/themes.json`))?.themes ?? []).map((t) => t.id));
@@ -197,14 +197,17 @@ if (list) {
   for (const li of listed) for (const t of (li['data-themes'] ?? '').split(' ').filter(Boolean)) if (!themes.has(t)) errors.push(`publications page: unknown topic "${t}" on ${li.id}`);
 }
 const talkItems = tags(pages.get('/talks/')?.html ?? '', 'li').filter((li) => /(^|\s)talk(\s|$)/.test(li.class ?? ''));
+const noteItems = tags(pages.get('/notes/')?.html ?? '', 'li').filter((li) => li['data-projects'] !== undefined);
+const lists = { publications: [listed, 'publication'], talks: [talkItems, 'talk'], notes: [noteItems, 'research note'] };
 let filterLinks = 0;
 for (const p of pages.values()) {
   for (const { href } of tags(p.html, 'a')) {
     if (!href) continue;
     let url;
     try { url = new URL(href, `${ORIGIN}${routeOf(p.file)}`); } catch { continue; }
-    if (url.hostname !== DOMAIN || !/^\/(publications|talks)\/?$/.test(url.pathname) || !url.search) continue;
-    const onTalks = url.pathname.startsWith('/talks');
+    const target = url.hostname === DOMAIN && url.search && lists[/^\/(\w+)\/?$/.exec(url.pathname)?.[1]];
+    if (!target) continue;
+    const [entries, noun] = target;
     filterLinks++;
     const q = url.searchParams, at = `${p.file}: link ${href}`;
     const topics = (q.get('topic') ?? q.get('theme') ?? '').split(',').filter(Boolean);
@@ -215,9 +218,8 @@ for (const p of pages.values()) {
     if (project && !site.slugs.has(project)) { errors.push(`${at}: unknown project "${project}"`); ok = false; }
     for (const key of q.keys()) if (!['topic', 'theme', 'type', 'project'].includes(key)) warnings.push(`${at}: unknown parameter "${key}"`);
     const has = (li, attr, value) => (li[attr] ?? '').split(' ').includes(value);
-    const entries = onTalks ? talkItems : listed;
     if (ok && entries.length && !entries.some((li) => (!type || li['data-type'] === type) && (!topics.length || topics.some((t) => has(li, 'data-themes', t))) && (!project || has(li, 'data-projects', project))))
-      warnings.push(`${at}: the filter matches no ${onTalks ? 'talk' : 'publication'}`);
+      warnings.push(`${at}: the filter matches no ${noun}`);
   }
 }
 

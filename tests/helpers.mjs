@@ -41,7 +41,7 @@ export async function tempSite(t, files = {}) {
   };
   const defaults = {
     'src/data/site.ts': SITE_TS,
-    'data/editorial/themes.json': { themes: [{ id: 'topic-a', label: 'Topic A', area: 'area-one' }, { id: 'topic-b', label: 'Topic B', area: 'area-one' }] },
+    'data/editorial/themes.json': { themes: [{ id: 'topic-a', label: 'Topic A' }, { id: 'topic-b', label: 'Topic B' }] },
     'data/editorial/curation.json': { items: {} },
     'data/editorial/oa-manual.json': { items: {} }
   };
