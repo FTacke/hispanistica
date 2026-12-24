@@ -3,7 +3,8 @@
  * Offline; run after every sync and before every release.
  * Errors (exit 1): invalid snapshot, references that would silently vanish on the site (unknown work ids, topic ids,
  * project slugs or research packages in curation, oa-manual, src/data/site.ts and note front matter), misspelled fields
- * and keys given twice in the hand-kept files, future-dated notes.
+ * keys given twice in the hand-kept files, future-dated notes, and research packages that were edited by hand or do not fit the
+ * figure loader and the installed Vega libraries (research-notes/integrity.mjs).
  * Warnings (exit 0): works without topic (still listed on the site), open-access points to review.
  */
 import { existsSync } from 'node:fs';
@@ -12,6 +13,7 @@ import { ROOT, readJson, duplicateKeys, jobSummary } from './orcid/io.mjs';
 import { readSite, readNotes, asList } from './orcid/site-refs.mjs';
 import { TYPE_LABELS, normalizeDoi } from './orcid/model.mjs';
 import { berlinDay, checkTalks } from './talks-check.mjs';
+import { packageProblems } from './research-notes/integrity.mjs';
 
 const errors = [], warnings = [];
 const load = async (path, required = true) => {
@@ -104,6 +106,7 @@ for (const n of notes) {
   // lists and project pages show a published entry at once, whatever its date says
   if (!n.data.draft && !n.data.illustrative && String(n.data.date ?? '').slice(0, 10) > berlinDay()) errors.push(`${where}: "date" lies in the future; it is the day of publication (keep draft: true until then)`);
 }
+errors.push(...await packageProblems(ROOT));
 
 /* talks */
 const talks = (await load('data/editorial/talks.json', false))?.talks ?? [];
