@@ -42,7 +42,7 @@ npm run orcid:sync -- --force           # accept a result in which works have di
 * **Work groups:** ORCID groups several versions of one work (e.g. the own entry and a Crossref entry). The preferred
   version is the one with the highest `display-index`; the other versions stay attached as `orcid.otherVersions` and
   never overwrite it.
-* **Types:** the native ORCID work type is authoritative (`book-review` → Review, `journal-article` → Journal article,
+* **Types:** the native ORCID work type is authoritative (`book-review` → Book review, `journal-article` → Journal article,
   `book-chapter` → Chapter, `data-set` → Research data, `journal-issue` → Edited volume). The BibTeX type is not used
   (reviews are exported as `@article`). Only for ORCID `book` the contributor roles decide between monograph and edited
   volume; this is recorded as `typeSource`.

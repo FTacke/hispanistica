@@ -49,11 +49,11 @@ export interface Publication {
 }
 
 export const typeLabels: Record<PubType, string> = {
-  monograph: 'Monograph', edited: 'Edited volume', article: 'Journal article', chapter: 'Chapter', review: 'Review',
+  monograph: 'Monograph', edited: 'Edited volume', article: 'Journal article', chapter: 'Chapter', review: 'Book review',
   dataset: 'Research data', conference: 'Conference contribution', report: 'Report', preprint: 'Preprint', resource: 'Online resource', other: 'Other'
 };
 export const typePlural: Record<PubType, string> = {
-  monograph: 'Monographs', edited: 'Edited volumes', article: 'Articles', chapter: 'Chapters', review: 'Reviews',
+  monograph: 'Monographs', edited: 'Edited volumes', article: 'Articles', chapter: 'Chapters', review: 'Book reviews',
   dataset: 'Research data', conference: 'Conference contributions', report: 'Reports', preprint: 'Preprints', resource: 'Online resources', other: 'Other'
 };
 /** Display order of the type facet. */

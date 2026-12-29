@@ -46,7 +46,7 @@ export const TYPE_LABELS = {
   edited: 'Edited volume',
   article: 'Journal article',
   chapter: 'Chapter',
-  review: 'Review',
+  review: 'Book review',
   dataset: 'Research data',
   conference: 'Conference contribution',
   report: 'Report',
