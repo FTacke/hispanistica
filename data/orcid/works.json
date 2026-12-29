@@ -2,9 +2,9 @@
  "meta": {
   "orcid": "0000-0002-6716-7839",
   "api": "ORCID Public API v3.0 (anonymous)",
-  "source": "stored raw responses",
-  "fetchedAt": "2026-12-22T12:25:04.669Z",
-  "orcidLastModified": 1797942186972,
+  "source": "live",
+  "fetchedAt": "2026-12-29T15:01:27.343Z",
+  "orcidLastModified": 1798556204007,
   "groups": 66,
   "works": 66,
   "counts": {
@@ -24,7 +24,7 @@
    "type": "review",
    "typeSource": "orcid-native",
    "orcidType": "book-review",
-   "title": "Reseña de Sinner, Carsten; Pla Colomer, Francisco Pedro y Valman, Giselle (eds.). 2026. Contradicciones, incoherencias y paradojas en la fonética y fonología del español. Madrid: Iberoamericana Vervuert.",
+   "title": "Review of Sinner, Carsten; Pla Colomer, Francisco Pedro y Valman, Giselle (eds.). 2026. Contradicciones, incoherencias y paradojas en la fonética y fonología del español. Madrid: Iberoamericana Vervuert.",
    "authors": [
     "Tacke, Felix"
    ],
@@ -45,14 +45,14 @@
    "url": "https://infoling.org/informacion/Review582.html",
    "language": null,
    "note": "Also published in Infoling 11.37 (2026): https://infoling.org/informacion/Review582.html",
-   "bibtex": "@article{tacke2026-rez-sinner,\n  author  = {Tacke, Felix},\n  title   = {{Reseña de Sinner, Carsten; Pla Colomer,\n              Francisco Pedro y Valman, Giselle (eds.).\n              2026. Contradicciones, incoherencias y paradojas\n              en la fonética y fonología del español.\n              Madrid: Iberoamericana Vervuert.}},\n  year    = {2026},\n  journal = {Estudios de Lingüística del Español},\n  volume  = {51},\n  number  = {2},\n  doi     = {10.36950/elies.2026.51.2.11},\n  note    = {Also published in Infoling 11.37 (2026):\n             https://infoling.org/informacion/Review582.html}\n}",
+   "bibtex": "@article{tacke2026-rez-sinner,\n  author  = {Tacke, Felix},\n  title   = {{Review of Sinner, Carsten; Pla Colomer,\n              Francisco Pedro y Valman, Giselle (eds.).\n              2026. Contradicciones, incoherencias y paradojas\n              en la fonética y fonología del español.\n              Madrid: Iberoamericana Vervuert.}},\n  year    = {2026},\n  journal = {Estudios de Lingüística del Español},\n  volume  = {51},\n  number  = {2},\n  doi     = {10.36950/elies.2026.51.2.11},\n  note    = {Also published in Infoling 11.37 (2026):\n             https://infoling.org/informacion/Review582.html}\n}",
    "bibtexKey": "tacke2026-rez-sinner",
    "bibtexType": "article",
    "orcid": {
     "putCode": 237449761,
     "source": "Felix Tacke",
     "displayIndex": 10,
-    "lastModified": 1797942016455,
+    "lastModified": 1798556005330,
     "externalIds": [
      "doi:10.36950/elies.2026.51.2.11",
      "uri:https://infoling.org/informacion/Review582.html"
@@ -68,7 +68,7 @@
     ]
    },
    "issues": [
-    "title-differs:orcid=Rezension zu Sinner, Carsten/Pla Colomer, Francisco Pedro/Valman, Giselle (eds.): Contradicciones, incoherencias y paradojas en la fonética y fonología del español. Madrid/Frankfurt am Main: Iberoamericana/Vervuert, 2026.;bibtex=Reseña de Sinner, Carsten; Pla Colomer, Francisco Pedro y Valman, Giselle (eds.). 2026. Contradicciones, incoherencias y paradojas en la fonética y fonología del español. Madrid: Iberoamericana Vervuert.",
+    "title-differs:orcid=Review of Sinner, Carsten/Pla Colomer, Francisco Pedro/Valman, Giselle (eds.): Contradicciones, incoherencias y paradojas en la fonética y fonología del español. Madrid/Frankfurt am Main: Iberoamericana/Vervuert, 2026.;bibtex=Review of Sinner, Carsten; Pla Colomer, Francisco Pedro y Valman, Giselle (eds.). 2026. Contradicciones, incoherencias y paradojas en la fonética y fonología del español. Madrid: Iberoamericana Vervuert.",
     "other-version-differs-in-type"
    ]
   },
@@ -79,7 +79,7 @@
    "type": "review",
    "typeSource": "orcid-native",
    "orcidType": "book-review",
-   "title": "Rezension zu Große, Sybille (2026): Sprachnorm und Sprachnormierung im Französischen. Berlin/Boston: De Gruyter (Romanistische Arbeitshefte 69).",
+   "title": "Review of Große, Sybille (2026): Sprachnorm und Sprachnormierung im Französischen. Berlin/Boston: De Gruyter (Romanistische Arbeitshefte 69).",
    "authors": [
     "Tacke, Felix"
    ],
@@ -101,14 +101,14 @@
    "url": "https://doi.org/10.17118/11143/25719",
    "language": null,
    "note": "Rezension; Open Access",
-   "bibtex": "@article{tacke2026-rez-grosse,\n  author  = {Tacke, Felix},\n  title   = {{Rezension zu Große, Sybille (2026):\n              Sprachnorm und Sprachnormierung im Französischen.\n              Berlin/Boston: De Gruyter\n              (Romanistische Arbeitshefte 69).}},\n  year    = {2026},\n  month   = nov,\n  date    = {2026-11-15},\n  journal = {{Circula. Revue d’idéologies linguistiques}},\n  number  = {24},\n  pages   = {148--155},\n  doi     = {10.17118/11143/25719},\n  url     = {https://doi.org/10.17118/11143/25719},\n  note    = {Rezension; Open Access}\n}",
+   "bibtex": "@article{tacke2026-rez-grosse,\n  author  = {Tacke, Felix},\n  title   = {{Review of Große, Sybille (2026):\n              Sprachnorm und Sprachnormierung im Französischen.\n              Berlin/Boston: De Gruyter\n              (Romanistische Arbeitshefte 69).}},\n  year    = {2026},\n  month   = nov,\n  date    = {2026-11-15},\n  journal = {{Circula. Revue d’idéologies linguistiques}},\n  number  = {24},\n  pages   = {148--155},\n  doi     = {10.17118/11143/25719},\n  url     = {https://doi.org/10.17118/11143/25719},\n  note    = {Rezension; Open Access}\n}",
    "bibtexKey": "tacke2026-rez-grosse",
    "bibtexType": "article",
    "orcid": {
     "putCode": 237450006,
     "source": "Felix Tacke",
     "displayIndex": 2,
-    "lastModified": 1797942186972,
+    "lastModified": 1798556015830,
     "externalIds": [
      "doi:10.17118/11143/25719"
     ],
@@ -898,7 +898,7 @@
    "type": "review",
    "typeSource": "orcid-native",
    "orcidType": "book-review",
-   "title": "Rezension zu Gilles Col/Charlotte Danino/Stéphane Bikialo (Hg.): Polysémie, usages et fonctions de »voilà« (Beihefte zur Zeitschrift für romanische Philologie, 427). Berlin/Boston: De Gruyter 2020.",
+   "title": "Review of Gilles Col/Charlotte Danino/Stéphane Bikialo (Hg.): Polysémie, usages et fonctions de »voilà« (Beihefte zur Zeitschrift für romanische Philologie, 427). Berlin/Boston: De Gruyter 2020.",
    "authors": [
     "Tacke, Felix"
    ],
@@ -917,14 +917,14 @@
    "url": "https://doi.org/10.3196/003581223836755958",
    "language": null,
    "note": "Rezension",
-   "bibtex": "@article{tacke2023-rez-col-danino-bikialo,title={{Rezension zu Gilles Col/Charlotte Danino/Stéphane Bikialo (Hg.): Polysémie, usages et fonctions de »voilà« (Beihefte zur Zeitschrift für romanische Philologie, 427). Berlin/Boston: De Gruyter 2020.}},author={Tacke, Felix},year={2023},journal={{Romanische Forschungen}},volume={135},number={2},pages={82--86},doi={10.3196/003581223836755958},url={https://doi.org/10.3196/003581223836755958},note={Rezension}}",
+   "bibtex": "@article{tacke2023-rez-col-danino-bikialo,title={{Review of Gilles Col/Charlotte Danino/Stéphane Bikialo (Hg.): Polysémie, usages et fonctions de »voilà« (Beihefte zur Zeitschrift für romanische Philologie, 427). Berlin/Boston: De Gruyter 2020.}},author={Tacke, Felix},year={2023},journal={{Romanische Forschungen}},volume={135},number={2},pages={82--86},doi={10.3196/003581223836755958},url={https://doi.org/10.3196/003581223836755958},note={Rezension}}",
    "bibtexKey": "tacke2023-rez-col-danino-bikialo",
    "bibtexType": "article",
    "orcid": {
     "putCode": 237449957,
     "source": "Felix Tacke",
     "displayIndex": 0,
-    "lastModified": 1797849834791,
+    "lastModified": 1798556069817,
     "externalIds": [
      "doi:10.3196/003581223836755958"
     ],
@@ -939,7 +939,7 @@
    "type": "review",
    "typeSource": "orcid-native",
    "orcidType": "book-review",
-   "title": "Rezension zu Marc Chalier: Les normes de prononciation du français. Une étude perceptive panfrancophone (Beihefte zur Zeitschrift für romanische Philologie, 454). Berlin/Boston: De Gruyter 2021.",
+   "title": "Review of Marc Chalier: Les normes de prononciation du français. Une étude perceptive panfrancophone (Beihefte zur Zeitschrift für romanische Philologie, 454). Berlin/Boston: De Gruyter 2021.",
    "authors": [
     "Tacke, Felix"
    ],
@@ -958,14 +958,14 @@
    "url": "https://doi.org/10.3196/003581223837059248",
    "language": null,
    "note": "Rezension",
-   "bibtex": "@article{tacke2023-rez-chalier,title={{Rezension zu Marc Chalier: Les normes de prononciation du français. Une étude perceptive panfrancophone (Beihefte zur Zeitschrift für romanische Philologie, 454). Berlin/Boston: De Gruyter 2021.}},author={Tacke, Felix},year={2023},journal={{Romanische Forschungen}},volume={135},number={2},pages={210--215},doi={10.3196/003581223837059248},url={https://doi.org/10.3196/003581223837059248},note={Rezension}}",
+   "bibtex": "@article{tacke2023-rez-chalier,title={{Review of Marc Chalier: Les normes de prononciation du français. Une étude perceptive panfrancophone (Beihefte zur Zeitschrift für romanische Philologie, 454). Berlin/Boston: De Gruyter 2021.}},author={Tacke, Felix},year={2023},journal={{Romanische Forschungen}},volume={135},number={2},pages={210--215},doi={10.3196/003581223837059248},url={https://doi.org/10.3196/003581223837059248},note={Rezension}}",
    "bibtexKey": "tacke2023-rez-chalier",
    "bibtexType": "article",
    "orcid": {
     "putCode": 237449970,
     "source": "Felix Tacke",
     "displayIndex": 0,
-    "lastModified": 1797849841967,
+    "lastModified": 1798555982371,
     "externalIds": [
      "doi:10.3196/003581223837059248"
     ],
@@ -1186,7 +1186,7 @@
    "type": "review",
    "typeSource": "orcid-native",
    "orcidType": "book-review",
-   "title": "Rezension zu Benjamin Peter: L’Andalú – Sprache, Dialekt oder lokale Mundart? Zur diskursiven Konstruktion des Andalusischen (Beihefte zur Zeitschrift für romanische Philologie, 444). Berlin/Boston: De Gruyter.",
+   "title": "Review of Benjamin Peter: L’Andalú – Sprache, Dialekt oder lokale Mundart? Zur diskursiven Konstruktion des Andalusischen (Beihefte zur Zeitschrift für romanische Philologie, 444). Berlin/Boston: De Gruyter.",
    "authors": [
     "Tacke, Felix"
    ],
@@ -1205,14 +1205,14 @@
    "url": "https://doi.org/10.1515/soci-2021-0017",
    "language": null,
    "note": "Rezension",
-   "bibtex": "@article{tacke2021-rez-peter,title={{Rezension zu Benjamin Peter: L’Andalú – Sprache, Dialekt oder lokale Mundart? Zur diskursiven Konstruktion des Andalusischen (Beihefte zur Zeitschrift für romanische Philologie, 444). Berlin/Boston: De Gruyter.}},author={Tacke, Felix},year={2021},journal={{Sociolinguistica}},volume={35},pages={292--297},doi={10.1515/soci-2021-0017},url={https://doi.org/10.1515/soci-2021-0017},note={Rezension}}",
+   "bibtex": "@article{tacke2021-rez-peter,title={{Review of Benjamin Peter: L’Andalú – Sprache, Dialekt oder lokale Mundart? Zur diskursiven Konstruktion des Andalusischen (Beihefte zur Zeitschrift für romanische Philologie, 444). Berlin/Boston: De Gruyter.}},author={Tacke, Felix},year={2021},journal={{Sociolinguistica}},volume={35},pages={292--297},doi={10.1515/soci-2021-0017},url={https://doi.org/10.1515/soci-2021-0017},note={Rezension}}",
    "bibtexKey": "tacke2021-rez-peter",
    "bibtexType": "article",
    "orcid": {
     "putCode": 237449959,
     "source": "Felix Tacke",
     "displayIndex": 0,
-    "lastModified": 1797849854078,
+    "lastModified": 1798556089806,
     "externalIds": [
      "doi:10.1515/soci-2021-0017"
     ],
@@ -1227,7 +1227,7 @@
    "type": "review",
    "typeSource": "orcid-native",
    "orcidType": "book-review",
-   "title": "Rezension zu Luis Andrade Ciudad/Álvaro Ezcurra Rivero/Carlos Garatea Grau (Hg.): Léxico y contacto de lenguas en los Andes (Historia y contacto en textos indorrománicos, 1). Berlin et al.: Peter Lang 2019.",
+   "title": "Review of Luis Andrade Ciudad/Álvaro Ezcurra Rivero/Carlos Garatea Grau (Hg.): Léxico y contacto de lenguas en los Andes (Historia y contacto en textos indorrománicos, 1). Berlin et al.: Peter Lang 2019.",
    "authors": [
     "Tacke, Felix"
    ],
@@ -1246,14 +1246,14 @@
    "url": "https://doi.org/10.3196/003581221833406239",
    "language": null,
    "note": "Rezension",
-   "bibtex": "@article{tacke2021-rez-andrade-ciudad,title={{Rezension zu Luis Andrade Ciudad/Álvaro Ezcurra Rivero/Carlos Garatea Grau (Hg.): Léxico y contacto de lenguas en los Andes (Historia y contacto en textos indorrománicos, 1). Berlin et al.: Peter Lang 2019.}},author={Tacke, Felix},year={2021},journal={{Romanische Forschungen}},volume={133},pages={408--410},doi={10.3196/003581221833406239},url={https://doi.org/10.3196/003581221833406239},note={Rezension}}",
+   "bibtex": "@article{tacke2021-rez-andrade-ciudad,title={{Review of Luis Andrade Ciudad/Álvaro Ezcurra Rivero/Carlos Garatea Grau (Hg.): Léxico y contacto de lenguas en los Andes (Historia y contacto en textos indorrománicos, 1). Berlin et al.: Peter Lang 2019.}},author={Tacke, Felix},year={2021},journal={{Romanische Forschungen}},volume={133},pages={408--410},doi={10.3196/003581221833406239},url={https://doi.org/10.3196/003581221833406239},note={Rezension}}",
    "bibtexKey": "tacke2021-rez-andrade-ciudad",
    "bibtexType": "article",
    "orcid": {
     "putCode": 237449956,
     "source": "Felix Tacke",
     "displayIndex": 0,
-    "lastModified": 1797849779516,
+    "lastModified": 1798555966008,
     "externalIds": [
      "doi:10.3196/003581221833406239"
     ],
@@ -1268,7 +1268,7 @@
    "type": "review",
    "typeSource": "orcid-native",
    "orcidType": "book-review",
-   "title": "Rezension zu Ursula Reutner (Hg.): Manuel des francophonies (Manuals of Romance Linguistics, 22). Berlin/Boston: De Gruyter 2017.",
+   "title": "Review of Ursula Reutner (Hg.): Manuel des francophonies (Manuals of Romance Linguistics, 22). Berlin/Boston: De Gruyter 2017.",
    "authors": [
     "Tacke, Felix"
    ],
@@ -1287,14 +1287,14 @@
    "url": "https://doi.org/10.1515/zrp-2021-0011",
    "language": null,
    "note": "Rezension",
-   "bibtex": "@article{tacke2021-rez-reutner,title={{Rezension zu Ursula Reutner (Hg.): Manuel des francophonies (Manuals of Romance Linguistics, 22). Berlin/Boston: De Gruyter 2017.}},author={Tacke, Felix},year={2021},journal={{Zeitschrift für romanische Philologie}},volume={137},pages={303--311},doi={10.1515/zrp-2021-0011},url={https://doi.org/10.1515/zrp-2021-0011},note={Rezension}}",
+   "bibtex": "@article{tacke2021-rez-reutner,title={{Review of Ursula Reutner (Hg.): Manuel des francophonies (Manuals of Romance Linguistics, 22). Berlin/Boston: De Gruyter 2017.}},author={Tacke, Felix},year={2021},journal={{Zeitschrift für romanische Philologie}},volume={137},pages={303--311},doi={10.1515/zrp-2021-0011},url={https://doi.org/10.1515/zrp-2021-0011},note={Rezension}}",
    "bibtexKey": "tacke2021-rez-reutner",
    "bibtexType": "article",
    "orcid": {
     "putCode": 237449965,
     "source": "Felix Tacke",
     "displayIndex": 0,
-    "lastModified": 1797849864142,
+    "lastModified": 1798555956025,
     "externalIds": [
      "doi:10.1515/zrp-2021-0011"
     ],
@@ -1617,7 +1617,7 @@
    "type": "review",
    "typeSource": "orcid-native",
    "orcidType": "book-review",
-   "title": "Rezension zu Johannes Kramer: Romanisch und Germanisch in Belgien und Luxemburg (Romanistik in Geschichte und Gegenwart, 22). Hamburg: Buske 2016.",
+   "title": "Review of Johannes Kramer: Romanisch und Germanisch in Belgien und Luxemburg (Romanistik in Geschichte und Gegenwart, 22). Hamburg: Buske 2016.",
    "authors": [
     "Tacke, Felix"
    ],
@@ -1636,14 +1636,14 @@
    "url": "https://doi.org/10.3196/003581219825678096",
    "language": null,
    "note": "Rezension",
-   "bibtex": "@article{tacke2019-rez-kramer,title={{Rezension zu Johannes Kramer: Romanisch und Germanisch in Belgien und Luxemburg (Romanistik in Geschichte und Gegenwart, 22). Hamburg: Buske 2016.}},author={Tacke, Felix},year={2019},journal={{Romanische Forschungen}},volume={131},pages={116--117},doi={10.3196/003581219825678096},url={https://doi.org/10.3196/003581219825678096},note={Rezension}}",
+   "bibtex": "@article{tacke2019-rez-kramer,title={{Review of Johannes Kramer: Romanisch und Germanisch in Belgien und Luxemburg (Romanistik in Geschichte und Gegenwart, 22). Hamburg: Buske 2016.}},author={Tacke, Felix},year={2019},journal={{Romanische Forschungen}},volume={131},pages={116--117},doi={10.3196/003581219825678096},url={https://doi.org/10.3196/003581219825678096},note={Rezension}}",
    "bibtexKey": "tacke2019-rez-kramer",
    "bibtexType": "article",
    "orcid": {
     "putCode": 237449960,
     "source": "Felix Tacke",
     "displayIndex": 0,
-    "lastModified": 1797849687152,
+    "lastModified": 1798555940481,
     "externalIds": [
      "doi:10.3196/003581219825678096"
     ],
@@ -1658,7 +1658,7 @@
    "type": "review",
    "typeSource": "orcid-native",
    "orcidType": "book-review",
-   "title": "Rezension zu Lidia Becker: Sprachnationalistische Bewegungen in der Romania (Romanistik in Geschichte und Gegenwart, 21). Hamburg: Buske 2016.",
+   "title": "Review of Lidia Becker: Sprachnationalistische Bewegungen in der Romania (Romanistik in Geschichte und Gegenwart, 21). Hamburg: Buske 2016.",
    "authors": [
     "Tacke, Felix"
    ],
@@ -1677,14 +1677,14 @@
    "url": "https://doi.org/10.1515/zrp-2018-0077",
    "language": null,
    "note": "Rezension",
-   "bibtex": "@article{tacke2018-rez-becker,title={{Rezension zu Lidia Becker: Sprachnationalistische Bewegungen in der Romania (Romanistik in Geschichte und Gegenwart, 21). Hamburg: Buske 2016.}},author={Tacke, Felix},year={2018},journal={{Zeitschrift für romanische Philologie}},volume={134},pages={1206--1209},doi={10.1515/zrp-2018-0077},url={https://doi.org/10.1515/zrp-2018-0077},note={Rezension}}",
+   "bibtex": "@article{tacke2018-rez-becker,title={{Review of Lidia Becker: Sprachnationalistische Bewegungen in der Romania (Romanistik in Geschichte und Gegenwart, 21). Hamburg: Buske 2016.}},author={Tacke, Felix},year={2018},journal={{Zeitschrift für romanische Philologie}},volume={134},pages={1206--1209},doi={10.1515/zrp-2018-0077},url={https://doi.org/10.1515/zrp-2018-0077},note={Rezension}}",
    "bibtexKey": "tacke2018-rez-becker",
    "bibtexType": "article",
    "orcid": {
     "putCode": 237449962,
     "source": "Felix Tacke",
     "displayIndex": 0,
-    "lastModified": 1797849700046,
+    "lastModified": 1798555932249,
     "externalIds": [
      "doi:10.1515/zrp-2018-0077"
     ],
@@ -1867,7 +1867,7 @@
    "type": "review",
    "typeSource": "orcid-native",
    "orcidType": "book-review",
-   "title": "Rezension zu Christina Ossenkop: Spanisch-portugiesischer Sprachkontakt in der Extremadura am Beispiel der Gemeinden Cedillo, Valencia de Alcántara und La Codosera (Pro Lingua, 48). Wilhelmsfeld: Egert 2013.",
+   "title": "Review of Christina Ossenkop: Spanisch-portugiesischer Sprachkontakt in der Extremadura am Beispiel der Gemeinden Cedillo, Valencia de Alcántara und La Codosera (Pro Lingua, 48). Wilhelmsfeld: Egert 2013.",
    "authors": [
     "Tacke, Felix"
    ],
@@ -1886,14 +1886,14 @@
    "url": "https://doi.org/10.3196/003581217821153779",
    "language": null,
    "note": "Rezension",
-   "bibtex": "@article{tacke2017-rez-ossenkop,title={{Rezension zu Christina Ossenkop: Spanisch-portugiesischer Sprachkontakt in der Extremadura am Beispiel der Gemeinden Cedillo, Valencia de Alcántara und La Codosera (Pro Lingua, 48). Wilhelmsfeld: Egert 2013.}},author={Tacke, Felix},year={2017},journal={{Romanische Forschungen}},volume={129},pages={225--231},doi={10.3196/003581217821153779},url={https://doi.org/10.3196/003581217821153779},note={Rezension}}",
+   "bibtex": "@article{tacke2017-rez-ossenkop,title={{Review of Christina Ossenkop: Spanisch-portugiesischer Sprachkontakt in der Extremadura am Beispiel der Gemeinden Cedillo, Valencia de Alcántara und La Codosera (Pro Lingua, 48). Wilhelmsfeld: Egert 2013.}},author={Tacke, Felix},year={2017},journal={{Romanische Forschungen}},volume={129},pages={225--231},doi={10.3196/003581217821153779},url={https://doi.org/10.3196/003581217821153779},note={Rezension}}",
    "bibtexKey": "tacke2017-rez-ossenkop",
    "bibtexType": "article",
    "orcid": {
     "putCode": 237449971,
     "source": "Felix Tacke",
     "displayIndex": 0,
-    "lastModified": 1797849720674,
+    "lastModified": 1798555918062,
     "externalIds": [
      "doi:10.3196/003581217821153779"
     ],
@@ -1908,7 +1908,7 @@
    "type": "review",
    "typeSource": "orcid-native",
    "orcidType": "book-review",
-   "title": "Rezension zu Elissa Pustka: Expressivität. Eine kognitive Theorie angewandt auf romanische Quantitätsausdrücke. Berlin: Erich Schmidt 2015.",
+   "title": "Review of Elissa Pustka: Expressivität. Eine kognitive Theorie angewandt auf romanische Quantitätsausdrücke. Berlin: Erich Schmidt 2015.",
    "authors": [
     "Tacke, Felix"
    ],
@@ -1927,14 +1927,14 @@
    "url": "https://doi.org/10.3196/003581217822151608",
    "language": null,
    "note": "Rezension",
-   "bibtex": "@article{tacke2017-rez-pustka,title={{Rezension zu Elissa Pustka: Expressivität. Eine kognitive Theorie angewandt auf romanische Quantitätsausdrücke. Berlin: Erich Schmidt 2015.}},author={Tacke, Felix},year={2017},journal={{Romanische Forschungen}},volume={129},pages={526--533},doi={10.3196/003581217822151608},url={https://doi.org/10.3196/003581217822151608},note={Rezension}}",
+   "bibtex": "@article{tacke2017-rez-pustka,title={{Review of Elissa Pustka: Expressivität. Eine kognitive Theorie angewandt auf romanische Quantitätsausdrücke. Berlin: Erich Schmidt 2015.}},author={Tacke, Felix},year={2017},journal={{Romanische Forschungen}},volume={129},pages={526--533},doi={10.3196/003581217822151608},url={https://doi.org/10.3196/003581217822151608},note={Rezension}}",
    "bibtexKey": "tacke2017-rez-pustka",
    "bibtexType": "article",
    "orcid": {
     "putCode": 237449961,
     "source": "Felix Tacke",
     "displayIndex": 0,
-    "lastModified": 1797849728676,
+    "lastModified": 1798555907773,
     "externalIds": [
      "doi:10.3196/003581217822151608"
     ],
@@ -1990,7 +1990,7 @@
    "type": "review",
    "typeSource": "orcid-native",
    "orcidType": "book-review",
-   "title": "Rezension zu Jorge Cagiao y Conde/Juan Jiménez-Salcedo (Hg.), Políticas lingüísticas en democracias multilingües: ¿es evitable el conflicto? (Colección Investigación y Debate, 159). Madrid: Catarata 2015.",
+   "title": "Review of Jorge Cagiao y Conde/Juan Jiménez-Salcedo (Hg.), Políticas lingüísticas en democracias multilingües: ¿es evitable el conflicto? (Colección Investigación y Debate, 159). Madrid: Catarata 2015.",
    "authors": [
     "Tacke, Felix"
    ],
@@ -2009,14 +2009,14 @@
    "url": null,
    "language": null,
    "note": "Rezension",
-   "bibtex": "@article{tacke2016-rez-cagiao-jimenez,title={{Rezension zu Jorge Cagiao y Conde/Juan Jiménez-Salcedo (Hg.), Políticas lingüísticas en democracias multilingües: ¿es evitable el conflicto? (Colección Investigación y Debate, 159). Madrid: Catarata 2015.}},author={Tacke, Felix},year={2016},journal={{Revista Internacional de Lingüística Iberoamericana}},volume={28},pages={217--222},note={Rezension}}",
+   "bibtex": "@article{tacke2016-rez-cagiao-jimenez,title={{Review of Jorge Cagiao y Conde/Juan Jiménez-Salcedo (Hg.), Políticas lingüísticas en democracias multilingües: ¿es evitable el conflicto? (Colección Investigación y Debate, 159). Madrid: Catarata 2015.}},author={Tacke, Felix},year={2016},journal={{Revista Internacional de Lingüística Iberoamericana}},volume={28},pages={217--222},note={Rezension}}",
    "bibtexKey": "tacke2016-rez-cagiao-jimenez",
    "bibtexType": "article",
    "orcid": {
     "putCode": 237449963,
     "source": "Felix Tacke",
     "displayIndex": 0,
-    "lastModified": 1797849740986,
+    "lastModified": 1798556098570,
     "externalIds": [],
     "otherVersions": []
    },
@@ -2029,7 +2029,7 @@
    "type": "review",
    "typeSource": "orcid-native",
    "orcidType": "book-review",
-   "title": "Rezension zu Karl Riedel: Die Vitalität des Okzitanischen an der französisch-okzitanischen Sprachgrenze am Beispiel Nyons (Pro Lingua, 47). Wilhelmsfeld: Egert 2013.",
+   "title": "Review of Karl Riedel: Die Vitalität des Okzitanischen an der französisch-okzitanischen Sprachgrenze am Beispiel Nyons (Pro Lingua, 47). Wilhelmsfeld: Egert 2013.",
    "authors": [
     "Tacke, Felix"
    ],
@@ -2048,14 +2048,14 @@
    "url": "https://doi.org/10.3196/003581216818898769",
    "language": null,
    "note": "Rezension",
-   "bibtex": "@article{tacke2016-rez-riedel,title={{Rezension zu Karl Riedel: Die Vitalität des Okzitanischen an der französisch-okzitanischen Sprachgrenze am Beispiel Nyons (Pro Lingua, 47). Wilhelmsfeld: Egert 2013.}},author={Tacke, Felix},year={2016},journal={{Romanische Forschungen}},volume={128},pages={287--289},doi={10.3196/003581216818898769},url={https://doi.org/10.3196/003581216818898769},note={Rezension}}",
+   "bibtex": "@article{tacke2016-rez-riedel,title={{Review of Karl Riedel: Die Vitalität des Okzitanischen an der französisch-okzitanischen Sprachgrenze am Beispiel Nyons (Pro Lingua, 47). Wilhelmsfeld: Egert 2013.}},author={Tacke, Felix},year={2016},journal={{Romanische Forschungen}},volume={128},pages={287--289},doi={10.3196/003581216818898769},url={https://doi.org/10.3196/003581216818898769},note={Rezension}}",
    "bibtexKey": "tacke2016-rez-riedel",
    "bibtexType": "article",
    "orcid": {
     "putCode": 237449968,
     "source": "Felix Tacke",
     "displayIndex": 0,
-    "lastModified": 1797849747535,
+    "lastModified": 1798556108970,
     "externalIds": [
      "doi:10.3196/003581216818898769"
     ],
@@ -2070,7 +2070,7 @@
    "type": "review",
    "typeSource": "orcid-native",
    "orcidType": "book-review",
-   "title": "Rezension zu María Dolores Gordón Peral (Hg.): Lengua, espacio y sociedad. Investigaciones sobre normalización toponímica en Europa (Patronymica Romanica, 25). Berlin/Boston: De Gruyter 2013.",
+   "title": "Review of María Dolores Gordón Peral (Hg.): Lengua, espacio y sociedad. Investigaciones sobre normalización toponímica en Europa (Patronymica Romanica, 25). Berlin/Boston: De Gruyter 2013.",
    "authors": [
     "Tacke, Felix"
    ],
@@ -2089,14 +2089,14 @@
    "url": "https://doi.org/10.3196/003581216819562157",
    "language": null,
    "note": "Rezension",
-   "bibtex": "@article{tacke2016-rez-gordon-peral,title={{Rezension zu María Dolores Gordón Peral (Hg.): Lengua, espacio y sociedad. Investigaciones sobre normalización toponímica en Europa (Patronymica Romanica, 25). Berlin/Boston: De Gruyter 2013.}},author={Tacke, Felix},year={2016},journal={{Romanische Forschungen}},volume={128},pages={408--411},doi={10.3196/003581216819562157},url={https://doi.org/10.3196/003581216819562157},note={Rezension}}",
+   "bibtex": "@article{tacke2016-rez-gordon-peral,title={{Review of María Dolores Gordón Peral (Hg.): Lengua, espacio y sociedad. Investigaciones sobre normalización toponímica en Europa (Patronymica Romanica, 25). Berlin/Boston: De Gruyter 2013.}},author={Tacke, Felix},year={2016},journal={{Romanische Forschungen}},volume={128},pages={408--411},doi={10.3196/003581216819562157},url={https://doi.org/10.3196/003581216819562157},note={Rezension}}",
    "bibtexKey": "tacke2016-rez-gordon-peral",
    "bibtexType": "article",
    "orcid": {
     "putCode": 237449966,
     "source": "Felix Tacke",
     "displayIndex": 0,
-    "lastModified": 1797849753238,
+    "lastModified": 1798556117029,
     "externalIds": [
      "doi:10.3196/003581216819562157"
     ],
@@ -2111,7 +2111,7 @@
    "type": "review",
    "typeSource": "orcid-native",
    "orcidType": "book-review",
-   "title": "Rezension zu Peter Koch/Wulf Oesterreicher, Gesprochene Sprache in der Romania. Französisch, Italienisch, Spanisch (Romanistische Arbeitshefte, 31). Berlin/New York: De Gruyter, 2., aktualisierte und erweiterte Auflage 2011.",
+   "title": "Review of Peter Koch/Wulf Oesterreicher, Gesprochene Sprache in der Romania. Französisch, Italienisch, Spanisch (Romanistische Arbeitshefte, 31). Berlin/New York: De Gruyter, 2., aktualisierte und erweiterte Auflage 2011.",
    "authors": [
     "Tacke, Felix"
    ],
@@ -2130,14 +2130,14 @@
    "url": "https://doi.org/10.3196/003581216818143225",
    "language": null,
    "note": "Rezension",
-   "bibtex": "@article{tacke2016-rez-koch-oesterreicher,title={{Rezension zu Peter Koch/Wulf Oesterreicher, Gesprochene Sprache in der Romania. Französisch, Italienisch, Spanisch (Romanistische Arbeitshefte, 31). Berlin/New York: De Gruyter, 2., aktualisierte und erweiterte Auflage 2011.}},author={Tacke, Felix},year={2016},journal={{Romanische Forschungen}},volume={128},pages={131--135},doi={10.3196/003581216818143225},url={https://doi.org/10.3196/003581216818143225},note={Rezension}}",
+   "bibtex": "@article{tacke2016-rez-koch-oesterreicher,title={{Review of Peter Koch/Wulf Oesterreicher, Gesprochene Sprache in der Romania. Französisch, Italienisch, Spanisch (Romanistische Arbeitshefte, 31). Berlin/New York: De Gruyter, 2., aktualisierte und erweiterte Auflage 2011.}},author={Tacke, Felix},year={2016},journal={{Romanische Forschungen}},volume={128},pages={131--135},doi={10.3196/003581216818143225},url={https://doi.org/10.3196/003581216818143225},note={Rezension}}",
    "bibtexKey": "tacke2016-rez-koch-oesterreicher",
    "bibtexType": "article",
    "orcid": {
     "putCode": 237449972,
     "source": "Felix Tacke",
     "displayIndex": 0,
-    "lastModified": 1797849763093,
+    "lastModified": 1798556126461,
     "externalIds": [
      "doi:10.3196/003581216818143225"
     ],
@@ -2366,7 +2366,7 @@
    "type": "review",
    "typeSource": "orcid-native",
    "orcidType": "book-review",
-   "title": "Rezension zu Olivier Moliner: Frankreichs Regionalsprachen im Parlament. Von der „Petition pour les langues provinciales“ 1870 zur „Loi Deixonne“ 1951 (Beihefte zu Quo vadis, Romania, 36). Wien: Praesens 2010.",
+   "title": "Review of Olivier Moliner: Frankreichs Regionalsprachen im Parlament. Von der „Petition pour les langues provinciales“ 1870 zur „Loi Deixonne“ 1951 (Beihefte zu Quo vadis, Romania, 36). Wien: Praesens 2010.",
    "authors": [
     "Tacke, Felix"
    ],
@@ -2385,14 +2385,14 @@
    "url": "https://doi.org/10.3196/003581214814019058",
    "language": null,
    "note": "Rezension",
-   "bibtex": "@article{tacke2014-rez-moliner,title={{Rezension zu Olivier Moliner: Frankreichs Regionalsprachen im Parlament. Von der „Petition pour les langues provinciales“ 1870 zur „Loi Deixonne“ 1951 (Beihefte zu Quo vadis, Romania, 36). Wien: Praesens 2010.}},author={Tacke, Felix},year={2014},journal={{Romanische Forschungen}},volume={126},pages={530--535},doi={10.3196/003581214814019058},url={https://doi.org/10.3196/003581214814019058},note={Rezension}}",
+   "bibtex": "@article{tacke2014-rez-moliner,title={{Review of Olivier Moliner: Frankreichs Regionalsprachen im Parlament. Von der „Petition pour les langues provinciales“ 1870 zur „Loi Deixonne“ 1951 (Beihefte zu Quo vadis, Romania, 36). Wien: Praesens 2010.}},author={Tacke, Felix},year={2014},journal={{Romanische Forschungen}},volume={126},pages={530--535},doi={10.3196/003581214814019058},url={https://doi.org/10.3196/003581214814019058},note={Rezension}}",
    "bibtexKey": "tacke2014-rez-moliner",
    "bibtexType": "article",
    "orcid": {
     "putCode": 237449967,
     "source": "Felix Tacke",
     "displayIndex": 0,
-    "lastModified": 1797850172698,
+    "lastModified": 1798556204007,
     "externalIds": [
      "doi:10.3196/003581214814019058"
     ],
@@ -2407,7 +2407,7 @@
    "type": "review",
    "typeSource": "orcid-native",
    "orcidType": "book-review",
-   "title": "Rezension zu Bruno Moretti/Elena Maria Pandolfi/Matteo Casoni (Hg.): Vitalità di una lingua minoritaria. Aspetti e proposte metodologiche. Vitality of a Minority Language. Aspects and Methodological Issues. Atti del convegno di Bellinzona, 15–16 ottobre 2010 (Il Cannocchiale, 14). Bellinzona: Osservatorio linguistico della Svizzera italiana 2011.",
+   "title": "Review of Bruno Moretti/Elena Maria Pandolfi/Matteo Casoni (Hg.): Vitalità di una lingua minoritaria. Aspetti e proposte metodologiche. Vitality of a Minority Language. Aspects and Methodological Issues. Atti del convegno di Bellinzona, 15–16 ottobre 2010 (Il Cannocchiale, 14). Bellinzona: Osservatorio linguistico della Svizzera italiana 2011.",
    "authors": [
     "Tacke, Felix"
    ],
@@ -2426,14 +2426,14 @@
    "url": "https://doi.org/10.3196/003581213808754456",
    "language": null,
    "note": "Rezension",
-   "bibtex": "@article{tacke2013-rez-moretti-pandolfi-casoni,title={{Rezension zu Bruno Moretti/Elena Maria Pandolfi/Matteo Casoni (Hg.): Vitalità di una lingua minoritaria. Aspetti e proposte metodologiche. Vitality of a Minority Language. Aspects and Methodological Issues. Atti del convegno di Bellinzona, 15–16 ottobre 2010 (Il Cannocchiale, 14). Bellinzona: Osservatorio linguistico della Svizzera italiana 2011.}},author={Tacke, Felix},year={2013},journal={{Romanische Forschungen}},volume={125},pages={596--600},doi={10.3196/003581213808754456},url={https://doi.org/10.3196/003581213808754456},note={Rezension}}",
+   "bibtex": "@article{tacke2013-rez-moretti-pandolfi-casoni,title={{Review of Bruno Moretti/Elena Maria Pandolfi/Matteo Casoni (Hg.): Vitalità di una lingua minoritaria. Aspetti e proposte metodologiche. Vitality of a Minority Language. Aspects and Methodological Issues. Atti del convegno di Bellinzona, 15–16 ottobre 2010 (Il Cannocchiale, 14). Bellinzona: Osservatorio linguistico della Svizzera italiana 2011.}},author={Tacke, Felix},year={2013},journal={{Romanische Forschungen}},volume={125},pages={596--600},doi={10.3196/003581213808754456},url={https://doi.org/10.3196/003581213808754456},note={Rezension}}",
    "bibtexKey": "tacke2013-rez-moretti-pandolfi-casoni",
    "bibtexType": "article",
    "orcid": {
     "putCode": 237449969,
     "source": "Felix Tacke",
     "displayIndex": 0,
-    "lastModified": 1797850249910,
+    "lastModified": 1798556186839,
     "externalIds": [
      "doi:10.3196/003581213808754456"
     ],
@@ -2448,7 +2448,7 @@
    "type": "review",
    "typeSource": "orcid-native",
    "orcidType": "book-review",
-   "title": "Rezension zu Sebastian Postlep: Zwischen Huesca und Lérida. Perzeptive Profilierung eines diatopischen Kontinuums. Frankfurt a.M.: Lang 2010 (Spazi comunicativi/Kommunikative Räume, 9).",
+   "title": "Review of Sebastian Postlep: Zwischen Huesca und Lérida. Perzeptive Profilierung eines diatopischen Kontinuums. Frankfurt a.M.: Lang 2010 (Spazi comunicativi/Kommunikative Räume, 9).",
    "authors": [
     "Tacke, Felix"
    ],
@@ -2467,14 +2467,14 @@
    "url": "https://doi.org/10.3196/003581213807731966",
    "language": null,
    "note": "Rezension",
-   "bibtex": "@article{tacke2013-rez-postlep,title={{Rezension zu Sebastian Postlep: Zwischen Huesca und Lérida. Perzeptive Profilierung eines diatopischen Kontinuums. Frankfurt a.M.: Lang 2010 (Spazi comunicativi/Kommunikative Räume, 9).}},author={Tacke, Felix},year={2013},journal={{Romanische Forschungen}},volume={125},pages={385--395},doi={10.3196/003581213807731966},url={https://doi.org/10.3196/003581213807731966},note={Rezension}}",
+   "bibtex": "@article{tacke2013-rez-postlep,title={{Review of Sebastian Postlep: Zwischen Huesca und Lérida. Perzeptive Profilierung eines diatopischen Kontinuums. Frankfurt a.M.: Lang 2010 (Spazi comunicativi/Kommunikative Räume, 9).}},author={Tacke, Felix},year={2013},journal={{Romanische Forschungen}},volume={125},pages={385--395},doi={10.3196/003581213807731966},url={https://doi.org/10.3196/003581213807731966},note={Rezension}}",
    "bibtexKey": "tacke2013-rez-postlep",
    "bibtexType": "article",
    "orcid": {
     "putCode": 237449973,
     "source": "Felix Tacke",
     "displayIndex": 0,
-    "lastModified": 1797850135266,
+    "lastModified": 1798556164577,
     "externalIds": [
      "doi:10.3196/003581213807731966"
     ],
@@ -2621,7 +2621,7 @@
    "type": "review",
    "typeSource": "orcid-native",
    "orcidType": "book-review",
-   "title": "Rezension zu Alain Viaut/Joël Pailhé (Hg.): Langue et espace. Pessac: Maison des Sciences de l’Homme d’Aquitaine 2010.",
+   "title": "Review of Alain Viaut/Joël Pailhé (Hg.): Langue et espace. Pessac: Maison des Sciences de l’Homme d’Aquitaine 2010.",
    "authors": [
     "Tacke, Felix"
    ],
@@ -2640,14 +2640,14 @@
    "url": "https://doi.org/10.3196/003581212802834841",
    "language": null,
    "note": "Rezension",
-   "bibtex": "@article{tacke2012-rez-viaut-pailhe,title={{Rezension zu Alain Viaut/Joël Pailhé (Hg.): Langue et espace. Pessac: Maison des Sciences de l’Homme d’Aquitaine 2010.}},author={Tacke, Felix},year={2012},journal={{Romanische Forschungen}},volume={124},pages={395--401},doi={10.3196/003581212802834841},url={https://doi.org/10.3196/003581212802834841},note={Rezension}}",
+   "bibtex": "@article{tacke2012-rez-viaut-pailhe,title={{Review of Alain Viaut/Joël Pailhé (Hg.): Langue et espace. Pessac: Maison des Sciences de l’Homme d’Aquitaine 2010.}},author={Tacke, Felix},year={2012},journal={{Romanische Forschungen}},volume={124},pages={395--401},doi={10.3196/003581212802834841},url={https://doi.org/10.3196/003581212802834841},note={Rezension}}",
    "bibtexKey": "tacke2012-rez-viaut-pailhe",
    "bibtexType": "article",
    "orcid": {
     "putCode": 237449974,
     "source": "Felix Tacke",
     "displayIndex": 0,
-    "lastModified": 1797850273786,
+    "lastModified": 1798556145180,
     "externalIds": [
      "doi:10.3196/003581212802834841"
     ],
@@ -2836,7 +2836,7 @@
    "type": "review",
    "typeSource": "orcid-native",
    "orcidType": "book-review",
-   "title": "Rezension zu Clara Curell Aguilà: Diccionario de galicismos del español peninsular contemporáneo (Bibliothèque de Linguistique Romane, 5). Strasbourg: Editions de linguistique et de philologie 2009.",
+   "title": "Review of Clara Curell Aguilà: Diccionario de galicismos del español peninsular contemporáneo (Bibliothèque de Linguistique Romane, 5). Strasbourg: Editions de linguistique et de philologie 2009.",
    "authors": [
     "Tacke, Felix"
    ],
@@ -2855,14 +2855,14 @@
    "url": "https://doi.org/10.3196/003581211798716993",
    "language": null,
    "note": "Rezension",
-   "bibtex": "@article{tacke2011-rez-curell-aguila,title={{Rezension zu Clara Curell Aguilà: Diccionario de galicismos del español peninsular contemporáneo (Bibliothèque de Linguistique Romane, 5). Strasbourg: Editions de linguistique et de philologie 2009.}},author={Tacke, Felix},year={2011},journal={{Romanische Forschungen}},volume={123},pages={533--534},doi={10.3196/003581211798716993},url={https://doi.org/10.3196/003581211798716993},note={Rezension}}",
+   "bibtex": "@article{tacke2011-rez-curell-aguila,title={{Review of Clara Curell Aguilà: Diccionario de galicismos del español peninsular contemporáneo (Bibliothèque de Linguistique Romane, 5). Strasbourg: Editions de linguistique et de philologie 2009.}},author={Tacke, Felix},year={2011},journal={{Romanische Forschungen}},volume={123},pages={533--534},doi={10.3196/003581211798716993},url={https://doi.org/10.3196/003581211798716993},note={Rezension}}",
    "bibtexKey": "tacke2011-rez-curell-aguila",
    "bibtexType": "article",
    "orcid": {
     "putCode": 237449975,
     "source": "Felix Tacke",
     "displayIndex": 0,
-    "lastModified": 1797850290883,
+    "lastModified": 1798556037228,
     "externalIds": [
      "doi:10.3196/003581211798716993"
     ],

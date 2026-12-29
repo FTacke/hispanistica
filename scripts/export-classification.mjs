@@ -35,12 +35,12 @@ snap.works.forEach((w, i) => {
 });
 L.push('', '## Assignments to look at first (uncertain)', '');
 const uncertain = [
-  ['Rezension zu Sinner et al. (Contradicciones … fonética y fonología del español)', 'assigned Variation & Standardization on the basis of the title only'],
-  ['Rezension zu Koch/Oesterreicher, Gesprochene Sprache in der Romania', 'Variation & Standardization (spoken-language variation) vs. Grammar, Cognition & Discourse'],
+  ['Review of Sinner et al. (Contradicciones … fonética y fonología del español)', 'assigned Variation & Standardization on the basis of the title only'],
+  ['Review of Koch/Oesterreicher, Gesprochene Sprache in der Romania', 'Variation & Standardization (spoken-language variation) vs. Grammar, Cognition & Discourse'],
   ['Romanische Sprachen und Romanische Sprachwissenschaft (2018)', 'Historical Linguistics assigned from the title; content not checked'],
-  ['Rezensionen Kramer (Belgien/Luxemburg) and Ossenkop (Extremadura)', 'Language & Space + Multilingualism & Migration: contact in border regions, not migration'],
+  ['Reviews of Kramer (Belgien/Luxemburg) and Ossenkop (Extremadura)', 'Language & Space + Multilingualism & Migration: contact in border regions, not migration'],
   ['MAR.ELE data set', 'Digital & Corpus Linguistics + Linguistics & Education (learner corpus, teaching use)'],
-  ['Multilingualism & Migration', 'only three works (all reviews on language contact); MARES has no publication yet']
+  ['Multilingualism & Migration', 'only three works (all book reviews on language contact); MARES has no publication yet']
 ];
 uncertain.forEach(([a, b]) => L.push(`- ${a}: ${b}`));
 L.push('');
