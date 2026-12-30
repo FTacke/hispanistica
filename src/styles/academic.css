@@ -438,6 +438,18 @@ figure.fig svg { display: block; width: 100%; height: auto; overflow: visible; }
 .ed .pubs .bibnote a { color: var(--muted); text-decoration-color: var(--rule-strong); }
 .ed .pubs .bibnote a:hover { color: var(--accent-ink); }
 .pubs .cite i.t i { font-style: normal; }
+/* reviews of a book: closed by default, below its entry */
+.pubs details.reviews { margin-top: .35rem; }
+.reviews summary { width: fit-content; }
+.reviews summary::after { content: ''; display: inline-block; width: .36rem; height: .36rem; margin-left: .5rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-.2rem) rotate(45deg); }
+.reviews[open] summary::after { transform: translateY(.05rem) rotate(-135deg); }
+.reviews ul { list-style: none; margin: .5rem 0 0; padding: 0 0 0 .9rem; border-left: 1px solid var(--rule); }
+.reviews li { font-family: var(--serif); font-size: .92rem; line-height: 1.55; color: var(--text-2); overflow-wrap: anywhere; }
+.reviews li + li { margin-top: .45rem; }
+.reviews li .m { font-family: var(--sans); font-size: .85rem; white-space: nowrap; margin-left: .35rem; }
+.reviews li .m + .m::before { content: '·'; margin-right: .35rem; color: var(--muted); }
+.ed .reviews a { color: var(--muted); text-decoration-color: var(--rule-strong); }
+.ed .reviews a:hover { color: var(--accent-ink); }
 
 /* projects of a research note: outlined, so that they do not read as status marks */
 /* never stretched by a surrounding row: the text stays in the middle of its pill and on the line of its neighbors */

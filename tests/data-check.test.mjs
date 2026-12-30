@@ -24,6 +24,16 @@ test('a consistent tree passes; works without topic are only a warning', async (
   assert.match(r.out, /warning: 1 work\(s\) without topic.*nd-2020-x-abc123/);
 });
 
+const review = (more = {}) => ({ author: 'Doe, Jane', year: 2021, journal: 'Journal', volume: '1', pages: '1–2', ...more });
+const reviewsOf = (more) => ({ items: { '10.1000/b': { reviews: [review(more)] } } });
+const BOOKS = snapshot([snapshotWork('10.1000/a'), snapshotWork('nd-2020-x-abc123'), snapshotWork('10.1000/b', { type: 'monograph' })]);
+
+test('reviews of a book pass, with or without a link', async (t) => {
+  const reviews = [review(), review({ year: 2022, doi: '10.1000/R1' }), review({ year: 2023, issueDoi: '10.1000/i' }), review({ year: 2024, url: 'https://example.org/r', urlType: 'record', pdf: 'https://example.org/r.pdf' })];
+  const r = await check(await tree(t, { 'data/orcid/works.json': BOOKS, 'data/editorial/book-reviews.json': { items: { '10.1000/b': { reviews } } } }));
+  assert.equal(r.code, 0, r.out);
+});
+
 const broken = {
   'unknown id in recentPriority': [{ 'src/data/site.ts': SITE_TS.replace('recentPriority: string[] = []', "recentPriority = [\n  '10.1000/gone', // note\n]") }, /"recentPriority"\/"recentExclude" refers to unknown work "10\.1000\/gone"/],
   'unknown note in recentPriority': [{ 'src/data/site.ts': SITE_TS.replace('recentPriority: string[] = []', "recentPriority = ['notes/gone']") }, /refers to unknown entry "notes\/gone"/],
@@ -42,6 +52,12 @@ const broken = {
   'unknown project in curation': [{ 'data/editorial/curation.json': { items: { '10.1000/a': { projects: ['ghost'] } } } }, /unknown project "ghost"/],
   'orphaned manual OA entry': [{ 'data/editorial/oa-manual.json': { items: { '10.1000/gone': { status: 'open' } } } }, /oa-manual: "10\.1000\/gone"/],
   'invalid manual OA entry': [{ 'data/editorial/oa-manual.json': { items: { '10.1000/a': { status: 'yes', verified: true } } } }, /status of 10\.1000\/a must be/],
+  'orphaned book reviews': [{ 'data/editorial/book-reviews.json': { items: { '10.1000/gone': { reviews: [review()] } } } }, /book-reviews: "10\.1000\/gone" is not in the ORCID snapshot/],
+  'reviews of something that is not a book': [{ 'data/editorial/book-reviews.json': { items: { '10.1000/a': { reviews: [review()] } } } }, /10\.1000\/a is not a book/],
+  'misspelled field in a book review': [{ 'data/editorial/book-reviews.json': reviewsOf({ isueDoi: '10.1000/x' }) }, /review 1 \(Doe, Jane\): unknown field "isueDoi"/],
+  'two links on one book review': [{ 'data/editorial/book-reviews.json': reviewsOf({ doi: '10.1000/x', url: 'https://example.org/r', urlType: 'article' }) }, /give only one of/],
+  'review link without a type': [{ 'data/editorial/book-reviews.json': reviewsOf({ url: 'https://example.org/r' }) }, /"urlType" must be one of/],
+  'DOI given as an address': [{ 'data/editorial/book-reviews.json': reviewsOf({ doi: 'https://doi.org/10.1000/x' }) }, /"doi" is not a bare DOI/],
   'duplicate work id': [{ 'data/orcid/works.json': snapshot([snapshotWork('10.1000/a'), snapshotWork('10.1000/a')]) }, /duplicate id/],
   'work without year': [{ 'data/orcid/works.json': snapshot([snapshotWork('10.1000/a', { year: null })]) }, /no publication year/],
   'unknown work type': [{ 'data/orcid/works.json': snapshot([snapshotWork('10.1000/a', { type: 'poem' })]) }, /unknown type "poem"/],
@@ -49,7 +65,7 @@ const broken = {
 };
 for (const [name, [files, message]] of Object.entries(broken)) {
   test(`fails on ${name}`, async (t) => {
-    const r = await check(await tree(t, files));
+    const r = await check(await tree(t, { 'data/orcid/works.json': name.includes('book') || name.includes('review') || name.includes('DOI') ? BOOKS : WORKS, ...files }));
     assert.equal(r.code, 1, r.out);
     assert.match(r.out, message);
   });

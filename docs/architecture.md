@@ -24,6 +24,7 @@ STUDIES package ── note:import ─> src/data/research-notes/ ─────
 | `src/components/` | `ProjectRow` (overview entry), `ProjectLinks`, `ProjectPills`, `NoteEntry`, `Banner`/`TypoBanner` (logos), `ListFilter` (filters, deep links and result line of the three overview lists) |
 | `src/data/site.ts` | profile, links, biography, steering of "Updates", research lines, project registry |
 | `src/data/publications.ts`, `oa.ts` | joins snapshot, editorial layer and open-access data; no content of its own |
+| `data/editorial/book-reviews.json`, `src/lib/book-reviews.ts`, `src/components/BookReviews.astro` | reviews of the owner’s books: the list, order and link labels, rendering below the book |
 | `src/content.config.ts` | schema of the notes collection |
 | `src/lib/filter-url.ts` | the links to the overview lists that carry a filter (`?topic=`, `?type=`, `?project=`) |
 | `src/lib/notes.ts` | note queries; hides drafts and illustrative entries in release builds (`--mode drafts` shows drafts) |

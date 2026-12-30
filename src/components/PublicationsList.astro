@@ -21,7 +21,7 @@ const synced = new Date(syncedAt).toLocaleDateString('en-GB', { day: 'numeric', 
       <section class="year" data-year={y}>
         <h2>{y}</h2>
         <ol class="pubs">
-          {sorted.filter((p) => p.year === y).map((p) => <PubEntry pub={p} bibtex />)}
+          {sorted.filter((p) => p.year === y).map((p) => <PubEntry pub={p} bibtex reviews />)}
         </ol>
       </section>
     ))}

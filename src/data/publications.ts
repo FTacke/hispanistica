@@ -3,11 +3,14 @@
  *   data/orcid/works.json            ORCID snapshot (bibliographic base data, leading source; scripts/orcid/sync.mjs)
  *   data/editorial/curation.json     themes, project links, extra links (editorial layer)
  *   data/oa/*, data/editorial/oa-manual.json   open-access information (see ./oa.ts)
+ *   data/editorial/book-reviews.json  reviews others have written of a book (not publications of their own)
  * Works without a curation entry are still listed (no theme), so new ORCID works never disappear.
  */
 import snapshot from '../../data/orcid/works.json';
 import curation from '../../data/editorial/curation.json';
 import themeDoc from '../../data/editorial/themes.json';
+import reviewDoc from '../../data/editorial/book-reviews.json';
+import { sortReviews, type BookReview } from '../lib/book-reviews';
 import { oaFor, type OaInfo } from './oa';
 import { parseDate, recencyWindow, type Window } from '../lib/recency';
 import { parseNote, type Hint } from '../lib/bibnote';
@@ -46,6 +49,8 @@ export interface Publication {
   oa: OaInfo;
   /** other publications of the same work (second publication, reprint, translation) */
   hints: Hint[];
+  /** reviews of this book by others, oldest first */
+  reviews: BookReview[];
 }
 
 export const typeLabels: Record<PubType, string> = {
@@ -64,6 +69,7 @@ export const themeLabel = (id: string) => themes.find((t) => t.id === id)?.label
 
 const items = (curation as any).items as Record<string, { themes?: string[]; projects?: string[]; links?: { label: string; href: string }[]; published?: string }>;
 const known = new Set(themes.map((t) => t.id));
+const reviews = (reviewDoc as any).items as Record<string, { reviews: BookReview[] }>;
 
 export const publications: Publication[] = (snapshot as any).works.map((w: any): Publication => {
   const c = items[w.id];
@@ -81,7 +87,8 @@ export const publications: Publication[] = (snapshot as any).works.map((w: any):
     links: c?.links ?? [],
     curated: Boolean(c),
     oa: oaFor(w.id, w.doi, note.openAccess),
-    hints: note.hints
+    hints: note.hints,
+    reviews: sortReviews(reviews[w.id]?.reviews ?? [])
   };
 });
 

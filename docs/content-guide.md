@@ -8,6 +8,7 @@ After any change: `npm run dev` to look at it, `npm run release:check` before co
 | --- | --- |
 | Publications: new, topic, open access, "New" | 1–4 |
 | Talks | 5 |
+| A review of one of the books | 10 |
 | Projects: text, members, status, new project | 6 |
 | Research notes and project updates, e.g. the start of a project | 7 |
 | Figures and tables | 8 |
@@ -226,6 +227,30 @@ A page that moves or disappears needs a redirect ([architecture.md](architecture
 A new *kind* of content (beyond pages, notes, talks and works) needs data in one place, a schema or check for it, and one
 component that renders an entry; follow the talks as the smallest complete example (`talks.json`, `talks-check.mjs`,
 `src/lib/talks.ts`, `TalkEntry.astro`).
+
+## 10. A review of one of the books
+
+Reviews that others have written of a book are entered in `data/editorial/book-reviews.json`, **not** in ORCID. They
+appear only on the publications page, closed, below the book («Reviews of this book (n)»), and count nowhere. Order and
+number follow from the data.
+
+Add one object to the `reviews` of the book (key = work id of the book, as in `curation.json`):
+
+```json
+{ "author": "Family, Given", "year": 2027, "journal": "Journal title", "volume": "12", "issue": "2", "pages": "101–105", "doi": "10.1234/example" }
+```
+
+Give at most one link, the one that fits, and none if there is none (the review is then listed without a link):
+
+| Field | Link to | Label |
+| --- | --- | --- |
+| `doi` | DOI of the review itself | DOI |
+| `issueDoi` | DOI of the whole issue, where the review has none | Journal issue |
+| `url` with `"urlType": "article"` or `"record"` | the review, or its own bibliographic record | Read review |
+| `url` with `"urlType": "issue"` or `"volume"` | the whole issue or volume | Journal issue, Journal volume |
+
+`pdf` adds a second link to a full text. Open a link before entering it; never construct a DOI. Where sources disagree,
+the publisher’s data win. `npm run data:check` reports unknown book ids, misspelled fields and doubled entries.
 
 ## Test, publish, roll back
 

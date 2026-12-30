@@ -96,7 +96,7 @@ const { noun, topics, projects, types = [], linkedOnly = false } = Astro.props;
           && (!project || has(li, 'data-projects', project)));
         if (!li.hidden) shown++;
       });
-      years.forEach(function (s) { s.hidden = !s.querySelector('li:not([hidden])'); });
+      years.forEach(function (s) { s.hidden = !s.querySelector('li[data-themes]:not([hidden])'); });
       var noun = list.getAttribute('data-noun');
       get('filter-status').textContent = shown === items.length ? '' : shown ? shown + ' of ' + items.length + ' ' + noun : 'No ' + noun + ' match this combination.';
       get('filter-empty').hidden = shown > 0;

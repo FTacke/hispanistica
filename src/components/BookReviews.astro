@@ -1,0 +1,26 @@
+---
+/**
+ * «Reviews of this book (n)», closed by default, below a book in the publication list. The entries are not
+ * publications of their own: no `pub` class and no filter attributes, so they are neither counted nor filtered.
+ */
+import { reviewLinks, type BookReview } from '../lib/book-reviews';
+
+interface Props {
+  /** in display order */
+  reviews: BookReview[];
+}
+const { reviews } = Astro.props;
+---
+<details class="reviews">
+  <summary>Reviews of this book ({reviews.length})</summary>
+  <ul>
+    {reviews.map((r) => (
+      <li>
+        {r.author} ({r.year}): In: <i>{r.journal}</i> {r.volume}{r.issue ? `(${r.issue})` : ''}, {r.pages}.
+        {reviewLinks(r).map((l) => (
+          <span class="m"><a href={l.href} rel="noopener">{l.label}<span class="sr-only">: review by {r.author}</span></a></span>
+        ))}
+      </li>
+    ))}
+  </ul>
+</details>
