@@ -48,3 +48,6 @@
 Owner's decision: Dialnet records and pages without full text are not linked. Kunert and Visser are listed without a link;
 Andrés Díaz keeps the PDF only; the Rojas link works (checked by the owner). The link type `record` was removed. Now 14
 reviews, 11 with a link. The review DOI of Kunert named above was not added.
+
+Then Kramer too (owner’s decision): the page of the issue (DOI of the whole issue `10.46771/2366078300212`) does not list the
+review and showed no full text. Now 10 of the 14 reviews have a link; Goebl, Kramer, Kunert and Visser have none.
