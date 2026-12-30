@@ -2,6 +2,7 @@
 import { typeLabels, pubHref, type Publication } from '../data/publications';
 import { oaDetail } from '../data/oa';
 import MetaLine from './MetaLine.astro';
+import BookReviews from './BookReviews.astro';
 import Title from './TalkTitle.astro';
 import { berlinDay } from '../lib/recency';
 import { publicBibtex } from '../lib/bibnote';
@@ -10,8 +11,10 @@ interface Props {
   pub: Publication;
   /** show the BibTeX disclosure */
   bibtex?: boolean;
+  /** show the reviews others have written of a book */
+  reviews?: boolean;
 }
-const { pub: p, bibtex = false } = Astro.props;
+const { pub: p, bibtex = false, reviews = false } = Astro.props;
 
 const join = (a: string[]) => a.join(' / ');
 const eds = (a: string[]) => `${join(a)} (${a.length > 1 ? 'eds.' : 'ed.'})`;
@@ -75,4 +78,5 @@ const mark = p.window && today < p.window.until ? p.window : null;
       {h.href ? <a href={h.href}><i>{h.venue}</i>{h.rest}</a> : <Fragment><i>{h.venue}</i>{h.rest}</Fragment>}.
     </p>
   ))}
+  {reviews && p.reviews.length > 0 && <BookReviews reviews={p.reviews} />}
 </li>

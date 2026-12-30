@@ -2,7 +2,7 @@
  * Consistency check of the snapshot, the editorial layers and every reference to them:  npm run data:check
  * Offline; run after every sync and before every release.
  * Errors (exit 1): invalid snapshot, references that would silently vanish on the site (unknown work ids, topic ids,
- * project slugs or research packages in curation, oa-manual, src/data/site.ts and note front matter), misspelled fields,
+ * project slugs or research packages in curation, oa-manual, book-reviews, src/data/site.ts and note front matter), misspelled fields,
  * keys given twice in the hand-kept files, future-dated notes, and research packages that were edited by hand or do not fit the
  * figure loader and the installed Vega libraries (research-notes/integrity.mjs).
  * Warnings (exit 0): works without topic (still listed on the site), open-access points to review.
@@ -30,6 +30,7 @@ const cur = (await load('data/editorial/curation.json')) ?? { items: {} };
 const themeList = (await load('data/editorial/themes.json'))?.themes ?? [];
 const man = (await load('data/editorial/oa-manual.json')) ?? { items: {} };
 const up = (await load('data/oa/unpaywall.json', false)) ?? { items: {} };
+const bookReviews = (await load('data/editorial/book-reviews.json', false)) ?? { items: {} };
 const site = await readSite(ROOT);
 const notes = await readNotes(ROOT);
 errors.push(...site.problems);
@@ -90,6 +91,32 @@ for (const [id, m] of Object.entries(man.items ?? {})) {
   if (!VERSIONS.includes(m.version ?? null)) errors.push(`oa-manual: unknown version "${m.version}" on ${id}`);
   if (m.verified && !/^\d{4}-\d{2}-\d{2}$/.test(m.verified)) errors.push(`oa-manual: "verified" of ${id} must be null or a date (YYYY-MM-DD)`);
   for (const f of ['landingPage', 'pdf']) if (m[f] && !/^https?:\/\//i.test(m[f])) errors.push(`oa-manual: ${f} of ${id} is not an http(s) address`);
+}
+
+/* reviews of the owner's books */
+const URL_TYPES = ['article', 'record', 'issue', 'volume'];
+for (const [id, book] of Object.entries(bookReviews.items ?? {})) {
+  known(id, 'book-reviews', book._label);
+  fields(book, ['_label', 'reviews'], `book-reviews ${id}`);
+  const work = works.find((w) => w.id === id);
+  if (work && !['monograph', 'edited'].includes(work.type)) errors.push(`book-reviews: ${id} is not a book but of type "${work.type}"`);
+  const seen = new Set();
+  if (!asList(book.reviews).length) errors.push(`book-reviews: ${id} has no list "reviews"`);
+  for (const [i, r] of asList(book.reviews).entries()) {
+    const at = `book-reviews ${id}, review ${i + 1}${r.author ? ` (${r.author})` : ''}`;
+    fields(r, ['author', 'year', 'journal', 'volume', 'issue', 'pages', 'doi', 'issueDoi', 'url', 'urlType', 'pdf'], at);
+    if (!/^[^,]+, .+/.test(r.author ?? '')) errors.push(`${at}: "author" must be given as "Family, Given"`);
+    if (!Number.isInteger(r.year)) errors.push(`${at}: "year" must be a number`);
+    for (const f of ['journal', 'volume', 'pages']) if (typeof r[f] !== 'string' || !r[f]) errors.push(`${at}: "${f}" is missing`);
+    if (['doi', 'issueDoi', 'url'].filter((f) => r[f] !== undefined).length > 1) errors.push(`${at}: give only one of "doi", "issueDoi" and "url"`);
+    for (const f of ['doi', 'issueDoi']) if (r[f] !== undefined && normalizeDoi(r[f]) !== String(r[f]).toLowerCase()) errors.push(`${at}: "${f}" is not a bare DOI`);
+    for (const f of ['url', 'pdf']) if (r[f] !== undefined && !/^https:\/\//i.test(r[f])) errors.push(`${at}: "${f}" is not an https address`);
+    if (r.url !== undefined && !URL_TYPES.includes(r.urlType)) errors.push(`${at}: "urlType" must be one of ${URL_TYPES.join(', ')}`);
+    if (r.url === undefined && r.urlType !== undefined) errors.push(`${at}: "urlType" without "url"`);
+    const key = `${r.author}|${r.year}|${r.journal}`;
+    if (seen.has(key)) errors.push(`${at}: entered twice`);
+    seen.add(key);
+  }
 }
 
 /* site content */

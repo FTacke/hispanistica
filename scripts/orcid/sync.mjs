@@ -129,8 +129,10 @@ async function references() {
   const add = (id, where) => refs.set(id, [...(refs.get(id) ?? []), where]);
   const curation = await readJson(`${ROOT}/data/editorial/curation.json`, { items: {} });
   const manual = await readJson(`${ROOT}/data/editorial/oa-manual.json`, { items: {} });
+  const reviews = await readJson(`${ROOT}/data/editorial/book-reviews.json`, { items: {} });
   Object.keys(curation.items ?? {}).forEach((id) => add(id, 'curation.json'));
   Object.keys(manual.items ?? {}).forEach((id) => add(id, 'oa-manual.json'));
+  Object.keys(reviews.items ?? {}).forEach((id) => add(id, 'book-reviews.json'));
   if (existsSync(`${ROOT}/src/data/site.ts`)) (await readSite(ROOT)).workIds.forEach((id) => add(id, 'src/data/site.ts'));
   return { refs, curation: curation.items ?? {} };
 }

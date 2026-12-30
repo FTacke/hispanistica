@@ -19,6 +19,7 @@ Start with [docs/architecture.md](docs/architecture.md). It is enough to find yo
 | Open access | `data/oa/unpaywall.json` (automatic), `data/editorial/oa-manual.json` (by hand) |
 | Profile, profile links, biography, steering of "Updates", research lines, project registry and project links | `src/data/site.ts` |
 | Talks | `data/editorial/talks.json` |
+| Reviews others have written of the owner’s books | `data/editorial/book-reviews.json` |
 | Page prose | `src/pages/` |
 | Date rules for "New", "Upcoming" and "Updates" | `src/lib/recency.ts` |
 | Research notes and project updates | `src/content/notes/` |

@@ -31,7 +31,8 @@ function page(search, works, { types = [...new Set(works.map((w) => w.type))], t
   const items = works.map((w) => element({ 'data-type': w.type, 'data-themes': w.themes.join(' '), 'data-projects': w.projects.join(' ') }));
   const years = [...new Set(works.map((w) => w.year))].map((year) => {
     const s = element();
-    s.querySelector = () => items.find((li, i) => works[i].year === year && !li.hidden) ?? null;
+    // an entry may hold a list of its own (reviews of a book): a selector not restricted to entries would find that
+    s.querySelector = (selector) => (selector.startsWith('li[data-themes]') ? items.find((li, i) => works[i].year === year && !li.hidden) ?? null : element());
     return s;
   });
   const buttons = ['all', ...types].map((f) => element({ 'data-f': f }));
