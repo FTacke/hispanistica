@@ -29,7 +29,7 @@ const reviewsOf = (more) => ({ items: { '10.1000/b': { reviews: [review(more)] }
 const BOOKS = snapshot([snapshotWork('10.1000/a'), snapshotWork('nd-2020-x-abc123'), snapshotWork('10.1000/b', { type: 'monograph' })]);
 
 test('reviews of a book pass, with or without a link', async (t) => {
-  const reviews = [review(), review({ year: 2022, doi: '10.1000/R1' }), review({ year: 2023, issueDoi: '10.1000/i' }), review({ year: 2024, url: 'https://example.org/r', urlType: 'record', pdf: 'https://example.org/r.pdf' })];
+  const reviews = [review(), review({ year: 2022, doi: '10.1000/R1' }), review({ year: 2023, issueDoi: '10.1000/i' }), review({ year: 2024, url: 'https://example.org/r', urlType: 'article', pdf: 'https://example.org/r.pdf' })];
   const r = await check(await tree(t, { 'data/orcid/works.json': BOOKS, 'data/editorial/book-reviews.json': { items: { '10.1000/b': { reviews } } } }));
   assert.equal(r.code, 0, r.out);
 });

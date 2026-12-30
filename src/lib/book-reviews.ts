@@ -2,7 +2,7 @@
  * Reviews of the owner's books (data/editorial/book-reviews.json): order and link labels. Pure functions.
  * `doi` is the DOI of the review itself, `issueDoi` that of the whole issue; the two are never mixed up.
  */
-export type UrlType = 'article' | 'record' | 'issue' | 'volume';
+export type UrlType = 'article' | 'issue' | 'volume';
 
 export interface BookReview {
   /** "Family, Given" */
@@ -21,7 +21,7 @@ export interface BookReview {
 }
 
 /** A link to a whole issue or volume says so. */
-const URL_LABELS: Record<UrlType, string> = { article: 'Read review', record: 'Read review', issue: 'Journal issue', volume: 'Journal volume' };
+const URL_LABELS: Record<UrlType, string> = { article: 'Read review', issue: 'Journal issue', volume: 'Journal volume' };
 
 export function reviewLinks(r: BookReview): { label: string; href: string }[] {
   const links: { label: string; href: string }[] = [];

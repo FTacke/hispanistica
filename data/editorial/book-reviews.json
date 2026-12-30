@@ -1,12 +1,12 @@
 {
- "_readme": "Reviews that others have written of books by the site owner, maintained by hand; never part of ORCID, never overwritten by the sync, not publications of their own. Key = stable work id of the book. Per review: `author` (\"Family, Given\"), `year`, `journal`, `volume`, `issue` (optional), `pages`, and at most one link: `doi` (DOI of the review itself), `issueDoi` (DOI of the whole issue, not of the review) or `url` with `urlType` article, record, issue or volume. Optional `pdf`: a further full text of the review. No link: leave all of them out. See docs/content-guide.md.",
+ "_readme": "Reviews that others have written of books by the site owner, maintained by hand; never part of ORCID, never overwritten by the sync, not publications of their own. Key = stable work id of the book. Per review: `author` (\"Family, Given\"), `year`, `journal`, `volume`, `issue` (optional), `pages`, and at most one link: `doi` (DOI of the review itself), `issueDoi` (DOI of the whole issue, not of the review) or `url` with `urlType` article, issue or volume. Optional `pdf`: PDF of the review. No link: leave all of them out. Bibliographic records and pages without the full text (Dialnet, for example) are not linked. See docs/content-guide.md.",
  "items": {
   "10.5771/9783465145790": {
    "_label": "2022 · Sprachliche Aufmerksamkeitslenkung",
    "reviews": [
     { "author": "Albrecht, Jörn", "year": 2023, "journal": "Zeitschrift für romanische Philologie", "volume": "139", "issue": "3", "pages": "940–948", "doi": "10.1515/zrp-2023-0037" },
     { "author": "Friedewald, Katja", "year": 2023, "journal": "Zeitschrift für französische Sprache und Literatur", "volume": "133", "issue": "2–3", "pages": "287–292", "url": "https://biblioscout.net/en/article/99.140005/zfsl202302028701", "urlType": "article" },
-    { "author": "Kunert, Irene", "year": 2023, "journal": "Vox Romanica", "volume": "82", "pages": "321–329", "url": "https://dialnet.unirioja.es/servlet/articulo?codigo=10188665", "urlType": "record" }
+    { "author": "Kunert, Irene", "year": 2023, "journal": "Vox Romanica", "volume": "82", "pages": "321–329" }
    ]
   },
   "10.1515/9783110407136": {
@@ -23,11 +23,11 @@
    "_label": "2020 · Manual of Standardization in the Romance Languages",
    "reviews": [
     { "author": "Rojas, Darío", "year": 2020, "journal": "Boletín de Filología", "volume": "55", "issue": "2", "pages": "505–509", "doi": "10.4067/S0718-93032020000200505" },
-    { "author": "Andrés Díaz, Ramón de", "year": 2021, "journal": "Estudis Romànics", "volume": "43", "pages": "513–519", "url": "https://raco.cat/index.php/Estudis/article/view/383512", "urlType": "article", "pdf": "https://publicacions.iec.cat/repository/pdf/00000298/00000077.pdf" },
+    { "author": "Andrés Díaz, Ramón de", "year": 2021, "journal": "Estudis Romànics", "volume": "43", "pages": "513–519", "pdf": "https://publicacions.iec.cat/repository/pdf/00000298/00000077.pdf" },
     { "author": "Berruto, Gaetano", "year": 2021, "journal": "Revue de linguistique romane", "volume": "85", "pages": "165–169", "url": "https://www.eliphi.fr/eliphi-numerique/rlir/journals", "urlType": "volume" },
     { "author": "Ginebra, Jordi", "year": 2021, "journal": "Treballs de Sociolingüística Catalana", "volume": "31", "pages": "228–231", "url": "https://revistes.iec.cat/index.php/TSC/article/view/149194/146874", "urlType": "article" },
     { "author": "Linzmeier, Laura", "year": 2021, "journal": "Romanistisches Jahrbuch", "volume": "72", "issue": "1", "pages": "268–277", "doi": "10.1515/roja-2021-0009" },
-    { "author": "Visser, Judith", "year": 2022, "journal": "Romanische Forschungen", "volume": "134", "issue": "3", "pages": "400–404", "url": "https://dialnet.unirioja.es/servlet/articulo?codigo=8580065", "urlType": "record" }
+    { "author": "Visser, Judith", "year": 2022, "journal": "Romanische Forschungen", "volume": "134", "issue": "3", "pages": "400–404" }
    ]
   }
  }

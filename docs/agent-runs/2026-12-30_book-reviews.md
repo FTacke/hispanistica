@@ -4,7 +4,7 @@
 
 * Start: `main` at `2b814c0`, clean; no earlier structure for reviews of the books existed.
 * End: implemented on the branch `content/book-reviews`, merged into `main` with `b953c65` on the owner's approval and
-  deployed. The entries stand as specified; the findings below are open.
+  deployed. The links were then corrected as the owner decided, see the last section.
 * Live check of `/publications/` after the deployment (Chromium and WebKit, 1100 px light and 375 px dark): 3, 6 and 5
   reviews, all closed at first, 13 linked, Goebl without a link, six review DOIs, 66 entries, no horizontal overflow, no
   script errors.
@@ -42,3 +42,9 @@
 * **Andrés Díaz:** the alternative IEC address is the review itself (7 pages) and is shown as «PDF».
 * Not verifiable by script, not circumvented: SciELO (Rojas) and RACO (Andrés Díaz) answer automated requests with a
   bot check (403); De Gruyter answers 202. The addresses were kept.
+
+## Links corrected after publication
+
+Owner's decision: Dialnet records and pages without full text are not linked. Kunert and Visser are listed without a link;
+Andrés Díaz keeps the PDF only; the Rojas link works (checked by the owner). The link type `record` was removed. Now 14
+reviews, 11 with a link. The review DOI of Kunert named above was not added.

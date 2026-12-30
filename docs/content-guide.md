@@ -246,10 +246,11 @@ Give at most one link, the one that fits, and none if there is none (the review 
 | --- | --- | --- |
 | `doi` | DOI of the review itself | DOI |
 | `issueDoi` | DOI of the whole issue, where the review has none | Journal issue |
-| `url` with `"urlType": "article"` or `"record"` | the review, or its own bibliographic record | Read review |
+| `url` with `"urlType": "article"` | the page of the review itself | Read review |
 | `url` with `"urlType": "issue"` or `"volume"` | the whole issue or volume | Journal issue, Journal volume |
 
-`pdf` adds a second link to a full text. Open a link before entering it; never construct a DOI. Where sources disagree,
+`pdf` links a PDF of the review, alone or beside one of these. Do not link bibliographic records or pages without the
+full text, Dialnet for example (owner’s decision, 30 Dec 2026). Open a link before entering it; never construct a DOI. Where sources disagree,
 the publisher’s data win. `npm run data:check` reports unknown book ids, misspelled fields and doubled entries.
 
 ## Test, publish, roll back

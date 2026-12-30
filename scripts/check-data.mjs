@@ -94,7 +94,7 @@ for (const [id, m] of Object.entries(man.items ?? {})) {
 }
 
 /* reviews of the owner's books */
-const URL_TYPES = ['article', 'record', 'issue', 'volume'];
+const URL_TYPES = ['article', 'issue', 'volume'];
 for (const [id, book] of Object.entries(bookReviews.items ?? {})) {
   known(id, 'book-reviews', book._label);
   fields(book, ['_label', 'reviews'], `book-reviews ${id}`);
