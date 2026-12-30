@@ -3,8 +3,11 @@
 ## Start and end state
 
 * Start: `main` at `2b814c0`, clean; no earlier structure for reviews of the books existed.
-* End: implemented and committed on the branch `content/book-reviews`. **Not pushed, not deployed** (not authorized with
-  this task).
+* End: implemented on the branch `content/book-reviews`, merged into `main` with `b953c65` on the owner's approval and
+  deployed. The entries stand as specified; the findings below are open.
+* Live check of `/publications/` after the deployment (Chromium and WebKit, 1100 px light and 375 px dark): 3, 6 and 5
+  reviews, all closed at first, 13 linked, Goebl without a link, six review DOIs, 66 entries, no horizontal overflow, no
+  script errors.
 
 ## Implementation
 
